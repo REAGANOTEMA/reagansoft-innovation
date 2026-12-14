@@ -107,14 +107,15 @@ public_head([
       </div>
     </div>
     <div class="hero-trust">
-      <span><span class="tick"><?= icon('check') ?></span> You can request work online</span>
-      <span><span class="tick"><?= icon('check') ?></span> Tasks &amp; progress you can follow</span>
-      <span><span class="tick"><?= icon('check') ?></span> Clear, upfront pricing</span>
-      <span><span class="tick"><?= icon('check') ?></span> <b data-count="<?= max(1, $completed) ?>"><?= max(1, $completed) ?></b>+ projects delivered</span>
+      <span><span class="tick"><?= icon('check') ?></span> Trusted by <b>100+</b> clients across Uganda & beyond</span>
+      <?php $projectsDelivered = max(0, (int)settings('projects_delivered_count', '100')); ?>
+      <span><span class="tick"><?= icon('check') ?></span> <b><?= $projectsDelivered ?>+</b> projects delivered successfully</span>
+      <span><span class="tick"><?= icon('check') ?></span> Clear pricing, written quotes before work begins</span>
+      <span><span class="tick"><?= icon('check') ?></span> Track every step in your secure client portal</span>
     </div>
     <div class="hero-byline">
-      <img src="<?= app_url('assets/img/founder.webp') ?>" alt="Reagan Otema, founder" width="40" height="40" loading="eager" fetchpriority="high">
-      <span>Built by <b>Reagan Otema</b>, founder in Jinja, Uganda</span>
+      <img src="<?= app_url('assets/img/director-in-gown-gradustion-in-idaho-usa-at-byu-university-image-with-bachelor-of-science-in-software-development.jpeg') ?>" alt="Reagan Otema, founder" width="40" height="40" loading="eager" fetchpriority="high" style="object-fit:cover;object-position:top;">
+      <span>Built by <b>Reagan Otema</b>, founder in Jinja, Uganda  -  BSc Software Development (BYU - Idaho)</span>
     </div>
     <p class="hero-motto"><?= icon('rocket') ?> <?= e(settings('company_tagline', 'Innovating today for a smarter tomorrow.')) ?></p>
   </div>
@@ -326,12 +327,12 @@ public_head([
       <div class="founder-stack">
         <div class="founder-card">
           <div class="founder-photo">
-            <img src="<?= app_url('assets/img/founder.webp') ?>" alt="Reagan Otema, founder of Reagansoft Innovation Limited">
+            <img src="<?= app_url('assets/img/director-in-gown-gradustion-in-idaho-usa-at-byu-university-image-with-bachelor-of-science-in-software-development.jpeg') ?>" alt="Reagan Otema, founder of Reagansoft Innovation  -  Bachelor of Science in Software Development graduate">
           </div>
           <div class="founder-info">
             <span class="founder-role">Founder &amp; Lead Developer</span>
             <h3>Reagan Otema</h3>
-            <p>Reagan leads the design and development on every project himself, and makes sure each one is built to be looked after, not just launched.</p>
+            <p>Reagan (BSc Software Development, BYU - Idaho) leads design and development on every project  -  built to be secure, maintainable, and supported long after launch.</p>
             <div class="founder-brand">
               <img src="<?= e(logo_url('real', true)) ?>" alt="Reagansoft Innovation Limited" width="180" height="124">
             </div>

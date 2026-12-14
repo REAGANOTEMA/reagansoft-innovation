@@ -18,7 +18,8 @@ public_head([
     <div class="pi-copy">
       <span class="eyebrow">About us</span>
       <h1>A software company built on clarity and delivery.</h1>
-      <p class="lead">Reagansoft Innovation Limited helps organisations in Uganda and beyond turn everyday business processes into practical, reliable digital products.</p>
+      <?php $projectsDeliveredAbout = max(0, (int)settings('projects_delivered_count', '100')); ?>
+      <p class="lead">Reagansoft Innovation Limited helps organisations in Uganda and beyond turn everyday business processes into practical, reliable digital products. Trusted by <?= $projectsDeliveredAbout ?>+ clients, we deliver clear communication, secure builds, and long-term support.</p>
     </div>
     <?= page_image('assets/img/hero1.webp', 1, 'Software that is built properly and kept working') ?>
   </div>
@@ -92,21 +93,21 @@ public_head([
     <div class="about-grid">
       <div class="founder-card">
         <div class="founder-photo">
-          <img src="<?= app_url('assets/img/founder.webp') ?>" alt="Reagan Otema, founder and lead developer">
+          <img src="<?= app_url('assets/img/director-in-gown-gradustion-in-idaho-usa-at-byu-university-image-with-bachelor-of-science-in-software-development.jpeg') ?>" alt="Reagan Otema, founder of Reagansoft Innovation  -  graduated with a Bachelor of Science in Software Development (BYU - Idaho)">
         </div>
-        <div class="founder-info">
-          <span class="founder-role">Founder &amp; Lead Developer</span>
-          <h3>Reagan Otema</h3>
-          <p>Reagan founded the company around a simple principle: software that is built properly, priced clearly and kept working long after launch, instead of being built once and abandoned.</p>
-          <div class="founder-brand">
-            <img src="<?= e(logo_url('real', true)) ?>" alt="Reagansoft Innovation Limited" width="180" height="124">
-          </div>
-          <div class="founder-contact">
-            <span><?= icon('phone') ?><a href="<?= e(phone_tel($phone)) ?>"><?= e(phone_display($phone, $phone)) ?></a></span>
-            <span><?= icon('mail') ?><a href="mailto:<?= e($email) ?>"><?= e($email) ?></a></span>
-            <span><?= icon('pin') ?><?= e(settings('company_address', 'Jinja, Uganda')) ?></span>
-          </div>
+      <div class="founder-info">
+        <span class="founder-role">Founder &amp; Lead Developer</span>
+        <h3>Reagan Otema</h3>
+        <p>Reagan is a graduate of <strong>BYU - Idaho</strong> with a <strong>Bachelor of Science in Software Development</strong>. He founded Reagansoft Innovation to give businesses in Uganda and beyond software that is secure, clearly priced, and built to last  -  not “done once and forgotten.”</p>
+        <div class="founder-brand">
+          <img src="<?= e(logo_url('real', true)) ?>" alt="Reagansoft Innovation Limited" width="180" height="124">
         </div>
+        <div class="founder-contact">
+          <span><?= icon('phone') ?><a href="<?= e(phone_tel($phone)) ?>"><?= e(phone_display($phone, $phone)) ?></a></span>
+          <span><?= icon('mail') ?><a href="mailto:<?= e($email) ?>"><?= e($email) ?></a></span>
+          <span><?= icon('pin') ?><?= e(settings('company_address', 'Jinja, Uganda')) ?></span>
+        </div>
+      </div>
       </div>
       <div class="info-card">
         <h3>The principle Reagan builds by</h3>

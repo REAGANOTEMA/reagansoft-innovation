@@ -8,7 +8,7 @@ $me = current_user();
 $ALLOWED = [
     'company_name', 'company_tagline', 'company_founder', 'company_phone', 'company_phone_alt', 'company_email',
     'company_address', 'company_whatsapp', 'company_fb', 'company_x', 'company_linkedin',
-    'company_about', 'currency', 'tax_percent', 'invoices_due_days',
+    'company_about', 'currency', 'tax_percent', 'invoices_due_days', 'projects_delivered_count',
     'payment_mtn_number', 'payment_airtel_number', 'payment_bank_details', 'payment_gateway_status',
     'project_deposit', 'registration_open',
 ];
@@ -52,11 +52,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $up = $pdo->prepare('INSERT INTO settings (setting_key, setting_value) VALUES (?,?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)');
         foreach ($ALLOWED as $key) {
             $val = trim((string)($_POST[$key] ?? ''));
-            if ($key === 'invoices_due_days') {
-                $val = (string)max(1, (int)$val);
-            } elseif (in_array($key, ['tax_percent', 'project_deposit'], true)) {
-                $val = (string)max(0, (float)$val);
-            }
+        if ($key === 'invoices_due_days') {
+            $val = (string)max(1, (int)$val);
+        } elseif ($key === 'projects_delivered_count') {
+            $val = (string)max(0, (int)$val);
+        } elseif (in_array($key, ['tax_percent', 'project_deposit'], true)) {
+            $val = (string)max(0, (float)$val);
+        }
             if ($key === 'registration_open') { $val = isset($_POST['registration_open']) ? '1' : '0'; }
             $up->execute([$key, $val]);
         }
@@ -168,11 +170,14 @@ dashboard_head(['title' => 'Settings', 'active' => 'settings', 'crumb' => 'Setti
     </div>
     <div class="form-row">
       <div class="field"><label for="invoices_due_days">Invoice due (days)</label><input class="input" id="invoices_due_days" name="invoices_due_days" type="number" min="1" max="365" value="<?= e($cfg['invoices_due_days']) ?>"></div>
+      <div class="field"><label for="projects_delivered_count">Projects delivered (shown on site)</label><input class="input" id="projects_delivered_count" name="projects_delivered_count" type="number" min="0" step="1" value="<?= e((string)($cfg['projects_delivered_count'] !== '' ? $cfg['projects_delivered_count'] : '100')) ?>"></div>
+    </div>
+    <div class="form-row">
       <div class="field"><label class="check" style="display:flex;gap:8px;align-items:center;margin-top:28px">
         <input type="checkbox" name="registration_open" value="1" <?= $cfg['registration_open'] === '1' ? 'checked' : '' ?>><span class="small">Allow new client registrations</span>
       </label></div>
     </div>
-    <div class="form-note">Tax and due days are defaults, quotations and invoices can override these per document.</div>
+    <div class="form-note">Update “Projects delivered” anytime in the dashboard; the homepage/marketing shows this number (e.g. 100+). Tax and due days are defaults for quotes/invoices.</div>
   </section>
 
   <section class="panel">

@@ -17,6 +17,7 @@ function settings(?string $key = null, ?string $default = ''): string {
             'company_whatsapp' => '+256772514889',
             'payment_mtn_number' => '+256772514889',
             'currency' => 'UGX',
+            'projects_delivered_count' => '100',
         ];
         try {
             $rows = db()->query('SELECT setting_key, setting_value FROM settings')->fetchAll();

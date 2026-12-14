@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require __DIR__ . '/../config/config.php';
 require_staff();
 
@@ -65,7 +65,7 @@ dashboard_head(['title' => 'Clients', 'active' => 'clients', 'crumb' => 'Clients
 <form class="toolbar" method="get" action="clients.php">
   <div class="field" style="margin:0;flex-grow:1;max-width:360px">
     <label class="visually-hidden" for="q">Search clients</label>
-    <input class="input" id="q" name="q" type="search" placeholder="Search name, company, email, phone…" value="<?= e($q) ?>">
+    <input class="input" id="q" name="q" type="search" placeholder="Search name, company, email, phoneâ€¦" value="<?= e($q) ?>">
   </div>
   <button class="btn btn-ghost" type="submit"><?= icon('search') ?> Filter</button>
   <a class="btn btn-ghost" href="clients.php">Reset</a>
@@ -80,7 +80,7 @@ dashboard_head(['title' => 'Clients', 'active' => 'clients', 'crumb' => 'Clients
             <h3 style="font-size:16px;margin:0"><?= e($c['full_name']) ?></h3>
             <span class="badge <?= $c['active'] ? 'green' : 'red' ?>"><?= $c['active'] ? 'Active' : 'Suspended' ?></span>
           </div>
-          <div class="row-sub" style="margin-bottom:8px"><?= e($c['company'] ?: 'Individual') ?> · since <?= fmt_date($c['created_at'], 'M Y') ?></div>
+          <div class="row-sub" style="margin-bottom:8px"><?= e($c['company'] ?: 'Individual') ?> Â- Started <?= fmt_date($c['created_at'], 'M Y') ?></div>
           <div class="kv" style="padding:6px 0"><span>Email</span><span><?= e($c['email']) ?></span></div>
           <div class="kv" style="padding:6px 0"><span>Phone</span><span><?= e($c['phone'] ?: '-') ?></span></div>
           <div class="kv" style="padding:6px 0"><span>Projects</span><span><?= (int)$c['project_count'] ?> (<?= (int)$c['active_count'] ?> active)</span></div>

@@ -14,8 +14,9 @@ public_head([
   <div class="container">
     <div class="pi-copy">
       <span class="eyebrow">Services</span>
+      <?php $projectsDeliveredServices = max(0, (int)settings('projects_delivered_count', '100')); ?>
       <h1>Everything your business needs to go digital.</h1>
-      <p class="lead">Services are scoped individually after a short conversation. Prices below are the actual starting points in <?= e(settings('currency')) ?>: professional websites and ecommerce from <?= money_both(PRICE_WEBSITE_MIN, settings('currency')) ?>, automatic receipt and billing systems from <?= money(PRICE_RECEIPT_MIN, settings('currency')) ?> to <?= money(PRICE_RECEIPT_MAX, settings('currency')) ?>, apps from <?= money_both(PRICE_APP_MIN, settings('currency')) ?>, and custom business systems and software for schools, hospitals, NGOs and companies from <?= money_both(PRICE_SYSTEM_MIN, settings('currency')) ?>.</p>
+      <p class="lead">Trusted by <?= $projectsDeliveredServices ?>+ clients across Uganda and beyond. Services are scoped individually after a short conversation. Prices below are the actual starting points in <?= e(settings('currency')) ?>: professional websites and ecommerce from <?= money_both(PRICE_WEBSITE_MIN, settings('currency')) ?>, automatic receipt and billing systems from <?= money(PRICE_RECEIPT_MIN, settings('currency')) ?> to <?= money(PRICE_RECEIPT_MAX, settings('currency')) ?>, apps from <?= money_both(PRICE_APP_MIN, settings('currency')) ?>, and custom business systems and software for schools, hospitals, NGOs and companies from <?= money_both(PRICE_SYSTEM_MIN, settings('currency')) ?>.</p>
     </div>
     <?= page_image('assets/img/ui-ux-designers-isometric-composition-with-small-people-creating-custom-design-web-site-3d-vector-illustration_1284-68939.webp', 5, 'Designed interfaces, built and maintained by the same team', 'UI and UX designers composing a custom website interface') ?>
   </div>

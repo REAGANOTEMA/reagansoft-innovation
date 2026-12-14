@@ -96,7 +96,8 @@ public_head([
     <div class="pi-copy">
       <span class="eyebrow">Our work</span>
       <h1>Real projects, delivered for real businesses.</h1>
-      <p class="lead">Every build below was scoped, paid for and handed over in full. We publish a project only once its client has approved it for public display &mdash; and we leave the live link on the card so you can judge the work yourself, not take our word for it.</p>
+      <?php $projectsDeliveredPortfolio = max(0, (int)settings('projects_delivered_count', '100')); ?>
+      <p class="lead">Every build below was scoped, paid for and handed over in full. Trusted by <?= $projectsDeliveredPortfolio ?>+ clients across Uganda and beyond, we publish a project only once its client has approved it for public display, and we leave the live link on the card so you can judge the work yourself.</p>
       <?php if ($projects): ?>
         <div class="folio-count">
           <span class="tick"><?= icon('check') ?></span>
