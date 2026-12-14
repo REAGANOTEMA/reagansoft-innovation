@@ -1,26 +1,14 @@
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Banknote,
-  CheckCircle2,
-  ClipboardList,
-  CreditCard,
-  FolderKanban,
-  Inbox,
-  PlusCircle,
-  ReceiptText,
-  TrendingUp,
-  Users,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, ClipboardList, CreditCard, Inbox, PlusCircle, ReceiptText, Users } from 'lucide-react';
 import { useApi } from '../../lib/hooks';
 import { useAuth } from '../../lib/auth';
 import { usePageMeta } from '../../lib/seo';
-import { Badge, ErrorBlock, LoadingBlock, PageHeader, ProgressBar, StatCard } from '../../components/UI';
-import { compactMoney, formatDate, money, timeAgo, titleCase } from '../../lib/format';
+import { Badge, ErrorBlock, LoadingBlock, PageHeader, ProgressBar } from '../../components/UI';
+import { formatDate, money, timeAgo, titleCase } from '../../lib/format';
 import { invoiceStatus, paymentStatus, projectStatus } from '../../lib/status';
 import { cn } from '../../lib/cn';
 import type { AuditLog, Payment, Project } from '../../lib/types';
+import { ConsoleAnalytics } from '../../components/analytics/ConsoleAnalytics';
 
 interface OverviewData {
   stats: {
@@ -51,9 +39,7 @@ export function ConsoleOverview() {
   if (loading) return <LoadingBlock label="Loading workspace…" />;
   if (error || !data) return <ErrorBlock message={error || 'Could not load the workspace.'} onRetry={reload} />;
 
-  const { stats, recent_projects, pending_invoices, recent_activity, recent_payments, monthly_revenue } = data;
-  const maxRevenue = Math.max(1, ...monthly_revenue.map((row) => Number(row.total)));
-  const profit = Number(stats.revenue) - Number(stats.expenses);
+  const { stats, recent_projects, pending_invoices, recent_activity, recent_payments } = data;
 
   return (
     <div className="space-y-6">
@@ -69,12 +55,7 @@ export function ConsoleOverview() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Confirmed revenue" value={money(stats.revenue)} sub={`${money(stats.expenses)} expenses`} icon={<Banknote className="h-5 w-5" />} tone="green" />
-        <StatCard label="Outstanding" value={money(stats.outstanding_value)} sub={`${stats.outstanding_invoices} open invoices`} icon={<ReceiptText className="h-5 w-5" />} tone="amber" />
-        <StatCard label="Active projects" value={stats.active_projects} sub={`${stats.completed_projects} completed`} icon={<FolderKanban className="h-5 w-5" />} tone="blue" />
-        <StatCard label="New requests" value={stats.new_requests} sub="Awaiting review" icon={<Inbox className="h-5 w-5" />} tone="violet" />
-      </div>
+      <ConsoleAnalytics compact />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
@@ -98,31 +79,6 @@ export function ConsoleOverview() {
 
       <div className="grid gap-5 xl:grid-cols-[1.35fr_0.65fr]">
         <div className="space-y-5">
-          <section className="rounded-2xl border border-brand-100 bg-white p-5">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="font-display text-sm font-semibold text-navy-900">Confirmed revenue</h2>
-                <p className="mt-0.5 text-[11px] text-ink-muted">Last 12 months · net position {money(profit)}</p>
-              </div>
-              <TrendingUp className="h-4 w-4 text-emerald-500" />
-            </div>
-            <div className="mt-5 flex h-40 items-end gap-1.5">
-              {monthly_revenue.length === 0 ? (
-                <p className="w-full text-center text-[11px] text-ink-faint">No confirmed payments yet.</p>
-              ) : (
-                monthly_revenue.map((row) => {
-                  const height = Math.max(4, (Number(row.total) / maxRevenue) * 100);
-                  return (
-                    <div key={row.ym} className="group flex flex-1 flex-col items-center gap-1.5">
-                      <span className="font-mono text-[8px] font-semibold text-brand-700 opacity-0 transition group-hover:opacity-100">{compactMoney(row.total)}</span>
-                      <div className="w-full rounded-t-md bg-gradient-to-t from-brand-600 to-cyan-400 transition group-hover:from-brand-700" style={{ height: `${height}%` }} title={money(row.total)} />
-                      <span className="font-mono text-[8px] text-ink-faint">{row.ym.slice(5)}</span>
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </section>
 
           <section className="rounded-2xl border border-brand-100 bg-white p-5">
             <div className="flex items-center justify-between">

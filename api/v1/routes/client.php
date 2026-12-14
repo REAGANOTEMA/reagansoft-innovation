@@ -60,6 +60,9 @@ function handle_client(string $method, array $seg): bool
     if ($what === 'billing' && $method === 'GET') {
         client_billing($user);
     }
+    if ($what === 'analytics' && $method === 'GET') {
+        client_analytics($user);
+    }
     return false;
 }
 
@@ -497,4 +500,82 @@ function client_messages(array $user): never
     );
     $st->execute([(int)$user['id']]);
     api_ok(['messages' => $st->fetchAll()]);
+}
+function client_analytics(array $user): never
+{
+    $uid = (int)$user['id'];
+    $pdo = db();
+    $preset = trim((string)($_GET['range'] ?? '30d'));
+    $range = analytics_range($preset, $_GET['from'] ?? null, $_GET['to'] ?? null);
+    $periodExpr = $range['bucket'] === 'day' ? "DATE(%s)" : "DATE_FORMAT(%s,'%%Y-%%m')";
+    $invKey = sprintf($periodExpr, 'i.created_at');
+    $payKey = sprintf($periodExpr, 'pay.created_at');
+    $projKey = sprintf($periodExpr, 'p.submitted_at');
+
+    $st = $pdo->prepare("SELECT COUNT(*) FROM projects WHERE client_id=? AND status NOT IN ('COMPLETED','CANCELLED')");
+    $st->execute([$uid]); $active = (int)$st->fetchColumn();
+    $st = $pdo->prepare("SELECT COUNT(*) FROM projects WHERE client_id=? AND status='COMPLETED'");
+    $st->execute([$uid]); $completedTotal = (int)$st->fetchColumn();
+    $st = $pdo->prepare("SELECT COUNT(*) FROM projects WHERE client_id=? AND status IN ('NEW','REVIEWING','QUOTATION')");
+    $st->execute([$uid]); $pendingRequests = (int)$st->fetchColumn();
+
+    $st = $pdo->prepare("SELECT COUNT(*), COALESCE(SUM(total),0), COALESCE(SUM(amount_paid),0) FROM invoices WHERE client_id=? AND created_at BETWEEN ? AND ?");
+    $st->execute([$uid,$range['start'],$range['end']]); $inv = $st->fetch(PDO::FETCH_NUM) ?: [0,0,0];
+    $st = $pdo->prepare("SELECT COALESCE(SUM(pay.amount),0) FROM payments pay JOIN invoices i ON i.id=pay.invoice_id WHERE i.client_id=? AND pay.status='confirmed' AND pay.created_at BETWEEN ? AND ?");
+    $st->execute([$uid,$range['start'],$range['end']]); $paidInPeriod = (float)$st->fetchColumn();
+    $st = $pdo->prepare("SELECT COALESCE(SUM(pay.amount),0) FROM payments pay JOIN invoices i ON i.id=pay.invoice_id WHERE i.client_id=? AND pay.status='confirmed' AND pay.created_at BETWEEN ? AND ?");
+    $st->execute([$uid,$range['prev_start'],$range['prev_end']]); $prevPaid = (float)$st->fetchColumn();
+
+    $st = $pdo->prepare("SELECT COUNT(*), COALESCE(SUM(total-amount_paid),0) FROM invoices WHERE client_id=? AND status IN ('sent','partially_paid','overdue')");
+    $st->execute([$uid]); $out = $st->fetch(PDO::FETCH_NUM) ?: [0,0];
+
+    $st = $pdo->prepare("SELECT $invKey k, COALESCE(SUM(total),0) v FROM invoices i WHERE i.client_id=? AND i.created_at BETWEEN ? AND ? GROUP BY k ORDER BY k");
+    $st->execute([$uid,$range['start'],$range['end']]); $invoiceSeries = analytics_series($range, $st->fetchAll(), 'k', 'v');
+    $st = $pdo->prepare("SELECT $payKey k, COALESCE(SUM(pay.amount),0) v FROM payments pay JOIN invoices i ON i.id=pay.invoice_id WHERE i.client_id=? AND pay.status='confirmed' AND pay.created_at BETWEEN ? AND ? GROUP BY k ORDER BY k");
+    $st->execute([$uid,$range['start'],$range['end']]); $paymentSeries = analytics_series($range, $st->fetchAll(), 'k', 'v');
+    $st = $pdo->prepare("SELECT $projKey k, COUNT(*) v FROM projects p WHERE p.client_id=? AND p.submitted_at BETWEEN ? AND ? GROUP BY k ORDER BY k");
+    $st->execute([$uid,$range['start'],$range['end']]); $projectSeries = analytics_series($range, $st->fetchAll(), 'k', 'v');
+
+    $st = $pdo->prepare("SELECT status, COUNT(*) c FROM projects WHERE client_id=? GROUP BY status ORDER BY c DESC");
+    $st->execute([$uid]); $projectStatus = $st->fetchAll();
+    $st = $pdo->prepare("SELECT status, COUNT(*) c, COALESCE(SUM(total),0) total FROM invoices WHERE client_id=? GROUP BY status ORDER BY c DESC");
+    $st->execute([$uid]); $invoiceStatus = $st->fetchAll();
+    $st = $pdo->prepare("SELECT COALESCE(s.name,'Unspecified') name, COUNT(*) c FROM projects p LEFT JOIN services s ON s.id=p.service_id WHERE p.client_id=? GROUP BY name ORDER BY c DESC LIMIT 6");
+    $st->execute([$uid]); $serviceMix = $st->fetchAll();
+
+    $st = $pdo->prepare("SELECT p.id,p.ref_no,p.title,p.status,p.progress,p.updated_at,s.name service FROM projects p LEFT JOIN services s ON s.id=p.service_id WHERE p.client_id=? ORDER BY p.updated_at DESC LIMIT 6");
+    $st->execute([$uid]); $recentProjects = $st->fetchAll();
+    $st = $pdo->prepare("SELECT i.id,i.invoice_no,i.status,i.total,i.amount_paid,i.due_date FROM invoices i WHERE i.client_id=? ORDER BY i.created_at DESC LIMIT 6");
+    $st->execute([$uid]); $recentInvoices = $st->fetchAll();
+
+    $totalBilled = (float)($inv[1] ?? 0);
+    $totalPaidPeriod = (float)($inv[2] ?? 0);
+    $kpis = [
+        ['key'=>'active_projects','label'=>'Active projects','value'=>$active,'format'=>'number','sub'=>$pendingRequests.' awaiting review/quote','tone'=>'blue'],
+        ['key'=>'completed','label'=>'Completed projects','value'=>$completedTotal,'format'=>'number','tone'=>'green'],
+        ['key'=>'outstanding','label'=>'Outstanding balance','value'=>(float)$out[1],'format'=>'money','sub'=>((int)$out[0]).' open invoice(s)','tone'=>((float)$out[1])>0?'amber':'green'],
+        ['key'=>'paid_period','label'=>'Payments (period)','value'=>$paidInPeriod,'format'=>'money','change'=>analytics_change($paidInPeriod,$prevPaid),'tone'=>'green'],
+        ['key'=>'billed_period','label'=>'Billed (period)','value'=>$totalBilled,'format'=>'money','sub'=>((int)$inv[0]).' invoice(s) issued','tone'=>'violet'],
+        ['key'=>'paid_on_invoices','label'=>'Paid on issued invoices','value'=>$totalPaidPeriod,'format'=>'money','tone'=>'cyan'],
+    ];
+
+    api_ok([
+        'role' => 'client',
+        'scope' => 'personal',
+        'range' => ['preset'=>$range['preset'],'label'=>$range['label'],'from'=>$range['from'],'to'=>$range['to'],'days'=>$range['days'],'bucket'=>$range['bucket']],
+        'kpis' => $kpis,
+        'series' => [
+            'invoices' => $invoiceSeries,
+            'payments' => $paymentSeries,
+            'projects' => $projectSeries,
+        ],
+        'distributions' => [
+            'project_status' => $projectStatus,
+            'invoice_status' => $invoiceStatus,
+            'service_mix' => $serviceMix,
+        ],
+        'recent_projects' => $recentProjects,
+        'recent_invoices' => $recentInvoices,
+        'generated_at' => date('c'),
+    ]);
 }

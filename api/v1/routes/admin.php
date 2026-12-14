@@ -80,6 +80,9 @@ function handle_admin(string $method, array $seg): bool
     if ($what === 'reports' && $method === 'GET') {
         admin_reports();
     }
+    if ($what === 'analytics' && $method === 'GET') {
+        admin_analytics($user);
+    }
     if ($what === 'settings') {
         if ($method === 'GET') admin_settings_get();
         if (in_array($method, ['PATCH', 'PUT', 'POST'], true)) admin_settings_update();
@@ -1451,5 +1454,290 @@ function admin_notifications(array $user): never
     api_ok([
         'notifications' => $st->fetchAll(),
         'unread' => unread_notifications((int)$user['id']),
+    ]);
+}
+/* ------------------------------------------------------------------ */
+/* Analytics (role-aware, date-filtered)                               */
+/* ------------------------------------------------------------------ */
+
+function analytics_range(string $preset, ?string $from, ?string $to): array
+{
+    $today = new DateTimeImmutable('today');
+    $start = $today;
+    $end = $today->setTime(23, 59, 59);
+    $label = 'Last 30 days';
+    switch ($preset) {
+        case 'today':
+            $label = 'Today';
+            break;
+        case 'yesterday':
+            $start = $today->modify('-1 day');
+            $end = $today->modify('-1 day')->setTime(23, 59, 59);
+            $label = 'Yesterday';
+            break;
+        case '7d':
+            $start = $today->modify('-6 days');
+            $label = 'Last 7 days';
+            break;
+        case '30d':
+            $start = $today->modify('-29 days');
+            $label = 'Last 30 days';
+            break;
+        case '90d':
+            $start = $today->modify('-89 days');
+            $label = 'Last 90 days';
+            break;
+        case 'this_month':
+            $start = $today->modify('first day of this month');
+            $label = 'This month';
+            break;
+        case 'last_month':
+            $start = $today->modify('first day of last month');
+            $end = $today->modify('last day of last month')->setTime(23, 59, 59);
+            $label = 'Last month';
+            break;
+        case 'this_quarter':
+            $m = (int)$today->format('n');
+            $qStartMonth = $m - (($m - 1) % 3);
+            $start = $today->setDate((int)$today->format('Y'), $qStartMonth, 1);
+            $label = 'This quarter';
+            break;
+        case 'this_year':
+            $start = $today->setDate((int)$today->format('Y'), 1, 1);
+            $label = 'This year';
+            break;
+        case 'last_year':
+            $y = (int)$today->format('Y') - 1;
+            $start = $today->setDate($y, 1, 1);
+            $end = $today->setDate($y, 12, 31)->setTime(23, 59, 59);
+            $label = 'Last year';
+            break;
+        case 'custom':
+            $sf = $from ? DateTimeImmutable::createFromFormat('Y-m-d', $from) : false;
+            $st = $to ? DateTimeImmutable::createFromFormat('Y-m-d', $to) : false;
+            if ($sf && $st) {
+                $start = $sf->setTime(0, 0, 0);
+                $end = $st->setTime(23, 59, 59);
+                if ($end < $start) { [$start, $end] = [$end, $start]; }
+                $label = $start->format('d M Y') . ' - ' . $end->format('d M Y');
+            } else {
+                $start = $today->modify('-29 days');
+                $preset = '30d';
+            }
+            break;
+        default:
+            $start = $today->modify('-29 days');
+            $preset = '30d';
+            break;
+    }
+    $days = max(1, (int)$start->diff($end)->days + 1);
+    $prevEnd = $start->modify('-1 second');
+    $prevStart = $start->modify('-' . $days . ' days');
+    $bucket = $days <= 31 ? 'day' : 'month';
+    return [
+        'preset' => $preset,
+        'label' => $label,
+        'from' => $start->format('Y-m-d'),
+        'to' => $end->format('Y-m-d'),
+        'days' => $days,
+        'bucket' => $bucket,
+        'start' => $start->format('Y-m-d 00:00:00'),
+        'end' => $end->format('Y-m-d 23:59:59'),
+        'prev_start' => $prevStart->format('Y-m-d 00:00:00'),
+        'prev_end' => $prevEnd->format('Y-m-d H:i:s'),
+    ];
+}
+
+function analytics_buckets(array $range): array
+{
+    $out = [];
+    if ($range['bucket'] === 'day') {
+        $cur = new DateTimeImmutable($range['from']);
+        $end = new DateTimeImmutable($range['to']);
+        while ($cur <= $end) {
+            $key = $cur->format('Y-m-d');
+            $out[$key] = ['key' => $key, 'label' => $cur->format('d M')];
+            $cur = $cur->modify('+1 day');
+        }
+        return $out;
+    }
+    $cur = (new DateTimeImmutable($range['from']))->modify('first day of this month');
+    $end = (new DateTimeImmutable($range['to']))->modify('first day of this month');
+    while ($cur <= $end) {
+        $key = $cur->format('Y-m');
+        $out[$key] = ['key' => $key, 'label' => $cur->format('M Y')];
+        $cur = $cur->modify('+1 month');
+    }
+    return $out;
+}
+
+function analytics_series(array $range, array $rows, string $keyField, string $valueField): array
+{
+    $buckets = analytics_buckets($range);
+    $map = [];
+    foreach ($rows as $r) {
+        $k = (string)($r[$keyField] ?? '');
+        $map[$k] = (float)($r[$valueField] ?? 0);
+    }
+    $series = [];
+    foreach ($buckets as $k => $b) {
+        $series[] = ['key' => $k, 'label' => $b['label'], 'value' => round($map[$k] ?? 0, 2)];
+    }
+    return $series;
+}
+
+function analytics_change(float $current, float $previous): ?float
+{
+    if (abs($previous) < 0.00001) return $current > 0 ? 100.0 : null;
+    return round((($current - $previous) / abs($previous)) * 100, 1);
+}
+function admin_analytics(array $user): never
+{
+    $pdo = db();
+    $preset = trim((string)($_GET['range'] ?? '30d'));
+    $range = analytics_range($preset, $_GET['from'] ?? null, $_GET['to'] ?? null);
+    $isAdmin = ($user['role'] ?? '') === 'admin';
+    $uid = (int)$user['id'];
+    $scopeWhere = $isAdmin ? '' : ' AND (p.assigned_to = ?)';
+    $scopeParams = $isAdmin ? [] : [$uid];
+    $taskScopeWhere = $isAdmin ? '' : ' AND (t.assigned_to = ? OR t.created_by = ?)';
+    $taskScopeParams = $isAdmin ? [] : [$uid, $uid];
+
+    $periodExpr = $range['bucket'] === 'day' ? "DATE(%s)" : "DATE_FORMAT(%s,'%%Y-%%m')";
+    $payKey = sprintf($periodExpr, 'COALESCE(pay.confirmed_at, pay.created_at)');
+    $expKey = sprintf($periodExpr, 'e.expense_date');
+    $projKey = sprintf($periodExpr, 'p.submitted_at');
+    $taskKey = sprintf($periodExpr, 't.created_at');
+
+    // KPIs (current period)
+    $st = $pdo->prepare("SELECT COUNT(*) c, COALESCE(SUM(total),0) s, COALESCE(SUM(amount_paid),0) p FROM invoices WHERE created_at BETWEEN ? AND ?");
+    $st->execute([$range['start'], $range['end']]);
+    $inv = $st->fetch() ?: ['c'=>0,'s'=>0,'p'=>0];
+
+    $st = $pdo->prepare("SELECT COALESCE(SUM(amount),0) FROM payments pay WHERE pay.status='confirmed' AND COALESCE(pay.confirmed_at, pay.created_at) BETWEEN ? AND ?");
+    $st->execute([$range['start'], $range['end']]);
+    $revenue = (float)$st->fetchColumn();
+
+    $st = $pdo->prepare("SELECT COALESCE(SUM(amount),0) FROM payments pay WHERE pay.status='pending' AND pay.created_at BETWEEN ? AND ?");
+    $st->execute([$range['start'], $range['end']]);
+    $pendingPayments = (float)$st->fetchColumn();
+
+    $st = $pdo->prepare("SELECT COALESCE(SUM(amount),0) FROM expenses e WHERE e.expense_date BETWEEN ? AND ?");
+    $st->execute([substr($range['start'],0,10), substr($range['end'],0,10)]);
+    $expenses = (float)$st->fetchColumn();
+
+    $st = $pdo->prepare("SELECT COUNT(*) FROM projects p WHERE p.submitted_at BETWEEN ? AND ?" . $scopeWhere);
+    $st->execute(array_merge([$range['start'], $range['end']], $scopeParams));
+    $newProjects = (int)$st->fetchColumn();
+
+    $st = $pdo->prepare("SELECT COUNT(*) FROM projects p WHERE p.completed_at BETWEEN ? AND ?" . $scopeWhere);
+    $st->execute(array_merge([$range['start'], $range['end']], $scopeParams));
+    $completedProjects = (int)$st->fetchColumn();
+
+    $activeProjects = (int)$pdo->query("SELECT COUNT(*) FROM projects p WHERE p.status NOT IN ('COMPLETED','CANCELLED')" . ($isAdmin ? '' : " AND p.assigned_to=".(int)$uid))->fetchColumn();
+    $totalClients = $isAdmin ? (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role='client' AND active=1")->fetchColumn() : null;
+    $newClients = $isAdmin ? (function() use($pdo,$range){ $s=$pdo->prepare("SELECT COUNT(*) FROM users WHERE role='client' AND created_at BETWEEN ? AND ?"); $s->execute([$range['start'],$range['end']]); return (int)$s->fetchColumn(); })() : null;
+
+    $st = $pdo->prepare("SELECT COUNT(*) FROM project_tasks t WHERE t.status='COMPLETED' AND t.updated_at BETWEEN ? AND ?" . $taskScopeWhere);
+    $st->execute(array_merge([$range['start'], $range['end']], $taskScopeParams));
+    $tasksCompleted = (int)$st->fetchColumn();
+    $st = $pdo->prepare("SELECT COUNT(*) FROM project_tasks t WHERE t.status!='COMPLETED'" . $taskScopeWhere);
+    $st->execute($taskScopeParams);
+    $tasksOpen = (int)$st->fetchColumn();
+
+    $outstanding = (float)$pdo->query("SELECT COALESCE(SUM(total-amount_paid),0) FROM invoices WHERE status IN ('sent','partially_paid','overdue')")->fetchColumn();
+    $overdue = (float)$pdo->query("SELECT COALESCE(SUM(total-amount_paid),0) FROM invoices WHERE status='overdue' OR (status IN ('sent','partially_paid') AND due_date IS NOT NULL AND due_date < CURDATE())")->fetchColumn();
+
+    // previous period
+    $st = $pdo->prepare("SELECT COALESCE(SUM(amount),0) FROM payments pay WHERE pay.status='confirmed' AND COALESCE(pay.confirmed_at, pay.created_at) BETWEEN ? AND ?");
+    $st->execute([$range['prev_start'], $range['prev_end']]);
+    $prevRevenue = (float)$st->fetchColumn();
+    $st = $pdo->prepare("SELECT COALESCE(SUM(amount),0) FROM expenses e WHERE e.expense_date BETWEEN ? AND ?");
+    $st->execute([substr($range['prev_start'],0,10), substr($range['prev_end'],0,10)]);
+    $prevExpenses = (float)$st->fetchColumn();
+    $st = $pdo->prepare("SELECT COUNT(*) FROM projects p WHERE p.submitted_at BETWEEN ? AND ?" . $scopeWhere);
+    $st->execute(array_merge([$range['prev_start'], $range['prev_end']], $scopeParams));
+    $prevNewProjects = (int)$st->fetchColumn();
+    $st = $pdo->prepare("SELECT COUNT(*) FROM projects p WHERE p.completed_at BETWEEN ? AND ?" . $scopeWhere);
+    $st->execute(array_merge([$range['prev_start'], $range['prev_end']], $scopeParams));
+    $prevCompleted = (int)$st->fetchColumn();
+    $st = $pdo->prepare("SELECT COUNT(*) FROM project_tasks t WHERE t.status='COMPLETED' AND t.updated_at BETWEEN ? AND ?" . $taskScopeWhere);
+    $st->execute(array_merge([$range['prev_start'], $range['prev_end']], $taskScopeParams));
+    $prevTasksCompleted = (int)$st->fetchColumn();
+
+    // series
+    $st = $pdo->prepare("SELECT $payKey k, SUM(amount) v FROM payments pay WHERE pay.status='confirmed' AND COALESCE(pay.confirmed_at, pay.created_at) BETWEEN ? AND ? GROUP BY k ORDER BY k");
+    $st->execute([$range['start'], $range['end']]);
+    $revenueSeries = analytics_series($range, $st->fetchAll(), 'k', 'v');
+
+    $st = $pdo->prepare("SELECT $expKey k, SUM(amount) v FROM expenses e WHERE e.expense_date BETWEEN ? AND ? GROUP BY k ORDER BY k");
+    $st->execute([substr($range['start'],0,10), substr($range['end'],0,10)]);
+    $expenseSeries = analytics_series($range, $st->fetchAll(), 'k', 'v');
+
+    $st = $pdo->prepare("SELECT $projKey k, COUNT(*) v FROM projects p WHERE p.submitted_at BETWEEN ? AND ?" . $scopeWhere . " GROUP BY k ORDER BY k");
+    $st->execute(array_merge([$range['start'], $range['end']], $scopeParams));
+    $projectSeries = analytics_series($range, $st->fetchAll(), 'k', 'v');
+
+    $st = $pdo->prepare("SELECT $taskKey k, COUNT(*) v FROM project_tasks t WHERE t.created_at BETWEEN ? AND ?" . $taskScopeWhere . " GROUP BY k ORDER BY k");
+    $st->execute(array_merge([$range['start'], $range['end']], $taskScopeParams));
+    $taskSeries = analytics_series($range, $st->fetchAll(), 'k', 'v');
+
+    // distributions
+    $projectStatus = $pdo->query("SELECT status, COUNT(*) c FROM projects p WHERE 1=1" . ($isAdmin ? '' : " AND p.assigned_to=".(int)$uid) . " GROUP BY status ORDER BY c DESC")->fetchAll();
+    $invoiceStatus = $pdo->query("SELECT status, COUNT(*) c, COALESCE(SUM(total),0) total, COALESCE(SUM(amount_paid),0) paid FROM invoices GROUP BY status ORDER BY c DESC")->fetchAll();
+    $expenseByCategory = $pdo->prepare("SELECT category, SUM(amount) total FROM expenses WHERE expense_date BETWEEN ? AND ? GROUP BY category ORDER BY total DESC LIMIT 8");
+    $expenseByCategory->execute([substr($range['start'],0,10), substr($range['end'],0,10)]);
+    $expenseByCategory = $expenseByCategory->fetchAll();
+    $paymentMethods = $pdo->prepare("SELECT method, COUNT(*) c, COALESCE(SUM(amount),0) total FROM payments WHERE status='confirmed' AND COALESCE(confirmed_at,created_at) BETWEEN ? AND ? GROUP BY method ORDER BY total DESC");
+    $paymentMethods->execute([$range['start'], $range['end']]);
+    $paymentMethods = $paymentMethods->fetchAll();
+    $serviceMix = $pdo->query("SELECT COALESCE(s.name,'Unspecified') name, COUNT(*) c FROM projects p LEFT JOIN services s ON s.id=p.service_id WHERE p.status NOT IN ('CANCELLED')" . ($isAdmin ? '' : " AND p.assigned_to=".(int)$uid) . " GROUP BY name ORDER BY c DESC LIMIT 8")->fetchAll();
+
+    $topClients = $isAdmin ? $pdo->query("SELECT u.full_name, u.company, COALESCE(SUM(pay.amount),0) total FROM payments pay JOIN invoices i ON i.id=pay.invoice_id JOIN users u ON u.id=i.client_id WHERE pay.status='confirmed' GROUP BY u.id ORDER BY total DESC LIMIT 6")->fetchAll() : [];
+    $taskStatus = $pdo->prepare("SELECT status, COUNT(*) c FROM project_tasks t WHERE 1=1" . $taskScopeWhere . " GROUP BY status ORDER BY c DESC");
+    $taskStatus->execute($taskScopeParams);
+    $taskStatus = $taskStatus->fetchAll();
+
+    $recent = $pdo->query("SELECT l.action, l.entity_type, l.created_at, u.full_name FROM activity_logs l LEFT JOIN users u ON u.id=l.user_id ORDER BY l.created_at DESC LIMIT 8")->fetchAll();
+
+    $kpis = [
+        ['key'=>'revenue','label'=>'Revenue (confirmed)','value'=>$revenue,'format'=>'money','change'=>analytics_change($revenue,$prevRevenue),'tone'=>'green'],
+        ['key'=>'expenses','label'=>'Expenses','value'=>$expenses,'format'=>'money','change'=>analytics_change($expenses,$prevExpenses),'tone'=>'amber','invert'=>true],
+        ['key'=>'net','label'=>'Net position','value'=>$revenue-$expenses,'format'=>'money','change'=>analytics_change($revenue-$expenses,$prevRevenue-$prevExpenses),'tone'=>($revenue-$expenses)>=0?'blue':'red'],
+        ['key'=>'outstanding','label'=>'Outstanding balance','value'=>$outstanding,'format'=>'money','sub'=>money($overdue, settings('currency','UGX')).' overdue','tone'=>'violet'],
+        ['key'=>'active_projects','label'=>'Active projects','value'=>$activeProjects,'format'=>'number','sub'=>$newProjects.' new in period','tone'=>'blue'],
+        ['key'=>'completed_projects','label'=>'Completed (period)','value'=>$completedProjects,'format'=>'number','change'=>analytics_change($completedProjects,$prevCompleted),'tone'=>'green'],
+        ['key'=>'tasks_completed','label'=>'Tasks completed','value'=>$tasksCompleted,'format'=>'number','change'=>analytics_change($tasksCompleted,$prevTasksCompleted),'sub'=>$tasksOpen.' still open','tone'=>'cyan'],
+        ['key'=>'pending_payments','label'=>'Pending payments','value'=>$pendingPayments,'format'=>'money','tone'=>'amber'],
+    ];
+    if ($isAdmin) {
+        $kpis[] = ['key'=>'clients','label'=>'Active clients','value'=>$totalClients,'format'=>'number','sub'=>$newClients.' new in period','tone'=>'blue'];
+        $kpis[] = ['key'=>'invoices','label'=>'Invoices issued','value'=>(int)$inv['c'],'format'=>'number','sub'=>money((float)$inv['s'], settings('currency','UGX')).' billed','tone'=>'violet'];
+    }
+
+    api_ok([
+        'role' => $user['role'],
+        'scope' => $isAdmin ? 'organization' : 'assigned',
+        'range' => ['preset'=>$range['preset'],'label'=>$range['label'],'from'=>$range['from'],'to'=>$range['to'],'days'=>$range['days'],'bucket'=>$range['bucket']],
+        'kpis' => $kpis,
+        'series' => [
+            'revenue' => $revenueSeries,
+            'expenses' => $expenseSeries,
+            'projects' => $projectSeries,
+            'tasks' => $taskSeries,
+        ],
+        'distributions' => [
+            'project_status' => $projectStatus,
+            'invoice_status' => $invoiceStatus,
+            'expense_categories' => $expenseByCategory,
+            'payment_methods' => $paymentMethods,
+            'service_mix' => $serviceMix,
+            'task_status' => $taskStatus,
+        ],
+        'rankings' => [
+            'top_clients' => $topClients,
+        ],
+        'recent_activity' => $recent,
+        'generated_at' => date('c'),
     ]);
 }
