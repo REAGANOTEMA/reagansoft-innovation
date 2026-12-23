@@ -24,7 +24,7 @@ export function ProjectDetail() {
   );
 
   if (!project) {
-    if (loading) return <div className="container-x py-20"><LoadingBlock label="Loading case study…" /></div>;
+    if (loading) return <div className="container-x py-20"><LoadingBlock label="Loading case study...…" /></div>;
     return (
       <div className="container-x py-20">
         <ErrorBlock message={error || 'That case study could not be found.'} onRetry={reload} />
@@ -62,7 +62,7 @@ export function ProjectDetail() {
               <dl className="mt-7 grid grid-cols-2 gap-4 border-t border-brand-100 pt-5 sm:grid-cols-3">
                 <div>
                   <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink-faint">Service</dt>
-                  <dd className="mt-1 text-[13px] font-semibold text-navy-900">{project.service ?? 'Custom'}</dd>
+                  <dd className="mt-1 text-[13px] font-semibold text-navy-900">{(project.service ?? 'Custom')}</dd>
                 </div>
                 <div>
                   <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink-faint">Completed</dt>
@@ -139,13 +139,13 @@ export function ProjectDetail() {
               <div className="rounded-3xl bg-navy-950 p-6 text-white">
                 <h2 className="font-display text-lg font-semibold">Outcome</h2>
                 <p className="mt-2 text-[13px] leading-relaxed text-white/60">
-                  The platform is in active use by the client team, with structured data, role-based access and a documented support
+                  The platform is in active use by the client team, with structured data, role based access and a documented support
                   path. It is maintained by Reagansoft under an ongoing agreement.
                 </p>
                 <div className="mt-5 grid grid-cols-3 gap-3">
                   {[
                     ['Status', 'Live'],
-                    ['Progress', `${project.progress ?? 100}%`],
+                    ['Progress', `${(project.progress ?? 100)}%`],
                     ['Support', 'Ongoing'],
                   ].map(([label, value]) => (
                     <div key={label} className="rounded-xl bg-white/[0.06] p-3">
@@ -164,7 +164,7 @@ export function ProjectDetail() {
               <ul className="mt-4 space-y-3 text-[12.5px]">
                 <li className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 text-ink-muted"><Layers3 className="h-3.5 w-3.5" /> Service</span>
-                  <span className="font-semibold text-navy-900">{project.service ?? 'Custom'}</span>
+                  <span className="font-semibold text-navy-900">{(project.service ?? 'Custom')}</span>
                 </li>
                 <li className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 text-ink-muted"><CalendarDays className="h-3.5 w-3.5" /> Completed</span>
@@ -172,7 +172,7 @@ export function ProjectDetail() {
                 </li>
                 <li className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 text-ink-muted"><Check className="h-3.5 w-3.5" /> Progress</span>
-                  <span className="font-semibold text-emerald-600">{project.progress ?? 100}%</span>
+                  <span className="font-semibold text-emerald-600">{(project.progress ?? 100)}%</span>
                 </li>
               </ul>
               {project.website_url && (
@@ -183,7 +183,7 @@ export function ProjectDetail() {
             </div>
 
             <div className="rounded-3xl border border-brand-100 bg-white p-6">
-              <h3 className="font-display text-base font-semibold text-navy-900">Have a similar brief?</h3>
+              <h3 className="font-display text-base font-semibold text-navy-900">Have a similar brief, </h3>
               <p className="mt-2 text-[12.5px] leading-relaxed text-ink-muted">Send it over. We will reply with a scoped plan and a fixed quote.</p>
               <Link to="/contact" className="btn-primary btn-sm mt-4 w-full">
                 Talk to us <ArrowRight className="h-3.5 w-3.5" />

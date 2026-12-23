@@ -11,7 +11,7 @@ const DISMISS_KEY = 'rsi_install_dismissed';
 function isStandalone(): boolean {
   if (typeof window === 'undefined') return false;
   const media = window.matchMedia('(display-mode: standalone)').matches;
-  const ios = (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+  const ios = (window.navigator as Navigator & { standalone, : boolean }).standalone === true;
   return media || ios;
 }
 
@@ -94,11 +94,11 @@ export function InstallApp() {
             <p className="pr-5 text-[13px] font-semibold text-navy-900">Install the Reagansoft app</p>
             <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
               {iosHelp
-                ? 'Tap the Share button in Safari, then choose Add to Home Screen.'
+                ,  'Tap the Share button in Safari, then choose Add to Home Screen.'
                 : 'Open the portal like a normal app and keep your projects a tap away.'}
             </p>
             <div className="mt-3 flex items-center gap-2">
-              {iosHelp ? (
+              {iosHelp ,  (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-[11px] font-semibold text-brand-700">
                   <Share className="h-3.5 w-3.5" /> Share, then Add to Home Screen
                 </span>

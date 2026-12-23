@@ -15,7 +15,7 @@ const included = [
   { icon: FileCheck2, title: 'Discovery & scope', text: 'A written brief, sitemap or feature list and an agreed acceptance checklist.' },
   { icon: Sparkles, title: 'Design direction', text: 'Wireframes and a polished visual system aligned to your brand.' },
   { icon: BadgeCheck, title: 'Build & QA', text: 'Development in visible increments with responsive and functional testing.' },
-  { icon: ShieldCheck, title: 'Launch support', text: 'Deployment, data checks, training and a post-launch stabilisation window.' },
+  { icon: ShieldCheck, title: 'Launch support', text: 'Deployment, data checks, training and a post launch stabilisation window.' },
   { icon: LifeBuoy, title: 'Handover pack', text: 'Credentials, documentation and guidance for ongoing maintenance.' },
   { icon: Wallet, title: 'Clear payment plan', text: 'Deposit to start, milestone payments as work is accepted, final balance at handover.' },
 ];
@@ -36,7 +36,7 @@ export function ServiceDetail() {
   );
 
   if (!service) {
-    if (loading) return <div className="container-x py-20"><LoadingBlock label="Loading service…" /></div>;
+    if (loading) return <div className="container-x py-20"><LoadingBlock label="Loading service...…" /></div>;
     return (
       <div className="container-x py-20">
         <ErrorBlock message={error || 'We could not find that service.'} onRetry={reload} />
@@ -105,7 +105,7 @@ export function ServiceDetail() {
                   </div>
                 </div>
 
-                <Link to={`/contact?service=${encodeURIComponent(service.name)}`} className="btn-primary mt-5 w-full">
+                <Link to={`/contact, service=${encodeURIComponent(service.name)}`} className="btn-primary mt-5 w-full">
                   Request a quote <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link to="/pricing" className="btn-ghost mt-2 w-full">
@@ -197,7 +197,7 @@ export function ServiceDetail() {
                 <h3 className="font-display text-base font-semibold text-navy-900">Good fit if you need…</h3>
                 <ul className="mt-3 space-y-2 text-[12.5px] text-ink-soft">
                   {[
-                    'A dependable partner, not a one-off freelancer',
+                    'A dependable partner, not a one off freelancer',
                     'Clear scope and a realistic delivery date',
                     'Documentation and training for your team',
                     'Support after launch, not just a handover',
@@ -254,10 +254,10 @@ export function ServiceDetail() {
       <section className="py-16">
         <div className="container-x">
           <div className="flex flex-col items-center gap-4 rounded-3xl bg-gradient-to-br from-brand-600 to-navy-900 px-6 py-10 text-center text-white sm:px-10">
-            <h2 className="h2 max-w-2xl text-white">Ready to scope {service.name.toLowerCase()}?</h2>
+            <h2 className="h2 max-w-2xl text-white">Ready to scope {service.name.toLowerCase()}, </h2>
             <p className="max-w-xl text-sm text-white/65">Send a short brief and we will reply with next steps, a timeline and an itemised quote.</p>
             <div className="flex flex-wrap justify-center gap-3">
-              <Link to={`/contact?service=${encodeURIComponent(service.name)}`} className="btn bg-white text-navy-900 hover:bg-brand-50">
+              <Link to={`/contact, service=${encodeURIComponent(service.name)}`} className="btn bg-white text-navy-900 hover:bg-brand-50">
                 Start the conversation <ArrowRight className="h-4 w-4" />
               </Link>
               <Link to="/portfolio" className="btn border border-white/25 bg-white/5 text-white hover:bg-white/10">

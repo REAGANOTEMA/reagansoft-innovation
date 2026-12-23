@@ -20,14 +20,14 @@ const principles = [
 const milestones = [
   { year: 'The start', title: 'A studio in Jinja', text: 'Reagansoft began with a simple observation: local organisations were being sold websites they could not maintain or grow.' },
   { year: 'The shift', title: 'From pages to platforms', text: 'Client demand moved from brochures to systems, stock, billing, school records, bookings and payments.' },
-  { year: 'Today', title: 'A full delivery partner', text: 'We now cover strategy, design, engineering, deployment, training and long-term support across Uganda.' },
+  { year: 'Today', title: 'A full delivery partner', text: 'We now cover strategy, design, engineering, deployment, training and long term support across Uganda.' },
   { year: 'Next', title: 'Deeper integration', text: 'Our roadmap focuses on data, automation and secure integrations that connect the tools businesses already use.' },
 ];
 
 export function About() {
   usePageMeta(
     'About Reagansoft Innovation, Software studio in Jinja, Uganda',
-    'Meet the team behind Reagansoft Innovation Limited: a Ugandan software studio building websites, business systems and mobile apps with long-term support.',
+    'Meet the team behind Reagansoft Innovation Limited: a Ugandan software studio building websites, business systems and mobile apps with long term support.',
   );
 
   const { settings, stats } = useSite();
@@ -447,7 +447,7 @@ export function About() {
               <div className="aurora opacity-70" />
               <div className="relative grid items-center gap-8 lg:grid-cols-[1.4fr_0.6fr]">
                 <div>
-                  <h2 className="h2 text-white">Have a process that needs fixing?</h2>
+                  <h2 className="h2 text-white">Have a process that needs fixing, </h2>
                   <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/60">
                     Bring the messy version. We will help you see what can be simplified, what should be automated and what can wait.
                   </p>

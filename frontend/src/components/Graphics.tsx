@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Bot,
   Boxes,
   BrainCircuit,
   Building2,
@@ -48,6 +49,9 @@ const iconMap: Record<string, LucideIcon> = {
   ai: BrainCircuit,
   boxes: Boxes,
   sparkles: Sparkles,
+  bot: Bot,
+  robot: Bot,
+  'cloud-ai': Cloud,
 };
 
 export function ServiceGlyph({ name, className }: { name: string; className?: string }) {

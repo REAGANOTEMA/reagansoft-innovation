@@ -39,43 +39,54 @@ const industries = [
   { key: 'ngos', label: 'NGOs' },
 ];
 
+const industries = [
+  { key: 'commerce', label: 'Retail and commerce' },
+  { key: 'education', label: 'Schools and training' },
+  { key: 'health', label: 'Health and clinics' },
+  { key: 'logistics', label: 'Logistics and field teams' },
+  { key: 'hospitality', label: 'Hospitality' },
+  { key: 'agriculture', label: 'Agriculture' },
+  { key: 'government', label: 'Public sector' },
+  { key: 'ngos', label: 'NGOs and community' },
+];
+
 const values = [
   {
     icon: Compass,
-    title: 'Built around your operation',
-    text: 'We start with how your organisation actually works, then design the system, not the other way round.',
+    title: 'Built around your real goals',
+    text: 'We listen first, then shape software, AI, and robotics that fit the way your team works and the future you want to create.',
   },
   {
     icon: Workflow,
-    title: 'One team, end to end',
-    text: 'Strategy, design, engineering, deployment and training are handled by the same people who answer your calls.',
+    title: 'One caring team, end to end',
+    text: 'Strategy, design, engineering, deployment, and training stay with the same people who know your name and answer your calls.',
   },
   {
     icon: ShieldCheck,
-    title: 'Secure by default',
-    text: 'Role-based access, audited actions, encrypted sessions and disciplined release checks on every build.',
+    title: 'Safe, reliable, and ready to grow',
+    text: 'Every solution is built with security, quality checks, and clear handover so you can trust it from day one.',
   },
   {
     icon: LifeBuoy,
-    title: 'We stay after launch',
-    text: 'Monitoring, maintenance and improvements are part of the relationship, not an afterthought.',
+    title: 'Support that stays close',
+    text: 'After launch we keep improving, monitoring, and guiding your team so your technology keeps delivering value.',
   },
 ];
 
 const process = [
-  { step: '01', title: 'Discover', text: 'A structured conversation about goals, users, constraints and budget.' },
-  { step: '02', title: 'Design', text: 'Architecture, wireframes and a visual direction you can react to early.' },
-  { step: '03', title: 'Build', text: 'Weekly increments, demo links and a shared board so progress is visible.' },
-  { step: '04', title: 'Launch', text: 'Testing, data migration, training and a calm, supervised go-live.' },
-  { step: '05', title: 'Evolve', text: 'Support, monitoring and roadmap work that keeps the product relevant.' },
+  { step: '01', title: 'Listen', text: 'We learn about your goals, your people, and the challenge you want to solve.' },
+  { step: '02', title: 'Design', text: 'We shape a clear solution, visual direction, and plan you can feel confident about.' },
+  { step: '03', title: 'Build', text: 'We engineer in visible steps, sharing demos so you always know what is coming next.' },
+  { step: '04', title: 'Launch', text: 'We test carefully, train your team, and go live with calm, hands on support.' },
+  { step: '05', title: 'Grow', text: 'We stay with you, improving performance and adding new possibilities over time.' },
 ];
 
-const stack = ['React', 'TypeScript', 'PHP 8', 'MySQL', 'Tailwind CSS', 'Flutter', 'Node.js', 'REST APIs', 'Linux', 'Payments', 'Cloud', 'Analytics'];
+const stack = ['React', 'TypeScript', 'PHP 8', 'MySQL', 'Flutter', 'Python', 'AI Agents', 'Robotics', 'Cloud', 'Mobile Money', 'REST APIs', 'Analytics'];
 
 export function Home() {
   usePageMeta(
-    'Reagansoft Innovation Limited, Software studio in Jinja, Uganda',
-    'Reagansoft Innovation designs and builds websites, business systems, ecommerce, mobile apps and custom software for organisations across Uganda.',
+    'Reagansoft Innovation Limited, Software, AI, and Robotics in Jinja, Uganda',
+    'Reagansoft Innovation builds custom software, AI automation, and business robotics that help Ugandan organisations grow with confidence.',
   );
 
   const { settings, services, portfolio, stats } = useSite();
@@ -91,7 +102,7 @@ export function Home() {
       <section className="relative overflow-hidden bg-navy-950 text-white">
         <div className="container-x relative py-6">
           <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 backdrop-blur">
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/35">Sectors we serve</span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/35">Who we build for</span>
             <div className="flex flex-1 flex-wrap items-center gap-x-6 gap-y-2">
               {industries.map((industry) => (
                 <Link
@@ -104,13 +115,13 @@ export function Home() {
               ))}
             </div>
             <span className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-white/30">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Open for Q1 2027
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Taking new projects in 2026
             </span>
           </div>
         </div>
       </section>
 
-      {/* Services */}
+      {/* Solutions */}
       <section className="relative py-20 sm:py-24">
         <div className="container-x">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -119,22 +130,21 @@ export function Home() {
                 eyebrow="What we do"
                 title={
                   <>
-                    Practical technology,
-                    <br className="hidden sm:block" /> built for real operations.
+                    Intelligent technology,<br className="hidden sm:block" /> built with a human touch.
                   </>
                 }
-                lead="From a first website to a full management platform, every engagement is scoped, designed and delivered with the same discipline."
+                lead="From beautiful websites to AI automation and business robotics, we bring your ideas to life with care, clarity, and world class engineering."
               />
             </Reveal>
             <Reveal delay={100}>
               <Link to="/services" className="btn-ghost btn-sm">
-                All {services.length || 14} services <ArrowRight className="h-3.5 w-3.5" />
+                Explore all services <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </Reveal>
           </div>
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {(featured.length ? featured : []).map((service, index) => (
+            {(featured.length ? featured : services.slice(0, 6)).map((service, index) => (
               <Reveal key={service.id} delay={index * 60}>
                 <Link to={`/services/${service.slug}`} className="card card-hover group flex h-full flex-col p-6">
                   <div className="flex items-start justify-between">
@@ -169,14 +179,14 @@ export function Home() {
           <Reveal>
             <SectionHeading
               eyebrow="Why Reagansoft"
-              title="A partner who understands the whole picture."
-              lead="We are a Ugandan studio with an engineering culture. That means honest scoping, clear communication and software that is documented, tested and easy to hand over."
+              title="A partner who cares about the whole picture."
+              lead="We are a Ugandan studio with a global mindset. We bring together software, AI, and robotics with honest guidance, clear communication, and solutions your team can truly own."
             />
             <div className="mt-8 space-y-3">
               {[
-                'Fixed scope, transparent milestones, no surprise invoices',
-                'You own your source code, data and hosting accounts',
-                'Training and documentation included with every delivery',
+                'Clear scope, transparent milestones, and no surprise invoices',
+                'You own your source code, data, and hosting accounts',
+                'Friendly training and documentation with every delivery',
               ].map((item) => (
                 <div key={item} className="flex items-start gap-3 text-sm text-ink-soft">
                   <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-100 text-emerald-600">
@@ -187,7 +197,7 @@ export function Home() {
               ))}
             </div>
             <Link to="/about" className="btn-dark btn-sm mt-8">
-              More about the studio <ArrowRight className="h-3.5 w-3.5" />
+              Meet the studio <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </Reveal>
 
@@ -215,8 +225,8 @@ export function Home() {
             <Reveal>
               <SectionHeading
                 eyebrow="Inside the studio"
-                title="Design, engineering and delivery under one roof."
-                lead="The screens our clients use are shaped by real designers and built by the same engineers who support them after launch."
+                title="Design, engineering, and innovation under one roof."
+                lead="From the first idea to the final launch, the same caring team designs, builds, and supports the digital experiences your customers will love."
               />
             </Reveal>
             <Reveal delay={100}>
@@ -240,7 +250,7 @@ export function Home() {
                 <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-6 text-white">
                   <div>
                     <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-brand-300">Engineering floor · Jinja</p>
-                    <p className="mt-1 font-display text-lg font-semibold">The people who build and support your systems.</p>
+                    <p className="mt-1 font-display text-lg font-semibold">Real people building software, AI, and robotics you can trust.</p>
                   </div>
                   <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-white/80 backdrop-blur">
                     Live studio
@@ -561,9 +571,9 @@ export function Home() {
           </Reveal>
           <div className="space-y-3">
             {[
-              { q: 'How much does a project cost?', a: `It depends on scope. Websites start at ${moneyBoth(5000000, settings.currency, rate)}, and management systems start at ${moneyBoth(40000000, settings.currency, rate)}. Every proposal is itemised.` },
-              { q: 'How long will it take?', a: 'A focused website can be ready in 2-4 weeks. Management systems usually take 6-12 weeks, delivered in usable increments rather than one big reveal.' },
-              { q: 'Do you support the system after launch?', a: 'Yes. Maintenance plans cover updates, backups, monitoring and small improvements, with a clear response window.' },
+              { q: 'How much does a project cost', a: `It depends on scope. Websites start at ${moneyBoth(5000000, settings.currency, rate)}, and management systems start at ${moneyBoth(40000000, settings.currency, rate)}. Every proposal is itemised.` },
+              { q: 'How long will it take', a: 'A focused website can be ready in 2-4 weeks. Management systems usually take 6-12 weeks, delivered in usable increments rather than one big reveal.' },
+              { q: 'Do you support the system after launch', a: 'Yes. Maintenance plans cover updates, backups, monitoring and small improvements, with a clear response window.' },
             ].map((item, index) => (
               <Reveal key={item.q} delay={index * 60}>
                 <details className="group rounded-2xl border border-brand-100 bg-white p-5 open:shadow-soft">

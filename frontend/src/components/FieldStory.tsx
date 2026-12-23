@@ -7,7 +7,7 @@ import { Reveal } from './Reveal';
 import { Tilt } from './Tilt';
 
 /** A quiet route-map illustration that gives the field story its own graphic signature. */
-export function FieldRouteArt({ className, idPrefix = 'field-route' }: { className?: string; idPrefix?: string }) {
+export function FieldRouteArt({ className, idPrefix = 'field-route' }: { className, : string; idPrefix, : string }) {
   const line = `${idPrefix}-line`;
   const glow = `${idPrefix}-glow`;
 
@@ -56,8 +56,8 @@ export function FieldRouteArt({ className, idPrefix = 'field-route' }: { classNa
         { x: 294, y: 44, label: 'CLIENT' },
       ].map((point, index) => (
         <g key={point.label}>
-          <circle cx={point.x} cy={point.y} r={index === 3 ? 9 : 7} fill="#062944" stroke="#7dd3fc" strokeOpacity="0.5" />
-          <circle cx={point.x} cy={point.y} r={index === 3 ? 3.5 : 2.5} fill={index === 3 ? '#a5e4ff' : '#4fb6ff'} />
+          <circle cx={point.x} cy={point.y} r={index === 3 ,  9 : 7} fill="#062944" stroke="#7dd3fc" strokeOpacity="0.5" />
+          <circle cx={point.x} cy={point.y} r={index === 3 ,  3.5 : 2.5} fill={index === 3 ,  '#a5e4ff' : '#4fb6ff'} />
           <text
             x={point.x}
             y={point.y + 21}
@@ -200,7 +200,7 @@ export function FieldStory() {
                 “Software makes more sense when you have stood where the work actually happens.”
               </blockquote>
               <p className="mt-3 text-[11.5px] text-white/50">
-                — {ceo}, Founder &amp; CEO
+                ,  {ceo}, Founder &amp; CEO
               </p>
             </div>
           </div>

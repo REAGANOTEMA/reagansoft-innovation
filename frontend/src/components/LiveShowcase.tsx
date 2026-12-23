@@ -16,6 +16,7 @@ import { asset } from '../lib/env';
 import { frameFit, HERO_SLIDES, isFullFrame, MEDIA, MEDIA_ALT } from '../lib/media';
 import { cn } from '../lib/cn';
 import type { Service } from '../lib/types';
+import { NeuralHero } from './NeuralHero';
 
 interface Slide {
   image: string;
@@ -33,86 +34,86 @@ interface Slide {
 const slides: Slide[] = [
   {
     image: MEDIA[HERO_SLIDES[0]],
-    channel: 'Web development',
-    eyebrow: 'Channel 01 · Websites',
-    title: 'Websites that ',
-    accent: 'earn their keep',
-    lead: 'A fast, secure website built around your business, designed to look right on every screen and still working properly years after launch.',
-    to: '/services/business-website',
-    cta: 'Explore website development',
-    note: 'From the first sketch to the last button, built by the same senior team.',
+    channel: 'AI automation',
+    eyebrow: 'Channel 01: Intelligent automation',
+    title: 'Software that ',
+    accent: 'thinks with you',
+    lead: 'We build warm, reliable systems and AI agents that handle routine work, follow up with clients, and give your team more time to do what people do best.',
+    to: '/services/ai-automation-and-autonomous-agents',
+    cta: 'Explore AI automation',
+    note: 'Built in Jinja, Uganda for businesses ready to grow with confidence.',
     alt: MEDIA_ALT.remoteWork,
   },
   {
     image: MEDIA[HERO_SLIDES[1]],
-    channel: 'Enterprise systems',
-    eyebrow: 'Channel 02 · Systems',
-    title: 'Systems built around ',
-    accent: 'how you work',
-    lead: 'Client portals, management dashboards and workflow automation, scoped module by module and approved by you before we write a line of code.',
-    to: '/services/business-systems',
-    cta: 'See business systems',
-    note: 'We sit with your team, learn the real workflow, then build around it.',
+    channel: 'Custom software',
+    eyebrow: 'Channel 02: Custom software',
+    title: 'Built around ',
+    accent: 'how you really work',
+    lead: 'From business platforms to mobile apps, we design software that feels natural to use and strong enough to run your daily operations.',
+    to: '/services/custom-software-development',
+    cta: 'See software services',
+    note: 'One caring team from discovery to launch and beyond.',
     alt: MEDIA_ALT.hireDevelopers,
   },
   {
     image: MEDIA[HERO_SLIDES[2]],
-    channel: 'Web & mobile apps',
-    eyebrow: 'Channel 03 · Applications',
-    title: 'One app, ',
+    channel: 'Web and mobile',
+    eyebrow: 'Channel 03: Web and mobile',
+    title: 'Beautiful products on ',
     accent: 'every screen',
-    lead: 'Business apps delivered for the browser, Android and iOS together, prepared, tested and published with your team.',
-    to: '/services/web-mobile-apps',
-    cta: 'View app development',
-    note: 'One product that feels at home on a laptop, a tablet and a phone.',
+    lead: 'Websites, ecommerce platforms, and mobile apps crafted to earn trust, load fast, and welcome your customers wherever they are.',
+    to: '/services/web-and-ecommerce-platforms',
+    cta: 'View web and mobile work',
+    note: 'Designed for real people, real phones, and real business goals.',
     alt: MEDIA_ALT.workspace,
   },
   {
     image: MEDIA[HERO_SLIDES[3]],
-    channel: 'Billing automation',
-    eyebrow: 'Channel 04 · Finance',
-    title: 'Receipts that ',
-    accent: 'issue themselves',
-    lead: 'Your shop, school or clinic sends a professional receipt the moment a client pays, with every payment recorded and easy to find again.',
-    to: '/services/receipt-billing',
-    cta: 'See billing automation',
-    note: 'Less paperwork, cleaner records and receipts your clients can trust.',
+    channel: 'AI chat assistants',
+    eyebrow: 'Channel 04: Virtual assistants',
+    title: 'A friendly guide for ',
+    accent: 'every customer',
+    lead: 'Custom AI chatbots and virtual assistants that answer questions, capture leads, and make your business feel present day and night.',
+    to: '/services/ai-chatbots-and-virtual-assistants',
+    cta: 'Meet AI assistants',
+    note: 'Helpful conversations, naturally connected to your business.',
     alt: MEDIA_ALT.codingHome,
   },
   {
     image: MEDIA[HERO_SLIDES[4]],
-    channel: 'Ecommerce',
-    eyebrow: 'Channel 05 · Commerce',
-    title: 'Online stores that ',
-    accent: 'actually sell',
-    lead: 'Product catalogues, cart, checkout and mobile money flows designed to turn visitors into paying customers.',
-    to: '/services/ecommerce',
-    cta: 'Explore ecommerce',
-    note: 'A storefront designed around how your customers actually pay.',
+    channel: 'Cloud and insights',
+    eyebrow: 'Channel 05: Cloud and analytics',
+    title: 'Clear decisions from ',
+    accent: 'living data',
+    lead: 'Cloud systems and predictive analytics that turn your information into guidance you can trust when planning your next move.',
+    to: '/services/machine-learning-and-predictive-analytics',
+    cta: 'See cloud and AI',
+    note: 'Modern tools, carefully introduced with your team.',
     alt: MEDIA_ALT.everything,
   },
   {
     image: MEDIA[HERO_SLIDES[5]],
-    channel: 'How we start',
-    eyebrow: 'Channel 06 · Process',
-    title: 'A clear ',
-    accent: '75% first payment',
-    lead: 'Your first payment is 75% of the written quote, credited in full. The remaining 25% is due at handover, with no hidden charges.',
-    to: '/process',
-    cta: 'How a project runs',
-    note: 'Clear terms from day one, so you always know where you stand.',
+    channel: 'Business robotics',
+    eyebrow: 'Channel 06: Business robotics',
+    title: 'Robotics built for ',
+    accent: 'real work',
+    lead: 'From smart service experiences to on site automation, we engineer robotics solutions that feel practical, safe, and ready for Uganda.',
+    to: '/services/business-robotics-engineering',
+    cta: 'Explore robotics',
+    note: 'Bold technology, delivered with hands on local support.',
     alt: MEDIA_ALT.homepageHero,
   },
   {
     image: MEDIA[HERO_SLIDES[6]],
-    channel: 'On-site support',
-    eyebrow: 'Channel 07 · Field work',
+    channel: 'On site partnership',
+    eyebrow: 'Channel 07: On site support',
     title: 'We come ',
-    accent: 'to your doorstep',
-    lead: 'From Jinja to your shop, school or office, we travel to see how the work really happens, then install, train and support the system where it is used.',
+    accent: 'to where you are',
+    lead: 'Our team visits your shop, school, office, or site to understand the real workflow, then builds and supports the right solution with you.',
     to: '/contact',
-    cta: 'Bring us to your team',
-    note: 'Real visits, real training and support after the launch.',
+    cta: 'Book a consultation',
+    note: 'Real people, real visits, and support that stays close.',
     alt: MEDIA_ALT.ceoBike,
   },
 ];
@@ -120,15 +121,15 @@ const slides: Slide[] = [
 const DURATION = 4500;
 
 const tickerItems = [
-  'Websites that earn their keep',
-  'Management systems',
-  'Ecommerce & mobile money',
+  'Custom software development',
+  'AI automation and autonomous agents',
+  'Business robotics engineering',
+  'AI chatbots and virtual assistants',
+  'Machine learning and predictive analytics',
+  'Cloud AI and digital transformation',
   'Web and mobile apps',
-  'Billing automation',
-  'Integrations & APIs',
-  'Support after launch',
-  'Jinja · Uganda',
-];
+  'Jinja, Uganda',
+]
 
 export function LiveShowcase({ services, stats }: { services: Service[]; stats: { projects: number; clients: number; services: number } }) {
   const [active, setActive] = useState(0);
@@ -229,20 +230,24 @@ export function LiveShowcase({ services, stats }: { services: Service[]; stats: 
         </div>
       ))}
 
+      <NeuralHero />
       <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-20" />
       <div className="cine-grain pointer-events-none absolute inset-0 z-[3]" />
-      <div className="cine-bars pointer-events-none absolute inset-0 z-[6]" />
       <div className="screen-scan absolute inset-0" />
       <div className="screen-sheen" />
       <div className="aurora opacity-70" />
-      <div className="lens-flare pointer-events-none absolute -right-20 top-[18%] h-72 w-72 rounded-full" aria-hidden="true" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2]"
-        style={{ background: 'radial-gradient(460px circle at var(--spot-x, 50%) var(--spot-y, 38%), rgba(79,182,255,0.16), transparent 66%)' }}
-      />
+      <div className="pointer-events-none absolute inset-0 z-[2]" aria-hidden="true" style={{ background: 'radial-gradient(800px circle at 20% 25%, rgba(79,182,255,0.18), transparent 55%), radial-gradient(500px circle at 78% 60%, rgba(232,174,46,0.10), transparent 60%)' }} />
       <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl glow-orb" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-10 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl glow-orb" />
+      <div aria-hidden="true" className="pointer-events-none absolute right-[10%] top-[15%] h-80 w-80 rounded-full bg-gold-500/10 blur-3xl glow-orb" />
+      <svg className="pointer-events-none absolute inset-0 z-[2] h-full w-full opacity-[0.16]" aria-hidden="true">
+        <defs>
+          <pattern id="circuit" x="0" y="0" width="180" height="180" patternUnits="userSpaceOnUse">
+            <path d="M20 20h40v40h40M100 20v40h40M20 100h40M120 100v40h40M60 140h40" fill="none" stroke="#7dd3fc" strokeWidth="0.8" />
+            <circle cx="20" cy="20" r="2" fill="#7dd3fc" /><circle cx="100" cy="60" r="2" fill="#e8ae2e" /><circle cx="60" cy="100" r="2" fill="#7dd3fc" /><circle cx="160" cy="140" r="2" fill="#7dd3fc" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#circuit)" />
+      </svg>
 
       {/* Broadcast bar */}
       <div className="relative z-20 border-b border-white/10 bg-navy-950/35 backdrop-blur">
@@ -454,7 +459,7 @@ export function LiveShowcase({ services, stats }: { services: Service[]; stats: 
             <button type="button" onClick={next} className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-white/70 transition hover:border-white/35 hover:text-white" aria-label="Next slide">
               <ChevronRight className="h-4 w-4" />
             </button>
-            <span className="ml-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/35">{paused ? 'Paused' : 'Auto-play'}</span>
+            <span className="ml-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/35">{paused ? 'Paused' : 'Auto play'}</span>
           </div>
 
           <div className="flex flex-1 items-center gap-2 sm:max-w-md">

@@ -42,7 +42,7 @@ function QuestionArt() {
         </g>
       ))}
       <text x="160" y="248" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" letterSpacing="2" fill="#7dd3fc" fillOpacity="0.7">
-        ANSWERS · NOT JARGON
+        ANSWERS, NOT JARGON
       </text>
     </svg>
   );
@@ -52,37 +52,37 @@ const faqs = [
   {
     category: 'Working with us',
     items: [
-      { q: 'What kind of organisations do you work with?', a: 'Schools, hotels, farms, clinics, traders, NGOs and growing businesses. If you have a process that needs to be more reliable, we can help, the size of the organisation matters less than the clarity of the problem.' },
-      { q: 'Do you work with clients outside Jinja?', a: 'Yes. Most collaboration happens online, and we travel for discovery, training or launch when it adds value. We have served clients across Uganda.' },
-      { q: 'Who owns the code and data?', a: 'You do. On final payment we hand over the source code, database access, hosting credentials and documentation. There is no lock-in.' },
-      { q: 'Can you take over a project someone else started?', a: 'Often, yes. We start with a technical review and a written assessment of what is salvageable, what needs rebuilding and what it will cost. We will not pretend a rescue is cheaper than it is.' },
+      { q: 'What kind of organisations do you work with, ', a: 'Schools, hotels, farms, clinics, traders, NGOs and growing businesses. If you have a process that needs to be more reliable, we can help, the size of the organisation matters less than the clarity of the problem.' },
+      { q: 'Do you work with clients outside Jinja, ', a: 'Yes. Most collaboration happens online, and we travel for discovery, training or launch when it adds value. We have served clients across Uganda.' },
+      { q: 'Who owns the code and data, ', a: 'You do. On final payment we hand over the source code, database access, hosting credentials and documentation. There is no lock-in.' },
+      { q: 'Can you take over a project someone else started, ', a: 'Often, yes. We start with a technical review and a written assessment of what is salvageable, what needs rebuilding and what it will cost. We will not pretend a rescue is cheaper than it is.' },
     ],
   },
   {
     category: 'Pricing & payment',
     items: [
-      { q: 'How much does a project cost?', a: 'Every service has its own starting price on the pricing page. Each quote is itemised after discovery, so the figure you approve is the figure you pay.' },
-      { q: 'What is the first payment?', a: 'Projects begin with a first payment equal to 75% of the real quoted price. It reserves your delivery slot and covers discovery, and it is credited in full. The remaining 25% is due at handover.' },
-      { q: 'How do I pay?', a: 'Bank transfer, MTN Mobile Money or Airtel Money. Official receipts are issued for every confirmed payment, and invoices are due within 14 days unless agreed otherwise.' },
-      { q: 'Do you charge for changes?', a: 'Changes inside the agreed scope are included. New requirements are quoted before work starts, so you always approve the cost first.' },
+      { q: 'How much does a project cost, ', a: 'Every service has its own starting price on the pricing page. Each quote is itemised after discovery, so the figure you approve is the figure you pay.' },
+      { q: 'What is the first payment, ', a: 'Projects begin with a first payment equal to 75% of the real quoted price. It reserves your delivery slot and covers discovery, and it is credited in full. The remaining 25% is due at handover.' },
+      { q: 'How do I pay, ', a: 'Bank transfer, MTN Mobile Money or Airtel Money. Official receipts are issued for every confirmed payment, and invoices are due within 14 days unless agreed otherwise.' },
+      { q: 'Do you charge for changes, ', a: 'Changes inside the agreed scope are included. New requirements are quoted before work starts, so you always approve the cost first.' },
     ],
   },
   {
     category: 'Delivery',
     items: [
-      { q: 'How long does a project take?', a: 'A focused website usually takes 2-4 weeks. Business systems and custom platforms typically run 6-12 weeks, delivered in usable increments rather than one final reveal.' },
-      { q: 'How will I know progress is happening?', a: 'You get a shared board, weekly demo links and a named lead who answers directly. Nothing important is hidden until launch.' },
-      { q: 'What happens at launch?', a: 'We test key flows, migrate data, train your team, deploy and stay close during a stabilisation window. A rollback plan is prepared before go-live.' },
-      { q: 'Do you provide training?', a: 'Yes. Every delivery includes a practical walkthrough, written guidance and, where useful, recorded sessions for new staff.' },
+      { q: 'How long does a project take, ', a: 'A focused website usually takes 2-4 weeks. Business systems and custom platforms typically run 6-12 weeks, delivered in usable increments rather than one final reveal.' },
+      { q: 'How will I know progress is happening, ', a: 'You get a shared board, weekly demo links and a named lead who answers directly. Nothing important is hidden until launch.' },
+      { q: 'What happens at launch, ', a: 'We test key flows, migrate data, train your team, deploy and stay close during a stabilisation window. A rollback plan is prepared before go-live.' },
+      { q: 'Do you provide training, ', a: 'Yes. Every delivery includes a practical walkthrough, written guidance and, where useful, recorded sessions for new staff.' },
     ],
   },
   {
     category: 'Support & security',
     items: [
-      { q: 'Do you offer maintenance?', a: 'Yes. Plans start from UGX 150,000 (≈ $39) per month and cover updates, backups, monitoring and a monthly allowance for small changes. Larger work is quoted separately.' },
-      { q: 'How is my data protected?', a: 'Role-based access, hashed passwords, audited actions, encrypted sessions and disciplined deployment checks are standard. Backups and restore steps are documented.' },
-      { q: 'What if something breaks?', a: 'Contact support with the details. We triage quickly, restore service first where possible, then investigate and document the fix.' },
-      { q: 'Can you integrate mobile money or card payments?', a: 'Yes, subject to provider availability and merchant onboarding. Integration scope, fees and testing are agreed before build.' },
+      { q: 'Do you offer maintenance, ', a: 'Yes. Plans start from UGX 150,000 (≈ $39) per month and cover updates, backups, monitoring and a monthly allowance for small changes. Larger work is quoted separately.' },
+      { q: 'How is my data protected, ', a: 'Role-based access, hashed passwords, audited actions, encrypted sessions and disciplined deployment checks are standard. Backups and restore steps are documented.' },
+      { q: 'What if something breaks, ', a: 'Contact support with the details. We triage quickly, restore service first where possible, then investigate and document the fix.' },
+      { q: 'Can you integrate mobile money or card payments, ', a: 'Yes, subject to provider availability and merchant onboarding. Integration scope, fees and testing are agreed before build.' },
     ],
   },
 ];
@@ -150,7 +150,7 @@ export function Faq() {
             </div>
             <div className="mt-6 hidden rounded-2xl border border-brand-100 bg-white p-4 lg:block">
               <HelpCircle className="h-5 w-5 text-brand-600" />
-              <p className="mt-2 text-[12px] font-semibold text-navy-900">Still unsure?</p>
+              <p className="mt-2 text-[12px] font-semibold text-navy-900">Still unsure, </p>
               <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">Send a short question and get a straight answer.</p>
               <Link to="/contact" className="btn-primary btn-sm mt-3 w-full">Ask us</Link>
             </div>

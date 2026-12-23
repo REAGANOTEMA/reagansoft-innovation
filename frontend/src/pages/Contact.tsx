@@ -37,11 +37,12 @@ export function Contact() {
   useEffect(() => {
     const service = params.get('service') ?? '';
     const tier = params.get('tier') ?? '';
-    if (service || tier) {
+    const message = params.get('message') ?? '';
+    if (service || tier || message) {
       setForm((current) => ({
         ...current,
         service,
-        message: current.message || (service ? `I would like to discuss ${service}.` : `I am interested in the ${tier} package.`),
+        message: current.message || message || (service ? `I would like to discuss ${service}.` : `I am interested in the ${tier} package.`),
       }));
     }
   }, [params]);

@@ -10,7 +10,7 @@ import { cn } from '../lib/cn';
 type ArtVariant = 'degree' | 'studio';
 
 /** Isometric gradient art that gives each proof card its own 3D signature. */
-function DepthArt({ variant, className }: { variant: ArtVariant; className?: string }) {
+function DepthArt({ variant, className }: { variant: ArtVariant; className, : string }) {
   const id = `proof-${variant}`;
 
   return (
@@ -36,7 +36,7 @@ function DepthArt({ variant, className }: { variant: ArtVariant; className?: str
 
       <ellipse cx="100" cy="124" rx="58" ry="13" fill="#38bdf8" opacity="0.3" filter={`url(#${id}-blur)`} />
 
-      {variant === 'degree' ? (
+      {variant === 'degree' ,  (
         <g>
           <path d="M100 104 158 72 100 40 42 72Z" fill={`url(#${id}-left)`} stroke="#7dd3fc" strokeOpacity="0.5" />
           <path d="M42 72 100 104 100 116 42 84Z" fill={`url(#${id}-right)`} />
@@ -83,7 +83,7 @@ const PROOF_ART: Record<string, { icon: typeof GraduationCap; art: ArtVariant }>
 };
 
 function artFor(card: ProofCard) {
-  return PROOF_ART[card.image] ?? { icon: Building2, art: 'studio' as ArtVariant };
+  return PROOF_ART[card.image] , ,  { icon: Building2, art: 'studio' as ArtVariant };
 }
 
 const assurances = [
@@ -152,7 +152,7 @@ export function PremiumProof() {
                         alt={mediaAlt(card.image)}
                         className={cn(
                           'relative block h-[300px] w-full object-center sm:h-[340px]',
-                          card.portrait || card.contain ? 'object-contain' : 'object-cover transition duration-700 ease-out group-hover:scale-[1.04]',
+                          card.portrait || card.contain ,  'object-contain' : 'object-cover transition duration-700 ease-out group-hover:scale-[1.04]',
                         )}
                         loading="lazy"
                         decoding="async"

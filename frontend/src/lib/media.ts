@@ -203,24 +203,21 @@ export const REELS: Record<
 export const STUDIO_REEL: StudioSlide[] = REELS.about;
 
 /**
- * Unique cover art for each of the fourteen service lines. The previous
- * keyword matcher collapsed most services onto the same three images.
+ * Unique cover art for each service line.
  */
 const SERVICE_ART: Record<string, MediaKey> = {
-  'business-website': 'homepageHero',
-  ecommerce: 'portfolioShowcase',
+  'custom-software-development': 'engineering',
+  'web-and-ecommerce-platforms': 'heroCommerce',
+  'mobile-app-development': 'crossPlatform',
   'business-systems': 'administration',
-  'software-dev': 'engineering',
-  'web-mobile-apps': 'crossPlatform',
-  'receipt-billing': 'finance',
-  'custom-solutions': 'everything',
-  branding: 'design',
-  maintenance: 'code',
-  'video-games': 'heroApps',
-  'digital-books': 'computerPortrait',
-  'chat-automation': 'technology',
-  'system-integration': 'keyRoles',
-  cybersecurity: 'codesBanner',
+  'ai-automation-and-autonomous-agents': 'technology',
+  'business-robotics-engineering': 'engineering',
+  'ai-chatbots-and-virtual-assistants': 'remoteWork',
+  'machine-learning-and-predictive-analytics': 'finance',
+  'cloud-ai-and-digital-transformation': 'codesBanner',
+  'software-security-and-quality-assurance': 'code',
+  'game-development': 'heroApps',
+  'developer-training': 'developerClassroom',
 };
 
 const SERVICE_ART_FALLBACK: MediaKey[] = [

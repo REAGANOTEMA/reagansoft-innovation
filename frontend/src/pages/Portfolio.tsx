@@ -27,7 +27,7 @@ export function Portfolio() {
 
   const { portfolio, stats } = useSite();
   const { data } = useApi<PortfolioPayload>('public/portfolio');
-  const projects = data?.projects?.length ? data.projects : portfolio;
+  const projects = (data?.projects?.length ? data.projects : portfolio);
   const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
 
@@ -187,7 +187,7 @@ export function Portfolio() {
           <Reveal>
             <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-brand-100 bg-white p-7 sm:flex-row sm:items-center">
               <div>
-                <SectionHeading eyebrow="Your project next" title="Want a case study with your name on it?" lead="Tell us the outcome you need. We will map the shortest credible route to it." />
+                <SectionHeading eyebrow="Your project next" title="Want a case study with your name on it, " lead="Tell us the outcome you need. We will map the shortest credible route to it." />
               </div>
               <Link to="/contact" className="btn-primary shrink-0">
                 Start a project <ArrowRight className="h-4 w-4" />

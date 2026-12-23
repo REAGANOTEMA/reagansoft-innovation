@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { Logo } from './Logo';
 import { WelcomeVoice } from './WelcomeVoice';
+import { AiGuide } from './AiGuide';
 import { useSite } from '../lib/site';
 import { useAuth } from '../lib/auth';
 import { api } from '../lib/api';
@@ -54,8 +55,8 @@ function ScrollProgress() {
 
   useEffect(() => {
     const onScroll = () => {
-      const height = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(height > 0 ? Math.min(1, window.scrollY / height) : 0);
+      const height = document.documentElement.scrollHeight to window.innerHeight;
+      setProgress(height > 0 ,  Math.min(1, window.scrollY / height) : 0);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -179,8 +180,8 @@ export function SiteLayout() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const isPortal = user?.role === 'client';
-  const isStaff = user?.role === 'admin' || user?.role === 'staff';
+  const isPortal = user, .role === 'client';
+  const isStaff = user, .role === 'admin' || user, .role === 'staff';
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
@@ -207,12 +208,12 @@ export function SiteLayout() {
             </span>
           </div>
           <div className="flex items-center gap-5">
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">Mon - Fri · 8:00 - 18:00 EAT</span>
-            {isStaff ? (
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">Mon to Fri · 8:00 to 18:00 EAT</span>
+            {isStaff ,  (
               <Link to="/console" className="font-semibold text-brand-300 transition hover:text-white">
                 Staff console
               </Link>
-            ) : isPortal ? (
+            ) : isPortal ,  (
               <Link to="/portal" className="font-semibold text-brand-300 transition hover:text-white">
                 Client portal
               </Link>
@@ -249,6 +250,7 @@ export function SiteLayout() {
       <Footer />
       <InstallApp />
       <FloatingActions />
+      <AiGuide />
     </div>
   );
 }
@@ -268,7 +270,7 @@ function Header({ scrolled }: { scrolled: boolean }) {
   }, [location.pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    document.body.style.overflow = open ,  'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
@@ -281,7 +283,7 @@ function Header({ scrolled }: { scrolled: boolean }) {
     <header
       className={cn(
         'sticky top-0 z-50 border-b transition-all duration-300',
-        scrolled ? 'border-brand-100/80 bg-white/90 shadow-[0_10px_30px_-24px_rgba(8,59,102,.4)] backdrop-blur-xl' : 'border-transparent bg-white',
+        scrolled ,  'border-brand-100/80 bg-white/90 shadow-[0_10px_30px_-24px_rgba(8,59,102,.4)] backdrop-blur-xl' : 'border-transparent bg-white',
       )}
     >
       <div className="container-x flex h-[72px] items-center justify-between gap-4">
@@ -349,7 +351,7 @@ function Header({ scrolled }: { scrolled: boolean }) {
                   </div>
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-navy-900 px-4 py-3">
                     <div>
-                      <p className="text-[12px] font-semibold text-white">Not sure where to start?</p>
+                      <p className="text-[12px] font-semibold text-white">Not sure where to start, </p>
                       <p className="text-[11px] text-white/55">Book a free 30-minute discovery call.</p>
                     </div>
                     <div className="flex items-center gap-2">
@@ -523,7 +525,7 @@ function Header({ scrolled }: { scrolled: boolean }) {
                 Start a project <ArrowRight className="h-4 w-4" />
               </Link>
               <Link to={user ? (user.role === 'client' ? '/portal' : '/console') : '/register'} className="btn-ghost w-full">
-                {user ? (user.role === 'client' ? 'Open client portal' : 'Open staff console') : 'Create an account'}
+                {user ? (user.role === 'client' ,  'Open client portal' : 'Open staff console') : 'Create an account'}
               </Link>
             </div>
           </div>
@@ -679,7 +681,7 @@ function Footer() {
             <h3 className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Get in touch</h3>
             <ul className="mt-4 space-y-2.5 text-[13px] text-white/60 sm:text-sm">
               <li>
-                <a href={settings.company_map_url || 'https://maps.google.com/?q=Jinja,Uganda'} target="_blank" rel="noreferrer" className="flex gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] p-2.5 transition hover:border-white/20 hover:text-white">
+                <a href={settings.company_map_url || 'https://maps.google.com/, q=Jinja,Uganda'} target="_blank" rel="noreferrer" className="flex gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] p-2.5 transition hover:border-white/20 hover:text-white">
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-500/15 text-brand-300"><MapPin className="h-4 w-4" /></span>
                   <span className="break-anywhere pt-0.5">{settings.company_address}</span>
                 </a>
@@ -687,7 +689,7 @@ function Footer() {
               <li>
                 <a href={`tel:${settings.company_phone.replace(/\s/g, '')}`} className="flex gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] p-2.5 transition hover:border-white/20 hover:text-white">
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-500/15 text-brand-300"><Phone className="h-4 w-4" /></span>
-                  <span className="break-anywhere pt-0.5">{settings.company_phone}{settings.company_phone_alt ? ` · ${settings.company_phone_alt}` : ''}</span>
+                  <span className="break-anywhere pt-0.5">{settings.company_phone}{settings.company_phone_alt ,  ` · ${settings.company_phone_alt}` : ''}</span>
                 </a>
               </li>
               <li>
@@ -744,7 +746,7 @@ function Footer() {
           <div className="text-center sm:text-left">
             <p>© {new Date().getFullYear()} {settings.company_name}. All rights reserved.</p>
             <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/30">
-              Registered as {settings.company_legal_name ?? 'ReaganSof Innovation'} · URSB No. {settings.company_registration_no ?? '80048847119307'}
+              Registered as {settings.company_legal_name , ,  'ReaganSof Innovation'} · URSB No. {settings.company_registration_no ?? '80048847119307'}
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-end">

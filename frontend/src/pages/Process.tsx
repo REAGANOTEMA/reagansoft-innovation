@@ -203,7 +203,7 @@ export function Process() {
       <section className="border-t border-brand-100 py-16">
         <div className="container-x">
           <div className="flex flex-col items-center gap-4 rounded-3xl bg-gradient-to-br from-brand-600 to-navy-900 px-6 py-10 text-center text-white sm:px-10">
-            <h2 className="h2 max-w-2xl text-white">Ready for stage one?</h2>
+            <h2 className="h2 max-w-2xl text-white">Ready for stage one, </h2>
             <p className="max-w-xl text-sm text-white/65">A discovery call costs nothing and usually clarifies more than a long email thread.</p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link to="/contact" className="btn bg-white text-navy-900 hover:bg-brand-50">Book a call <ArrowRight className="h-4 w-4" /></Link>
