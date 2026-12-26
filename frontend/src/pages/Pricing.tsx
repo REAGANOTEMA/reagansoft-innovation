@@ -27,6 +27,7 @@ const tiers = [
       'Three months of dedicated engineering care',
     ],
     cta: 'Choose Launchpad',
+    popular: false,
   },
   {
     name: 'AI Automation Suite',
@@ -60,6 +61,7 @@ const tiers = [
       'One year of premium system monitoring and scaling',
     ],
     cta: 'Choose Enterprise Software',
+    popular: false,
   },
   {
     name: 'Business Robotics and Deep AI Systems',
@@ -76,6 +78,7 @@ const tiers = [
       'Continuous algorithm optimization and 24/7 technical partnership',
     ],
     cta: 'Choose Robotics and Deep AI',
+    popular: false,
   },
 ] as const;
 

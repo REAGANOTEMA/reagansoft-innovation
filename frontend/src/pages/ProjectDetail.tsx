@@ -7,7 +7,8 @@ import { Reveal } from '../components/Reveal';
 import { Badge, ErrorBlock, LoadingBlock } from '../components/UI';
 import { ProjectCover } from '../components/Graphics';
 import { CinemaBand } from '../components/CinemaBand';
-import { REELS } from '../lib/media';
+import { clientForUrl, media, mediaAlt, projectGroupKey, projectGroupLabel, REELS } from '../lib/media';
+import { cn } from '../lib/cn';
 import { formatDate } from '../lib/format';
 import type { Project } from '../lib/types';
 
@@ -36,6 +37,7 @@ export function ProjectDetail() {
   }
 
   const more = portfolio.filter((item) => item.id !== project.id).slice(0, 3);
+  const identity = clientForUrl(project.website_url);
 
   return (
     <>
@@ -71,7 +73,7 @@ export function ProjectDetail() {
                 <div>
                   <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink-faint">Client</dt>
                   <dd className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold text-navy-900">
-                    <UserRound className="h-3.5 w-3.5 text-brand-600" /> Private client
+                    <UserRound className="h-3.5 w-3.5 text-brand-600" /> {identity?.name ?? 'Private client'}
                   </dd>
                 </div>
               </dl>
@@ -89,7 +91,26 @@ export function ProjectDetail() {
             </div>
 
             <Reveal delay={100}>
-              <ProjectCover cover={project.cover_art} className="aspect-[4/3] w-full shadow-lift" />
+              <div className="relative">
+                <ProjectCover cover={project.cover_art} className="aspect-[4/3] w-full shadow-lift" />
+                {identity && (
+                  <div
+                    className={cn(
+                      'absolute bottom-4 left-4 flex h-24 w-36 items-center justify-center rounded-2xl border p-3 backdrop-blur-md',
+                      identity.surface === 'dark' ? 'border-white/20 bg-navy-950/85' : 'border-white/70 bg-white/95',
+                    )}
+                  >
+                    <img
+                      src={media(identity.logo)}
+                      alt={mediaAlt(identity.logo)}
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
+                )}
+                <span className="absolute right-4 top-4 rounded-full border border-white/20 bg-navy-950/60 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-brand-200 backdrop-blur">
+                  {projectGroupLabel(projectGroupKey(project))}
+                </span>
+              </div>
             </Reveal>
           </div>
         </div>
@@ -201,15 +222,36 @@ export function ProjectDetail() {
               <Link to="/portfolio" className="text-[12px] font-semibold text-brand-700 hover:text-brand-800">All projects →</Link>
             </div>
             <div className="mt-6 grid gap-5 md:grid-cols-3">
-              {more.map((item) => (
-                <Link key={item.id} to={`/portfolio/${item.id}`} className="group overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-lift">
-                  <ProjectCover cover={item.cover_art} className="aspect-[16/10] w-full" />
-                  <div className="p-4">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-brand-600">{item.service ?? 'Custom'}</p>
-                    <p className="mt-1 line-clamp-2 font-display text-[13.5px] font-semibold text-navy-900">{item.title}</p>
-                  </div>
-                </Link>
-              ))}
+              {more.map((item) => {
+                const itemIdentity = clientForUrl(item.website_url);
+                return (
+                  <Link key={item.id} to={`/portfolio/${item.id}`} className="group overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-lift">
+                    <div className="relative">
+                      <ProjectCover cover={item.cover_art} className="aspect-[16/10] w-full" />
+                      {itemIdentity && (
+                        <span
+                          className={cn(
+                            'absolute bottom-3 left-3 flex h-12 w-20 items-center justify-center rounded-lg border p-1.5 backdrop-blur-md',
+                            itemIdentity.surface === 'dark' ? 'border-white/20 bg-navy-950/85' : 'border-white/70 bg-white/95',
+                          )}
+                        >
+                          <img
+                            src={media(itemIdentity.logo)}
+                            alt={mediaAlt(itemIdentity.logo)}
+                            className="max-h-full max-w-full object-contain"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-4">
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-brand-600">{item.service ?? 'Custom'}</p>
+                      <p className="mt-1 line-clamp-2 font-display text-[13.5px] font-semibold text-navy-900">{item.title}</p>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>

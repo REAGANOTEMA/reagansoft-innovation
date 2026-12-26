@@ -475,6 +475,63 @@ canvas {
   animation-play-state: paused;
 }
 
+@keyframes cineSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(90px) scale(0.975);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0);
+  }
+}
+@keyframes cineSlideOut {
+  from {
+    opacity: 0.9;
+    transform: translateX(0) scale(1);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-110px) scale(0.975);
+    filter: blur(8px);
+  }
+}
+.cine-stack {
+  display: grid;
+}
+.cine-stack > * {
+  grid-area: 1 / 1;
+}
+.cine-slide-in {
+  opacity: 0;
+  animation: cineSlideIn 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+.cine-slide-out {
+  pointer-events: none;
+  animation: cineSlideOut 0.62s cubic-bezier(0.4, 0, 0.2, 1) both;
+  will-change: transform, opacity;
+}
+.client-rail-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 42s linear infinite;
+  will-change: transform;
+}
+.client-rail:hover .client-rail-track,
+.client-rail-paused {
+  animation-play-state: paused;
+}
+.client-rail-card img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.client-rail-card:hover img {
+  transform: scale(1.06);
+}
+
 @keyframes eqBounce {
   0%, 100% { transform: scaleY(0.32); }
   50% { transform: scaleY(1); }
@@ -640,6 +697,9 @@ canvas {
 
 @media (prefers-reduced-motion: reduce) {
   .ticker-track,
+  .client-rail-track,
+  .cine-slide-in,
+  .cine-slide-out,
   .live-eq span,
   .float-soft,
   .slide-rise,

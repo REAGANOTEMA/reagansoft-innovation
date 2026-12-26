@@ -23,6 +23,7 @@ import {
   Stethoscope,
   GraduationCap,
   Hotel,
+  Church,
   Sprout,
   Truck,
   type LucideIcon,
@@ -211,10 +212,11 @@ export function ProjectCover({ cover, className }: { cover?: string | null; clas
     agriculture: { from: '#12351f', to: '#15803d', accent: '#86efac' },
     commerce: { from: '#2e1065', to: '#7c3aed', accent: '#c4b5fd' },
     health: { from: '#083344', to: '#0e7490', accent: '#67e8f9' },
+    ministry: { from: '#1e1b4b', to: '#5b21b6', accent: '#c4b5fd' },
     systems: { from: '#062a4a', to: '#0a7bce', accent: '#93c5fd' },
   };
   const colors = palette[key] ?? palette.systems;
-  const Icon = key === 'education' ? GraduationCap : key === 'hospitality' ? Hotel : key === 'agriculture' ? Sprout : key === 'health' ? Stethoscope : key === 'commerce' ? ShoppingCart : Boxes;
+  const Icon = key === 'education' ? GraduationCap : key === 'hospitality' ? Hotel : key === 'agriculture' ? Sprout : key === 'health' ? Stethoscope : key === 'commerce' ? ShoppingCart : key === 'ministry' ? Church : Boxes;
 
   return (
     <div

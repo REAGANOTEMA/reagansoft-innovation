@@ -8,8 +8,8 @@ import { Reveal } from '../components/Reveal';
 import { Tilt } from '../components/Tilt';
 import { Badge, SectionHeading } from '../components/UI';
 import { ProjectCover } from '../components/Graphics';
-import { media, MEDIA_ALT, REELS } from '../lib/media';
-import { CinemaBand } from '../components/CinemaBand';
+import { clientForUrl, media, mediaAlt, MEDIA_ALT } from '../lib/media';
+import { ProjectShowcase } from '../components/ProjectShowcase';
 import { cn } from '../lib/cn';
 import { formatDate } from '../lib/format';
 import type { Project } from '../lib/types';
@@ -93,14 +93,7 @@ export function Portfolio() {
         </div>
       </section>
 
-      <CinemaBand
-        eyebrow="Studio reel · Work"
-        title="A closer look at the studio behind the case studies."
-        lead="The team, the tools and the operational systems that turn a brief into software people use every day."
-        slides={REELS.portfolio}
-        to="/contact"
-        cta="Discuss a similar project"
-      />
+      <ProjectShowcase projects={projects} />
 
       <section className="py-12 sm:py-16">
         <div className="container-x">
@@ -144,29 +137,66 @@ export function Portfolio() {
           </div>
 
           <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((project, index) => (
-              <Reveal key={project.id} delay={Math.min(index, 6) * 50}>
-                <Link to={`/portfolio/${project.id}`} className="group block overflow-hidden rounded-3xl border border-brand-100 bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift">
-                  <ProjectCover cover={project.cover_art} className="aspect-[4/3] w-full" />
-                  <div className="p-5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge tone="blue">{project.service ?? 'Custom build'}</Badge>
-                      {project.completed_at && <span className="text-[10px] text-ink-faint">{formatDate(project.completed_at)}</span>}
-                    </div>
-                    <h2 className="mt-3 line-clamp-2 font-display text-[15px] font-semibold leading-snug text-navy-900 transition group-hover:text-brand-700">
-                      {project.title}
-                    </h2>
-                    <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-ink-muted">{project.description}</p>
-                    <div className="mt-4 flex items-center justify-between border-t border-brand-50 pt-3">
-                      <span className="font-mono text-[9px] uppercase tracking-widest text-ink-faint">{project.ref_no}</span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-700">
-                        Case study <ArrowUpRight className="h-3 w-3" />
-                      </span>
+            {filtered.map((project, index) => {
+              const identity = clientForUrl(project.website_url);
+              return (
+                <Reveal key={project.id} delay={Math.min(index, 6) * 50}>
+                  <div className="group block overflow-hidden rounded-3xl border border-brand-100 bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+                    <Link to={`/portfolio/${project.id}`} className="relative block" aria-label={`Case study: ${project.title}`}>
+                      <ProjectCover cover={project.cover_art} className="aspect-[4/3] w-full" />
+                      {identity && (
+                        <span
+                          className={cn(
+                            'absolute bottom-3 left-3 flex h-16 w-24 items-center justify-center rounded-xl border p-2 backdrop-blur-md',
+                            identity.surface === 'dark'
+                              ? 'border-white/20 bg-navy-950/85'
+                              : 'border-white/70 bg-white/95',
+                          )}
+                        >
+                          <img
+                            src={media(identity.logo)}
+                            alt={mediaAlt(identity.logo)}
+                            className="max-h-full max-w-full object-contain"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </span>
+                      )}
+                    </Link>
+                    <div className="p-5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge tone="blue">{project.service ?? 'Custom build'}</Badge>
+                        {project.completed_at && <span className="text-[10px] text-ink-faint">{formatDate(project.completed_at)}</span>}
+                      </div>
+                      <Link to={`/portfolio/${project.id}`}>
+                        <h2 className="mt-3 line-clamp-2 font-display text-[15px] font-semibold leading-snug text-navy-900 transition group-hover:text-brand-700">
+                          {project.title}
+                        </h2>
+                        <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-ink-muted">{project.description}</p>
+                      </Link>
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-brand-50 pt-3">
+                        <span className="font-mono text-[9px] uppercase tracking-widest text-ink-faint">{project.ref_no}</span>
+                        <div className="flex items-center gap-3">
+                          {project.website_url && (
+                            <a
+                              href={project.website_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:text-emerald-800"
+                            >
+                              Live site <ArrowUpRight className="h-3 w-3" />
+                            </a>
+                          )}
+                          <Link to={`/portfolio/${project.id}`} className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-700">
+                            Case study <ArrowUpRight className="h-3 w-3" />
+                          </Link>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </Link>
-              </Reveal>
-            ))}
+                </Reveal>
+              );
+            })}
           </div>
 
           {filtered.length === 0 && (

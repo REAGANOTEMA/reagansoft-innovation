@@ -476,7 +476,7 @@ export function LiveShowcase({ services, stats }: { services: Service[]; stats: 
                   key={`${index}-${active}-${paused}`}
                   className={cn(
                     'absolute inset-y-0 left-0 rounded-full bg-brand-400',
-                    index === active ? (paused ? 'w-full' : 'tv-progress') : 'w-0 group-hover:w-full group-hover:bg-white/40',
+                    index === active ? (paused ? 'w-full' : 'w-full tv-progress') : 'w-0 group-hover:w-full group-hover:bg-white/40',
                   )}
                   style={index === active && !paused ? { animationDuration: `${DURATION}ms` } : undefined}
                 />

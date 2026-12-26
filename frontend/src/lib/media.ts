@@ -54,6 +54,12 @@ export const MEDIA = {
   keyRoles: 'key-roles-in-software-developements.jpg',
   topDevelopers: 'top-software-developers-graphics.jpeg',
   crossPlatform: 'perfect-developement-in-pc-mobile-views-engineering.png',
+  logoParadise: 'paradise-logo.png',
+  logoIganga: 'iganga-nursing-school-logo.png',
+  logoSalem: 'salem-dominion-logo.png',
+  logoAltar: 'logo-altar.png',
+  logoReagansoft: 'real-reagansoft-logo.png',
+  logoReagansoftWhite: 'real-reagansoft-logo-white.png',
 } as const;
 
 export type MediaKey = keyof typeof MEDIA;
@@ -100,6 +106,12 @@ export const MEDIA_ALT: Record<MediaKey, string> = {
   keyRoles: 'The key roles inside a professional software development team',
   topDevelopers: 'Graphic representing the top developers behind quality software products',
   crossPlatform: 'Software engineered to work perfectly across desktop, tablet and mobile views',
+  logoParadise: 'Hotel Paradise on the Nile logo, transparent background',
+  logoIganga: 'Iganga School of Nursing and Midwifery logo, transparent background',
+  logoSalem: 'Salem Dominion Ministries logo, transparent background',
+  logoAltar: 'Altar at the Gates Ministries logo, transparent background',
+  logoReagansoft: 'Reagansoft Innovation Limited logo, transparent background',
+  logoReagansoftWhite: 'Reagansoft Innovation Limited white logo, transparent background',
 };
 
 export function media(key: MediaKey): string {
@@ -397,3 +409,100 @@ export function proofForPath(pathname: string): ProofCard[] {
   const keys = PROOF_BY_ROUTE[pathname.replace(/\/$/, '') || '/'];
   return keys ? keys.map((key) => PROOF_CARDS[key]) : [];
 }
+
+export interface ClientIdentity {
+  host: string;
+  name: string;
+  logo: MediaKey;
+  surface: 'light' | 'dark';
+  glow: string;
+  group: string;
+}
+
+export const CLIENT_IDENTITIES: ClientIdentity[] = [
+  {
+    host: 'hotelparadiseonthenile.info',
+    name: 'Hotel Paradise on the Nile',
+    logo: 'logoParadise',
+    surface: 'dark',
+    glow: '#e8ae2e',
+    group: 'Hospitality',
+  },
+  {
+    host: 'igangaschoolofnursingandmidwifery.ac.ug',
+    name: 'Iganga School of Nursing and Midwifery',
+    logo: 'logoIganga',
+    surface: 'light',
+    glow: '#f5c451',
+    group: 'Education',
+  },
+  {
+    host: 'salemdominionministries.com',
+    name: 'Salem Dominion Ministries',
+    logo: 'logoSalem',
+    surface: 'dark',
+    glow: '#c084fc',
+    group: 'Ministries',
+  },
+  {
+    host: 'altaratthegatesministries.org',
+    name: 'Altar at the Gates Ministries',
+    logo: 'logoAltar',
+    surface: 'light',
+    glow: '#4fb6ff',
+    group: 'Ministries',
+  },
+  {
+    host: 'reagansoftinnovation.com',
+    name: 'Reagansoft Innovation Limited',
+    logo: 'logoReagansoft',
+    surface: 'light',
+    glow: '#4fb6ff',
+    group: 'Our platform',
+  },
+];
+
+export function clientForUrl(url?: string | null): ClientIdentity | null {
+  if (!url) return null;
+  let host = '';
+  try {
+    host = new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+  } catch {
+    host = url.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
+  }
+  return CLIENT_IDENTITIES.find((item) => host === item.host || host.endsWith(`.${item.host}`)) ?? null;
+}
+
+export interface GroupedProject {
+  key: string;
+  label: string;
+  projects: Array<{ id: number; identity: ClientIdentity | null }>;
+}
+
+const GROUP_LABELS: Record<string, string> = {
+  hospitality: 'Hospitality & tourism',
+  education: 'Schools & training',
+  ministry: 'Ministries & community',
+  systems: 'Business systems & platforms',
+  agriculture: 'Agriculture & suppliers',
+  commerce: 'Commerce & retail',
+  health: 'Health & clinics',
+  other: 'Delivered work',
+};
+
+export function projectGroupKey(project: {
+  cover_art?: string | null;
+  service_slug?: string | null;
+  website_url?: string | null;
+}): string {
+  const identity = clientForUrl(project.website_url);
+  if (identity) return identity.group.toLowerCase();
+  const key = (project.cover_art ?? project.service_slug ?? 'other').toLowerCase();
+  if (key in GROUP_LABELS) return key;
+  return 'other';
+}
+
+export function projectGroupLabel(key: string): string {
+  return GROUP_LABELS[key] ?? 'Delivered work';
+}
+
