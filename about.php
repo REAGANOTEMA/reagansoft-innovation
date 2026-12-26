@@ -93,7 +93,7 @@ public_head([
     <div class="about-grid">
       <div class="founder-card">
         <div class="founder-photo">
-          <img src="<?= app_url('assets/img/director-in-gown-gradustion-in-idaho-usa-at-byu-university-image-with-bachelor-of-science-in-software-development.jpeg') ?>" alt="Reagan Otema, founder of Reagansoft Innovation  -  graduated with a Bachelor of Science in Software Development (BYU - Idaho)">
+          <img src="<?= app_url('assets/img/our-ceo-best-image.jpeg') ?>" alt="Reagansoft founder and CEO Reagan Otema photographed outdoors" width="1230" height="1073" loading="lazy" decoding="async" style="object-position:50% 35%">
         </div>
       <div class="founder-info">
         <span class="founder-role">Founder &amp; Lead Developer</span>

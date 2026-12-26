@@ -43,7 +43,7 @@ export function Login() {
   }
 
   return (
-    <div className="grid min-h-screen bg-white lg:grid-cols-[1.05fr_0.95fr]">
+    <div className="safe-x safe-top safe-bottom grid min-h-screen min-h-[100dvh] bg-white lg:grid-cols-[1.05fr_0.95fr]">
       <div className="relative hidden overflow-hidden bg-navy-950 p-10 text-white lg:flex lg:flex-col">
         <div className="aurora" />
         <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-30" />
@@ -87,12 +87,12 @@ export function Login() {
       </div>
 
       <div className="flex flex-col">
-        <div className="flex items-center justify-between px-6 py-5 lg:hidden">
+        <div className="flex items-center justify-between px-4 py-4 sm:px-6 sm:py-5 lg:hidden">
           <Logo />
           <Link to="/" className="text-[11px] text-ink-muted">Website</Link>
         </div>
 
-        <div className="flex flex-1 items-center justify-center px-6 py-10">
+        <div className="flex flex-1 items-start justify-center px-4 pb-8 pt-3 sm:items-center sm:px-6 sm:py-10">
           <div className="w-full max-w-sm">
             <span className="eyebrow">Welcome back</span>
             <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-navy-900">Sign in to your account</h2>
@@ -118,6 +118,8 @@ export function Login() {
                     onChange={(event) => setEmail(event.target.value)}
                     required
                     autoComplete="email"
+                    autoCapitalize="none"
+                    spellCheck={false}
                     placeholder="you@company.com"
                   />
                 </div>
@@ -133,6 +135,8 @@ export function Login() {
                     onChange={(event) => setPassword(event.target.value)}
                     required
                     autoComplete="current-password"
+                    autoCapitalize="none"
+                    spellCheck={false}
                     placeholder="Your password"
                   />
                   <button

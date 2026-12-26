@@ -4,13 +4,6 @@ import { useSite } from '../lib/site';
 
 type LogoVariant = 'new' | 'real';
 
-const PUZZLE_PIECES = [
-  'inset(0 50% 50% 0)',
-  'inset(0 0 50% 50%)',
-  'inset(50% 50% 0 0)',
-  'inset(50% 0 0 50%)',
-];
-
 export function Logo({
   dark = false,
   compact = false,
@@ -40,28 +33,18 @@ export function Logo({
           alt={compact ? 'Reagansoft Innovation Limited' : ''}
           width={210}
           height={144}
-          className="h-20 w-auto max-w-[210px] shrink-0 object-contain drop-shadow-[0_2px_18px_rgba(30,158,232,.22)] transition duration-500 group-hover:drop-shadow-[0_2px_26px_rgba(30,158,232,.5)]"
+          className="h-20 w-auto max-w-[210px] shrink-0 object-contain drop-shadow-[0_2px_12px_rgba(30,158,232,.18)] transition duration-300 group-hover:drop-shadow-[0_2px_18px_rgba(30,158,232,.32)]"
+          decoding="async"
         />
       ) : (
-        <span className="logo-puzzle relative inline-block h-12 w-12 shrink-0">
-          <img
-            src={src}
-            alt={compact ? 'Reagansoft Innovation Limited' : ''}
-            width={48}
-            height={48}
-            className="h-12 w-12 object-contain drop-shadow-[0_2px_14px_rgba(30,158,232,.22)] transition duration-500 group-hover:scale-105 group-hover:drop-shadow-[0_2px_22px_rgba(30,158,232,.55)]"
-          />
-          {PUZZLE_PIECES.map((clip, index) => (
-            <img
-              key={clip}
-              src={src}
-              alt=""
-              aria-hidden="true"
-              className="logo-puzzle-piece absolute inset-0 h-12 w-12 object-contain"
-              style={{ clipPath: clip, animationDelay: `${index * 90}ms` }}
-            />
-          ))}
-        </span>
+        <img
+          src={src}
+          alt={compact ? 'Reagansoft Innovation Limited' : ''}
+          width={48}
+          height={48}
+          className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(30,158,232,.2)] transition duration-300 group-hover:scale-105 group-hover:drop-shadow-[0_2px_16px_rgba(30,158,232,.38)]"
+          decoding="async"
+        />
       )}
       {!compact && !isReal && (
         <span className="leading-tight">

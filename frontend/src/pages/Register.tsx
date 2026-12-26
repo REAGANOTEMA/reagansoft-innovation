@@ -87,7 +87,7 @@ export function Register() {
   }
 
   return (
-    <div className="grid min-h-screen bg-white lg:grid-cols-[0.95fr_1.05fr]">
+    <div className="safe-x safe-top safe-bottom grid min-h-screen min-h-[100dvh] bg-white lg:grid-cols-[0.95fr_1.05fr]">
       <div className="relative hidden overflow-hidden bg-navy-950 p-10 text-white lg:flex lg:flex-col">
         <div className="aurora" />
         <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-30" />
@@ -139,12 +139,12 @@ export function Register() {
       </div>
 
       <div className="flex flex-col">
-        <div className="flex items-center justify-between px-6 py-5 lg:hidden">
+        <div className="flex items-center justify-between px-4 py-4 sm:px-6 sm:py-5 lg:hidden">
           <Logo />
           <Link to="/" className="text-[11px] text-ink-muted">Website</Link>
         </div>
 
-        <div className="flex flex-1 items-center justify-center px-6 py-10">
+        <div className="flex flex-1 items-start justify-center px-4 pb-8 pt-3 sm:items-center sm:px-6 sm:py-10">
           <div className="w-full max-w-md">
             <span className="eyebrow">Get started</span>
             <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-navy-900">Create your client account</h2>
@@ -179,7 +179,7 @@ export function Register() {
                 <Field label="Email address *" error={errors.email}>
                   <div className="relative">
                     <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-faint" />
-                    <input className="input pl-10" type="email" value={form.email} onChange={(event) => update('email', event.target.value)} required autoComplete="email" placeholder="you@company.com" />
+                    <input className="input pl-10" type="email" value={form.email} onChange={(event) => update('email', event.target.value)} required autoComplete="email" autoCapitalize="none" spellCheck={false} placeholder="you@company.com" />
                   </div>
                 </Field>
                 <Field label="Phone number *" error={errors.phone}>
@@ -199,6 +199,8 @@ export function Register() {
                       required
                       minLength={8}
                       autoComplete="new-password"
+                      autoCapitalize="none"
+                      spellCheck={false}
                       placeholder="Create a password"
                     />
                     <button type="button" onClick={() => setShow((value) => !value)} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-ink-faint hover:text-navy-900" aria-label={show ? 'Hide password' : 'Show password'}>
@@ -215,6 +217,8 @@ export function Register() {
                     required
                     minLength={8}
                     autoComplete="new-password"
+                    autoCapitalize="none"
+                    spellCheck={false}
                     placeholder="Repeat password"
                   />
                 </Field>

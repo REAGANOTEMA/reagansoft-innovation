@@ -208,3 +208,33 @@ Stack trace:
   IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
 [2026-11-21 14:35:10] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: YES)
   IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-26 17:13:08] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: NO)
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-26 17:32:03] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: NO)
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-26 17:50:30] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: NO)
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/portfolio
+[2026-12-26 17:50:30] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: NO)
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-26 17:57:26] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: NO)
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-26 18:12:28] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: NO)
+  IP: 127.0.0.1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-26 18:13:18] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: NO)
+  IP: 127.0.0.1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-26 18:13:27] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: NO)
+  IP: 127.0.0.1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-26 18:13:35] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: NO)
+  IP: 127.0.0.1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-26 18:14:03] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: NO)
+  IP: 127.0.0.1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-26 18:14:12] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: NO)
+  IP: 127.0.0.1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-26 18:14:44] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: NO)
+  IP: 127.0.0.1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-26 18:15:10] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: NO)
+  IP: 127.0.0.1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-26 18:24:34] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: NO)
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-26 18:29:50] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1045] Access denied for user 'reagansoft_system'@'localhost' (using password: NO)
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site

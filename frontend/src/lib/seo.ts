@@ -1,24 +1,54 @@
 import { useEffect } from 'react';
+import { APP_BASE, CANONICAL_ORIGIN } from './env';
 
 export function usePageMeta(title: string, description?: string) {
   useEffect(() => {
     const previousTitle = document.title;
     document.title = title;
-    let tag: HTMLMetaElement | null = null;
-    let previousDescription: string | null = null;
-    if (description) {
-      tag = document.querySelector('meta[name="description"]');
-      if (!tag) {
-        tag = document.createElement('meta');
-        tag.setAttribute('name', 'description');
-        document.head.appendChild(tag);
+    const rawPath = window.location.pathname;
+    const path = APP_BASE && (rawPath === APP_BASE || rawPath.startsWith(`${APP_BASE}/`))
+      ? rawPath.slice(APP_BASE.length) || '/'
+      : rawPath;
+    const cleanPath = path === '/' ? '/' : path.replace(/\/+$/, '') || '/';
+    const canonicalUrl = `${CANONICAL_ORIGIN}${cleanPath}`;
+    const changed: Array<{ node: Element; attribute: string; previous: string | null; created: boolean }> = [];
+
+    function updateAttribute(
+      selector: string,
+      tagName: 'link' | 'meta',
+      identifyingAttribute: string,
+      identifyingValue: string,
+      attribute: string,
+      value: string,
+    ) {
+      let node = document.head.querySelector(selector);
+      const created = !node;
+      if (!node) {
+        node = document.createElement(tagName);
+        node.setAttribute(identifyingAttribute, identifyingValue);
+        document.head.appendChild(node);
       }
-      previousDescription = tag.getAttribute('content');
-      tag.setAttribute('content', description);
+      changed.push({ node, attribute, previous: node.getAttribute(attribute), created });
+      node.setAttribute(attribute, value);
     }
+
+    updateAttribute('link[rel="canonical"]', 'link', 'rel', 'canonical', 'href', canonicalUrl);
+    updateAttribute('meta[property="og:url"]', 'meta', 'property', 'og:url', 'content', canonicalUrl);
+    updateAttribute('meta[property="og:title"]', 'meta', 'property', 'og:title', 'content', title);
+    updateAttribute('meta[name="twitter:title"]', 'meta', 'name', 'twitter:title', 'content', title);
+    if (description) {
+      updateAttribute('meta[name="description"]', 'meta', 'name', 'description', 'content', description);
+      updateAttribute('meta[property="og:description"]', 'meta', 'property', 'og:description', 'content', description);
+      updateAttribute('meta[name="twitter:description"]', 'meta', 'name', 'twitter:description', 'content', description);
+    }
+
     return () => {
       document.title = previousTitle;
-      if (tag && previousDescription !== null) tag.setAttribute('content', previousDescription);
+      changed.reverse().forEach(({ node, attribute, previous, created }) => {
+        if (created) node.remove();
+        else if (previous !== null) node.setAttribute(attribute, previous);
+        else node.removeAttribute(attribute);
+      });
     };
   }, [title, description]);
 }

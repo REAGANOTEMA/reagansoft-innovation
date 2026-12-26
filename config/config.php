@@ -9,6 +9,38 @@
 
 declare(strict_types=1);
 
+function rsi_load_env(): void
+{
+    $file = __DIR__ . '/../.env';
+    if (!is_file($file) || !is_readable($file)) {
+        return;
+    }
+    $lines = @file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if ($lines === false) {
+        return;
+    }
+    foreach ($lines as $line) {
+        $line = trim($line);
+        if ($line === '' || str_starts_with($line, '#') || !str_contains($line, '=')) {
+            continue;
+        }
+        [$name, $value] = explode('=', $line, 2);
+        $name = trim($name);
+        $value = trim($value);
+        if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $name)) {
+            continue;
+        }
+        if (strlen($value) >= 2 && (($value[0] === '"' && str_ends_with($value, '"')) || ($value[0] === "'" && str_ends_with($value, "'")))) {
+            $value = substr($value, 1, -1);
+        }
+        if (getenv($name) === false) {
+            putenv($name . '=' . $value);
+        }
+    }
+}
+
+rsi_load_env();
+
 /* ------------------------------------------------------------------
  * Error handling (log technical errors, show friendly messages)
  * ------------------------------------------------------------------ */
@@ -68,7 +100,7 @@ if (session_status() === PHP_SESSION_NONE) {
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 header('Referrer-Policy: strict-origin-when-cross-origin');
-header('Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()');
+header('Permissions-Policy: camera=(), microphone=(self), geolocation=(), interest-cohort=()');
 // Google Fonts (Space Grotesk / Inter / JetBrains Mono) are fetched from
 // fonts.googleapis.com (stylesheets) and fonts.gstatic.com (font files).
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
@@ -128,6 +160,7 @@ function rsi_base_path(): string {
 define('APP_NAME', 'Reagansoft Innovation Limited');
 define('APP_SHORT', 'RSI');
 define('APP_URL', rtrim(rsi_env('RSI_APP_URL') ?: rsi_request_scheme() . '://' . rsi_request_host() . rsi_base_path(), '/'));
+define('APP_CANONICAL_ORIGIN', 'https://reagansoftinnovation.com');
 define('APP_FOUNDER', 'Reagan Otema');
 define('APP_LOCATION', 'Jinja, Uganda');
 define('APP_VERSION', '2.0.0');
@@ -177,9 +210,9 @@ define('DB_HOST', rsi_env('RSI_DB_HOST') ?: 'localhost');
 define('DB_NAME', rsi_env('RSI_DB_NAME') ?: 'reagansoft_system');
 define('DB_MIRROR', rsi_env('RSI_DB_MIRROR') ?? 'reagansoft_website');
 define('DB_USER', rsi_env('RSI_DB_USER') ?: 'reagansoft_system');
-define('DB_PASS', rsi_env('RSI_DB_PASS') ?: 'f.o9Wv2dP5Tmv]?+');
+define('DB_PASS', rsi_env('RSI_DB_PASS') ?? '');
 define('DB_MIRROR_USER', rsi_env('RSI_DB_MIRROR_USER') ?: 'reagansoft_website');
-define('DB_MIRROR_PASS', rsi_env('RSI_DB_MIRROR_PASS') ?: 'dORp*y_e[2@&JjD}');
+define('DB_MIRROR_PASS', rsi_env('RSI_DB_MIRROR_PASS') ?? '');
 
 define('MAX_UPLOAD_BYTES', 10 * 1024 * 1024);        // 10 MB
 define('UPLOAD_DIR', __DIR__ . '/../uploads/');

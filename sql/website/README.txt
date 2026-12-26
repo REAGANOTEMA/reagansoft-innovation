@@ -64,7 +64,7 @@ more than once.
 APPLICATION LOGIN (config/config.php)
   database: reagansoft_website
   user    : reagansoft_website
-  password: see config/config.php (change it before production)
+  password: set RSI_DB_MIRROR_PASS in .env (copy .env.example; do not commit .env)
 
 DEMO PORTAL ACCOUNTS - password for every account: Reagan@2026
   admin@reagansoft.com                              Administrator

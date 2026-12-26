@@ -9,6 +9,24 @@ $root = Split-Path -Parent $PSScriptRoot
 $iconPath = Join-Path $root 'assets\img\reagansoftinnovation-logo-new-white.png'
 if (-not (Test-Path -LiteralPath $iconPath)) { throw "Logo not found: $iconPath" }
 
+function Get-EnvValue([string]$Name, [string]$Fallback) {
+    $fromProcess = [Environment]::GetEnvironmentVariable($Name)
+    if ($null -ne $fromProcess -and $fromProcess -ne '') { return $fromProcess }
+    $envFile = Join-Path $root '.env'
+    if (Test-Path -LiteralPath $envFile) {
+        foreach ($line in Get-Content -LiteralPath $envFile) {
+            if ($line -match '^\s*' + [regex]::Escape($Name) + '\s*=\s*(.*)$') {
+                $val = $Matches[1].Trim().Trim('"', "'")
+                if ($val -ne '') { return $val }
+            }
+        }
+    }
+    return $Fallback
+}
+
+$appDbPass = Get-EnvValue 'RSI_DB_PASS' '<set in .env>'
+$mirrorDbPass = Get-EnvValue 'RSI_DB_MIRROR_PASS' '<set in .env>'
+
 $W = 1080
 $H = 2280
 $bmp = New-Object System.Drawing.Bitmap($W, $H, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
@@ -175,8 +193,8 @@ function DbBox($x, $y, $label, $hostValue, $dbValue, $passValue) {
     Text $passValue 'Consolas' 16 ([System.Drawing.FontStyle]::Bold) (C '#9a3412') ($x + 548) ($y + 59) 320 24
 }
 
-DbBox $left 1512 'APPLICATION DATABASE  •  reagansoft_system' 'localhost' 'reagansoft_system' 'f.o9Wv2dP5Tmv]?+'
-DbBox $left 1632 'MIRROR DATABASE  •  reagansoft_website' 'localhost' 'reagansoft_website' 'dORp*y_e[2@&JjD}'
+DbBox $left 1512 'APPLICATION DATABASE  •  reagansoft_system' 'localhost' 'reagansoft_system' $appDbPass
+DbBox $left 1632 'MIRROR DATABASE  •  reagansoft_website' 'localhost' 'reagansoft_website' $mirrorDbPass
 
 Text 'phpMyAdmin: http://localhost/phpmyadmin  •  production: cPanel > phpMyAdmin' 'Segoe UI' 13 ([System.Drawing.FontStyle]::Regular) $muted $left 1756 $contentW 22
 Text 'Production database credentials may be set with RSI_DB_* environment variables.' 'Segoe UI' 13 ([System.Drawing.FontStyle]::Regular) $muted $left 1782 $contentW 22

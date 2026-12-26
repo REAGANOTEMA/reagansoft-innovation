@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   ArrowRight,
@@ -20,7 +20,6 @@ import {
 } from 'lucide-react';
 import { Logo } from './Logo';
 import { WelcomeVoice } from './WelcomeVoice';
-import { AiGuide } from './AiGuide';
 import { useSite } from '../lib/site';
 import { useAuth } from '../lib/auth';
 import { api } from '../lib/api';
@@ -31,6 +30,10 @@ import { PremiumProof } from './PremiumProof';
 import { InstallApp } from './InstallApp';
 import { PuzzleMark } from './PuzzleMark';
 import { cn } from '../lib/cn';
+
+const AiGuide = lazy(() =>
+  import('./AiGuide').then((module) => ({ default: module.AiGuide })),
+);
 
 const navLinks = [
   { to: '/', label: 'Home', end: true },
@@ -250,7 +253,9 @@ export function SiteLayout() {
       <Footer />
       <InstallApp />
       <FloatingActions />
-      <AiGuide />
+      <Suspense fallback={null}>
+        <AiGuide />
+      </Suspense>
     </div>
   );
 }

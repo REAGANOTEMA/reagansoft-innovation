@@ -335,9 +335,9 @@ export function LiveShowcase({ services, stats }: { services: Service[]; stats: 
 
             <div className="slide-rise slide-delay-5 mt-7 grid max-w-lg grid-cols-3 gap-2.5 border-t border-white/10 pt-5 sm:mt-10 sm:gap-4 sm:pt-6">
               {[
-                { label: 'Projects delivered', value: `${stats.projects || 7}+`, to: '/portfolio' },
-                { label: 'Organisations served', value: `${stats.clients || 6}+`, to: '/about' },
-                { label: 'Service lines', value: `${stats.services || services.length || 14}`, to: '/services' },
+                { label: 'Projects in portfolio', value: `${stats.projects}`, to: '/portfolio' },
+                { label: 'Registered clients', value: `${stats.clients}`, to: '/about' },
+                { label: 'Active service lines', value: `${stats.services || services.length}`, to: '/services' },
               ].map((item) => (
                 <Link key={item.label} to={item.to} className="group">
                   <p className="font-mono text-[8px] uppercase leading-relaxed tracking-[0.14em] text-white/35 transition group-hover:text-brand-200 sm:text-[9px] sm:tracking-[0.18em]">{item.label}</p>

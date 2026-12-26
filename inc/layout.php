@@ -25,8 +25,10 @@ function public_head(array $page = []): void {
     $desc = $page['desc'] ?? 'Software development company in Jinja, Uganda. Websites, business systems, ecommerce, branding and custom software solutions.';
     $title = page_title($page);
     $active = $page['active'] ?? '';
-    $canon = app_url($page['canonical'] ?? '');
-    $ogImage = app_url('assets/img/og-image.jpg');
+    $canonicalPath = ltrim((string)($page['canonical'] ?? ''), '/');
+    if ($canonicalPath === 'index.php') { $canonicalPath = ''; }
+    $canon = APP_CANONICAL_ORIGIN . '/' . $canonicalPath;
+    $ogImage = APP_CANONICAL_ORIGIN . '/assets/img/og-image.jpg';
     ?>
 <!doctype html>
 <html lang="en">
@@ -45,6 +47,7 @@ function public_head(array $page = []): void {
 <meta property="og:site_name" content="<?= e($base) ?>">
 <meta property="og:title" content="<?= e($title) ?>">
 <meta property="og:description" content="<?= e($desc) ?>">
+<meta property="og:url" content="<?= e($canon) ?>">
 <meta property="og:image" content="<?= e($ogImage) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

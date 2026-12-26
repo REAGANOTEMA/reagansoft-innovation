@@ -3,14 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#031a2e" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#04060a" />
+    <meta name="color-scheme" content="dark" />
     <title>Reagansoft Innovation Limited, Software Engineering &amp; Digital Solutions</title>
     <meta name="description" content="Reagansoft Innovation Limited is a software engineering company in Jinja, Uganda. We build websites, mobile apps, management systems, ecommerce and secure digital platforms for organisations across Africa." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Reagansoft Innovation Limited" />
     <meta property="og:title" content="Reagansoft Innovation Limited, Software Engineering &amp; Digital Solutions" />
     <meta property="og:description" content="Enterprise software, websites, mobile apps and management systems engineered in Jinja, Uganda for organisations across Africa." />
+    <meta property="og:url" content="https://reagansoftinnovation.com/" />
+    <meta property="og:image" content="https://reagansoftinnovation.com/assets/img/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://reagansoftinnovation.com/assets/img/og-image.jpg" />
+    <link rel="canonical" href="https://reagansoftinnovation.com/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,7 +33,7 @@
         align-items: center;
         justify-content: center;
         overflow: hidden;
-        background: #031a2e;
+        background: #04060a;
         color: #fff;
         font-family: 'Space Grotesk', Inter, ui-sans-serif, system-ui, sans-serif;
         isolation: isolate;
@@ -47,10 +52,10 @@
         inset: 0;
         z-index: -1;
         background:
-          radial-gradient(60% 60% at 50% 42%, rgba(10, 123, 206, 0.38), transparent 70%),
-          radial-gradient(42% 42% at 82% 16%, rgba(79, 182, 255, 0.22), transparent 70%),
-          radial-gradient(46% 46% at 12% 88%, rgba(120, 90, 255, 0.16), transparent 70%),
-          #031a2e;
+          radial-gradient(60% 60% at 50% 42%, rgba(6, 182, 212, 0.22), transparent 70%),
+          radial-gradient(42% 42% at 82% 16%, rgba(34, 211, 238, 0.14), transparent 70%),
+          radial-gradient(46% 46% at 12% 88%, rgba(16, 185, 129, 0.12), transparent 70%),
+          #04060a;
       }
       .rsi-splash-grid,
       .rsi-splash-scan,
@@ -526,10 +531,12 @@
         #rsi-splash .rsi-splash-stage span:last-child { opacity: 1; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-B35rCrL_.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/vendor-C1rgu52i.js">
-    <link rel="modulepreload" crossorigin href="./assets/icons-CjKalAB8.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DzOlLjfN.css">
+    <script type="module" crossorigin src="./assets/index-BVMefNhg.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-DNOUGVTD.js">
+    <link rel="modulepreload" crossorigin href="./assets/charts-ayuy4ryM.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-CfPRMCcg.js">
+    <link rel="modulepreload" crossorigin href="./assets/icons-Dyp6HNSz.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BQX1cZUF.css">
   </head>
   <body>
     <div id="rsi-splash" role="status" aria-live="polite" aria-label="Loading Reagansoft Innovation">
@@ -588,16 +595,7 @@
 
       <span class="rsi-splash-scan"></span>
     </div>
-    <script>
-      (function () {
-        var meta = document.querySelector('meta[name="rsi-asset-base"]');
-        var base = (meta && meta.getAttribute('content')) || '/assets/img';
-        var images = document.querySelectorAll('[data-rsi-img]');
-        for (var i = 0; i < images.length; i += 1) {
-          images[i].src = base.replace(/\/$/, '') + '/' + images[i].getAttribute('data-rsi-img');
-        }
-      })();
-    </script>
+    <script defer src="./splash.js"></script>
     <div id="root"></div>
   </body>
 </html>

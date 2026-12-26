@@ -5,6 +5,7 @@ function meta(name: string): string {
 
 /** Install path, e.g. "/reagansoft-innovation" (empty at a domain root). */
 export const APP_BASE = meta('rsi-base').replace(/\/$/, '');
+export const CANONICAL_ORIGIN = 'https://reagansoftinnovation.com';
 
 /** Absolute API base, injected by the PHP shell. */
 export const API_BASE = meta('rsi-api-base') || `${APP_BASE}/api/v1`;

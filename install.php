@@ -408,7 +408,7 @@ header('Content-Type: text/html; charset=utf-8');
       <ul class="steps mt-2">
         <li>Open the website and pick a program, or sign in to the client portal.</li>
         <li>Admins sign in at <b>admin/</b> · clients at <b>client/</b> (login page redirects automatically).</li>
-        <li>When you have your real host credentials, set them in <b>config/config.php</b> (or the RSI_DB_* environment variables).</li>
+        <li>When you have your real host credentials, copy <b>.env.example</b> to <b>.env</b> and set the RSI_DB_* values there (or use environment variables).</li>
         <li><b>Delete install.php from the server.</b></li>
       </ul>
 

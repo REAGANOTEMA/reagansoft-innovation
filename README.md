@@ -253,10 +253,10 @@ environment variables, no other file changes anywhere in the app:
 | `RSI_DB_HOST`           | `localhost`                      |
 | `RSI_DB_NAME`           | `reagansoft_system`              |
 | `RSI_DB_USER`           | `reagansoft_system`              |
-| `RSI_DB_PASS`           | *(set in `config/config.php`)*   |
+| `RSI_DB_PASS`           | *(set in `.env` or environment)* |
 | `RSI_DB_MIRROR`         | `reagansoft_website`             |
 | `RSI_DB_MIRROR_USER`    | `reagansoft_website`             |
-| `RSI_DB_MIRROR_PASS`    | *(set in `config/config.php`)*   |
+| `RSI_DB_MIRROR_PASS`    | *(set in `.env` or environment)* |
 | `RSI_DEBUG`             | *(unset, hides error details)*  |
 
 The system user needs privileges on `reagansoft_system`; the website user needs
@@ -269,9 +269,9 @@ CREATE DATABASE IF NOT EXISTS reagansoft_website
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE USER IF NOT EXISTS 'reagansoft_system'@'localhost'
-  IDENTIFIED BY 'f.o9Wv2dP5Tmv]?+';
+  IDENTIFIED BY '<RSI_DB_PASS from .env>';
 CREATE USER IF NOT EXISTS 'reagansoft_website'@'localhost'
-  IDENTIFIED BY 'dORp*y_e[2@&JjD}';
+  IDENTIFIED BY '<RSI_DB_MIRROR_PASS from .env>';
 
 GRANT ALL PRIVILEGES ON reagansoft_system.*  TO 'reagansoft_system'@'localhost';
 GRANT ALL PRIVILEGES ON reagansoft_website.* TO 'reagansoft_website'@'localhost';
@@ -306,6 +306,22 @@ into an empty database before going live.
 
 A seeded admin already exists, so `create_admin.php` refuses to run. Customise
 company/payment details under **Admin → Settings**.
+
+## Secure AI concierge configuration
+
+The Nova visitor assistant uses a PHP backend and never receives provider credentials in
+the browser. Copy `.env.example` to `.env` on the server and set only the variables needed:
+
+```text
+RSI_AI_PROVIDER=openai
+RSI_AI_MODEL=gpt-4o-mini
+RSI_OPENAI_API_KEY=your-server-only-key
+```
+
+If the provider or key is absent, `POST /api/v1/public/ai` returns a controlled `503`
+response. The public website remains available and the concierge falls back to a local
+service guide. Do not place the key in `frontend/`, `app/`, HTML, or public environment
+variables.
 
 ## Production checklist
 - HTTPS + real domain. `RSI_APP_URL` is detected from the request (scheme, host and

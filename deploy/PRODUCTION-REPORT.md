@@ -1,9 +1,26 @@
 # Reagansoft Innovation Limited - Production Repair Report
 
-Date: 2026-11-14
+Date: 2026-12-26
 Local project: `C:\xampp\htdocs\reagansoft-innovation`
 Production host: `https://reagansoftinnovation.com`
 Production stack observed: LiteSpeed, PHP 8.1.34, MySQL API reachable
+
+## Latest implementation update
+
+Verified in the current workspace:
+
+- React and TypeScript production build passes.
+- PHP syntax passes across the PHP source tree.
+- Main, Three.js, chart, icon, vendor, live-showcase, and AI-guide bundles are split.
+- The 3D AI guide is lazy-loaded and falls back to a lightweight icon when WebGL is unavailable.
+- Public statistics no longer use hardcoded fallback totals.
+- A secure `POST /api/v1/public/ai` endpoint has been added. It requires CSRF and a server-side OpenAI API key.
+- Without provider credentials, the endpoint correctly returns `503` and the interface remains usable.
+- Local homepage and deep-link routes return `200`.
+- `.env` and application log requests return `403`.
+- Database health check passes with 46 ok checks and 2 mirror-data warnings.
+
+No database records or tables were deleted or modified by this upgrade.
 
 ## 1. Executive summary
 

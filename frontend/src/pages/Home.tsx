@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -23,12 +24,15 @@ import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
 import { Tilt } from '../components/Tilt';
 import { ProjectCover, ServiceGlyph, IndustryGlyph } from '../components/Graphics';
-import { LiveShowcase } from '../components/LiveShowcase';
 import { ProjectShowcase } from '../components/ProjectShowcase';
 import { Badge, SectionHeading } from '../components/UI';
 import { moneyBoth, usdRate } from '../lib/format';
 import { clientForUrl, media, mediaAlt, MEDIA_ALT } from '../lib/media';
 import { cn } from '../lib/cn';
+
+const LiveShowcase = lazy(() =>
+  import('../components/LiveShowcase').then((module) => ({ default: module.LiveShowcase })),
+);
 
 const industries = [
   { key: 'commerce', label: 'Retail and commerce' },
@@ -88,7 +92,9 @@ export function Home() {
   return (
     <>
       {/* Live TV-style showcase */}
-      <LiveShowcase services={services} stats={stats} />
+      <Suspense fallback={<div className="min-h-[560px] bg-navy-950 sm:min-h-[700px] lg:min-h-[760px]" />}>
+        <LiveShowcase services={services} stats={stats} />
+      </Suspense>
 
       <ProjectShowcase projects={portfolio} />
 
@@ -233,8 +239,8 @@ export function Home() {
             <Reveal className="lg:col-span-7">
               <figure className="media-glow group relative h-full overflow-hidden rounded-3xl border border-brand-100 bg-navy-950">
                 <img
-                  src={media('team')}
-                  alt={MEDIA_ALT.team}
+                  src={media('teamFieldwork')}
+                  alt={MEDIA_ALT.teamFieldwork}
                   className="h-full min-h-[320px] w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                   loading="lazy"
                   decoding="async"
@@ -242,8 +248,8 @@ export function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/25 to-transparent" />
                 <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-6 text-white">
                   <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-brand-300">Engineering floor · Jinja</p>
-                    <p className="mt-1 font-display text-lg font-semibold">Real people building software, AI, and robotics you can trust.</p>
+                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-brand-300">Field team · Mbarara</p>
+                    <p className="mt-1 font-display text-lg font-semibold">We visit real workplaces and build around how teams operate.</p>
                   </div>
                   <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-white/80 backdrop-blur">
                     Live studio

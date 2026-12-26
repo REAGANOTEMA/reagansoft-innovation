@@ -63,7 +63,13 @@ export function About() {
             <div className="relative">
               <div className="overflow-hidden rounded-[28px] border border-white/15 bg-white/5 p-2 backdrop-blur">
                 <div className="media-glow overflow-hidden rounded-[22px]">
-                  <img src={media('founder')} alt={MEDIA_ALT.founder} className="h-[380px] w-full object-cover object-top" />
+                  <img
+                    src={media('ceoPortrait')}
+                    alt={MEDIA_ALT.ceoPortrait}
+                    className="h-[320px] w-full object-cover object-[50%_35%] sm:h-[380px]"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
                 </div>
               </div>
               <div className="absolute -bottom-5 left-5 right-5 rounded-2xl border border-white/15 bg-white/95 p-4 text-navy-900 shadow-lift">
@@ -314,16 +320,16 @@ export function About() {
             <Reveal className="lg:col-span-7">
               <figure className="media-glow group relative h-full overflow-hidden rounded-3xl border border-brand-100 bg-navy-950">
                 <img
-                  src={media('team')}
-                  alt={MEDIA_ALT.team}
+                  src={media('teamFieldwork')}
+                  alt={MEDIA_ALT.teamFieldwork}
                   className="h-full min-h-[320px] w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                   loading="lazy"
                   decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/20 to-transparent" />
                 <figcaption className="absolute inset-x-0 bottom-0 p-6 text-white">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-brand-300">The Reagansoft team · Jinja</p>
-                  <p className="mt-1 max-w-md font-display text-lg font-semibold">Designers, engineers and support staff in one studio.</p>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-brand-300">The Reagansoft field team · Mbarara</p>
+                  <p className="mt-1 max-w-md font-display text-lg font-semibold">Seeing the operation first, then building the right software.</p>
                 </figcaption>
               </figure>
             </Reveal>

@@ -53,7 +53,6 @@ const faqs = [
     category: 'Working with us',
     items: [
       { q: 'What kind of organisations do you work with, ', a: 'Schools, hotels, farms, clinics, traders, NGOs and growing businesses. If you have a process that needs to be more reliable, we can help, the size of the organisation matters less than the clarity of the problem.' },
-      { q: 'Do you work with clients outside Jinja, ', a: 'Yes. Most collaboration happens online, and we travel for discovery, training or launch when it adds value. We have served clients across Uganda.' },
       { q: 'Who owns the code and data, ', a: 'You do. On final payment we hand over the source code, database access, hosting credentials and documentation. There is no lock-in.' },
       { q: 'Can you take over a project someone else started, ', a: 'Often, yes. We start with a technical review and a written assessment of what is salvageable, what needs rebuilding and what it will cost. We will not pretend a rescue is cheaper than it is.' },
     ],
