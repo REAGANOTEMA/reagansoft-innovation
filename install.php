@@ -19,12 +19,14 @@ require __DIR__ . '/config/config.php';
 
 function rsi_connect(string $dbName = '', ?string $user = null, ?string $pass = null): PDO
 {
-    $dsn = 'mysql:host=' . DB_HOST . ';charset=utf8mb4' . ($dbName !== '' ? ';dbname=' . $dbName : '');
+    $port = defined('DB_PORT') ? (string)DB_PORT : '3306';
+    $dsn = 'mysql:host=' . DB_HOST . ';port=' . $port . ';charset=utf8mb4' . ($dbName !== '' ? ';dbname=' . $dbName : '');
     return new PDO($dsn, $user ?? DB_USER, $pass ?? DB_PASS, [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES   => false,
         PDO::ATTR_STRINGIFY_FETCHES  => false,
+        PDO::ATTR_TIMEOUT            => 5,
     ]);
 }
 

@@ -42,7 +42,14 @@ AddType video/webm .webm
 # at the domain root or under /reagansoft-innovation/.
 RewriteEngine On
 RewriteRule ^(?:config|inc|storage|database|system|website|sql|frontend|tools)(?:/|$) - [R=403,L]
-RewriteRule (^|/)\.(git|svn|hg)(/|$) - [R=403,L]
+RewriteRule (^|/)\. - [R=403,L]
+
+# Missing compiled assets must return 404, never the SPA HTML shell.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(?:app/assets|assets)(?:/|$) - [R=404,L]
+
+# Let the API directory handle its own routes before SPA fallback.
+RewriteRule ^api(?:/|$) - [L]
 
 # React SPA. Real files and folders (api, admin, client, uploads, *.php,
 # app assets) keep serving directly. Everything else, including the site

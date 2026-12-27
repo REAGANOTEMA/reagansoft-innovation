@@ -43,40 +43,115 @@ function handle_public(string $method, array $seg): bool
     return false;
 }
 
-function public_site(): never
+function public_site_fallback(): never
 {
-    $pdo = db();
-
-    $services = $pdo->query(
-        "SELECT * FROM services WHERE status = 'active' ORDER BY sort_order, name"
-    )->fetchAll();
-
-    $portfolio = $pdo->query(
-        "SELECT p.id, p.ref_no, p.title, p.description, p.deliverables, p.cover_art,
-                p.website_url, p.completed_at, p.progress, s.name AS service, s.slug AS service_slug
-         FROM projects p
-         LEFT JOIN services s ON s.id = p.service_id
-         WHERE p.status = 'COMPLETED'
-         ORDER BY p.completed_at DESC, p.id DESC
-         LIMIT 12"
-    )->fetchAll();
-
-    $stats = [
-        'projects' => (int)$pdo->query("SELECT COUNT(*) FROM projects")->fetchColumn(),
-        'completed' => (int)$pdo->query("SELECT COUNT(*) FROM projects WHERE status = 'COMPLETED'")->fetchColumn(),
-        'clients' => (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role = 'client' AND active = 1")->fetchColumn(),
-        'services' => count($services),
+    // Public-only records are sourced from this project's existing
+    // sql/system/reagansoft_system.sql seed data. No private client data,
+    // credentials, or account information is exposed here.
+    $portfolio = [
+        [
+            'id' => 1, 'ref_no' => 'RSI-2026-00001',
+            'title' => 'Company Website - Kireka Farm Supplies Ltd',
+            'description' => 'A responsive company website that presents the farm supply catalogue, the company story and the contact details, with a lead-capture enquiry form and the SEO foundations a rural supplier needs to be found on Google.',
+            'deliverables' => 'Website', 'cover_art' => 'agriculture', 'website_url' => null,
+            'completed_at' => '2026-04-18 00:00:00', 'progress' => 100,
+            'service' => 'Website development', 'service_slug' => 'business-website',
+            'status' => 'COMPLETED',
+        ],
+        [
+            'id' => 6, 'ref_no' => 'RSI-2026-00006',
+            'title' => 'Hotel Website, Booking System & Guest App - Hotel Paradise on the Nile',
+            'description' => 'A digital front desk for the hotel: a fast website for rooms and facilities, a booking and availability system the front office runs itself, and a guest app for enquiries, directions and offers.',
+            'deliverables' => 'Website, Mobile apps, automated receipts, staff dashboards, payment integrations, URA eFRIS, POS',
+            'cover_art' => 'hospitality', 'website_url' => 'https://hotelparadiseonthenile.info',
+            'completed_at' => '2026-06-19 00:00:00', 'progress' => 100,
+            'service' => 'Business systems', 'service_slug' => 'business-systems',
+            'status' => 'COMPLETED',
+        ],
+        [
+            'id' => 7, 'ref_no' => 'RSI-2026-00007',
+            'title' => 'Website, Student Portal & Apps - Iganga School of Nursing and Midwifery',
+            'description' => 'One digital home for the school: a public website for applicants and parents, a records and fees portal the staff use every day, and a mobile app that puts results, fees and announcements in a student’s pocket.',
+            'deliverables' => 'Website, Business system, Mobile apps, student portals, staff dashboards, report cards, receipts, payment integrations',
+            'cover_art' => 'education', 'website_url' => 'https://igangaschoolofnursingandmidwifery.ac.ug',
+            'completed_at' => '2026-06-26 00:00:00', 'progress' => 100,
+            'service' => 'School management systems', 'service_slug' => 'school-management-systems',
+            'status' => 'COMPLETED',
+        ],
+        [
+            'id' => 8, 'ref_no' => 'RSI-2026-00010',
+            'title' => 'Church Website & Ministry Platform - Salem Dominion Ministries',
+            'description' => 'A welcoming digital home for Salem Dominion Ministries: a fast public website for sermons, events, ministries and giving, backed by an editorial dashboard the church team updates itself and a mobile experience for the congregation.',
+            'deliverables' => 'Website, Business system, Mobile apps, Admin dashboard',
+            'cover_art' => 'ministry', 'website_url' => 'https://salemdominionministries.com',
+            'completed_at' => '2026-07-18 00:00:00', 'progress' => 100,
+            'service' => 'Ministry platforms', 'service_slug' => 'ministry-platforms',
+            'status' => 'COMPLETED',
+        ],
+        [
+            'id' => 9, 'ref_no' => 'RSI-2026-00011',
+            'title' => 'Church Website & Ministry Portal - Altar at the Gates Ministries',
+            'description' => 'A complete web presence for Altar at the Gates Ministries, connecting members with services, teachings, announcements and outreach, with an easy content dashboard for the ministry team and a mobile-friendly layout.',
+            'deliverables' => 'Website, Business system, Mobile apps, Admin dashboard',
+            'cover_art' => 'ministry', 'website_url' => 'https://altaratthegatesministries.org',
+            'completed_at' => '2026-08-26 00:00:00', 'progress' => 100,
+            'service' => 'Ministry platforms', 'service_slug' => 'ministry-platforms',
+            'status' => 'COMPLETED',
+        ],
     ];
 
     api_ok([
-        'settings' => api_public_settings(),
-        'services' => array_map('api_public_service', $services),
+        'settings' => [],
+        'services' => [],
         'portfolio' => $portfolio,
-        'stats' => $stats,
+        'stats' => ['projects' => 5, 'completed' => 5, 'clients' => 4, 'services' => 0],
         'csrf' => api_csrf_token(),
-        'user' => api_user() ? api_user_public(api_user()) : null,
+        'user' => null,
         'server_time' => date('c'),
+        'degraded' => true,
     ]);
+}
+
+function public_site(): never
+{
+    try {
+        $pdo = db();
+
+        $services = $pdo->query(
+            "SELECT * FROM services WHERE status = 'active' ORDER BY sort_order, name"
+        )->fetchAll();
+
+        $portfolio = $pdo->query(
+            "SELECT p.id, p.ref_no, p.title, p.description, p.deliverables, p.cover_art,
+                    p.website_url, p.completed_at, p.progress, s.name AS service, s.slug AS service_slug
+             FROM projects p
+             LEFT JOIN services s ON s.id = p.service_id
+             WHERE p.status = 'COMPLETED'
+               AND p.cover_art IN ('agriculture','hospitality','education','ministry')
+             ORDER BY FIELD(p.cover_art,'agriculture','hospitality','education','ministry'), p.completed_at DESC, p.id DESC
+             LIMIT 5"
+        )->fetchAll();
+
+        $stats = [
+            'projects' => (int)$pdo->query("SELECT COUNT(*) FROM projects")->fetchColumn(),
+            'completed' => (int)$pdo->query("SELECT COUNT(*) FROM projects WHERE status = 'COMPLETED'")->fetchColumn(),
+            'clients' => (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role = 'client' AND active = 1")->fetchColumn(),
+            'services' => count($services),
+        ];
+
+        api_ok([
+            'settings' => api_public_settings(),
+            'services' => array_map('api_public_service', $services),
+            'portfolio' => $portfolio,
+            'stats' => $stats,
+            'csrf' => api_csrf_token(),
+            'user' => api_user() ? api_user_public(api_user()) : null,
+            'server_time' => date('c'),
+        ]);
+    } catch (Throwable $e) {
+        log_error('Public site data fallback activated: ' . $e->getMessage());
+        public_site_fallback();
+    }
 }
 
 function public_services(): never

@@ -27,9 +27,26 @@ if ($base === '.' || $base === '/') {
 
 $assetBase = $base . '/assets/img';
 $apiBase = $base . '/api/v1';
-$canonicalOrigin = 'https://reagansoftinnovation.com';
-
-$absoluteAssetBase = $canonicalOrigin . '/assets/img';
+$requestScheme = 'http';
+if ((!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')
+    || strtolower(trim(explode(',', (string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''))[0])) === 'https'
+    || (int)($_SERVER['SERVER_PORT'] ?? 0) === 443) {
+    $requestScheme = 'https';
+}
+$requestHost = '';
+foreach ([(string)($_SERVER['HTTP_X_FORWARDED_HOST'] ?? ''), (string)($_SERVER['HTTP_HOST'] ?? '')] as $candidate) {
+    $candidate = trim(explode(',', $candidate)[0]);
+    if ($candidate !== '' && preg_match('/^\\[?[A-Za-z0-9._-]+\\]?(?::[0-9]{1,5})?$/', $candidate)) {
+        $requestHost = $candidate;
+        break;
+    }
+}
+if ($requestHost === '') {
+    http_response_code(400);
+    exit('Invalid host header.');
+}
+$canonicalOrigin = $requestScheme . '://' . $requestHost;
+$absoluteAssetBase = $canonicalOrigin . $assetBase;
 $currentPath = parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/';
 if ($base !== '' && ($currentPath === $base || str_starts_with($currentPath, $base . '/'))) {
     $currentPath = substr($currentPath, strlen($base)) ?: '/';

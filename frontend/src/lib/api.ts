@@ -79,7 +79,12 @@ export async function api<T = unknown>(path: string, options: Options = {}): Pro
   try {
     payload = text ? (JSON.parse(text) as ApiEnvelope<T>) : null;
   } catch {
-    throw new ApiError('The server returned an unexpected response.', response.status);
+    throw new ApiError(
+      response.status === 503
+        ? 'The website API is temporarily unavailable. Please check the hosting server and API error log.'
+        : 'The server returned an unexpected response. Check that the API route is configured to return JSON.',
+      response.status,
+    );
   }
 
   if (!response.ok || !payload || payload.ok === false) {

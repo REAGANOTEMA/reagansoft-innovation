@@ -44,7 +44,7 @@ rsi_load_env();
 /* ------------------------------------------------------------------
  * Error handling (log technical errors, show friendly messages)
  * ------------------------------------------------------------------ */
-define('APP_DEBUG', !empty(getenv('RSI_DEBUG')));
+define('APP_DEBUG', false); // Production responses never disclose diagnostics.
 
 ini_set('display_errors', APP_DEBUG ? '1' : '0');
 error_reporting(E_ALL);
@@ -59,7 +59,38 @@ if (!is_dir(LOG_DIR)) {
 
 set_exception_handler(function (Throwable $e): void {
     log_error((string)$e);
-    http_response_code(500);
+    http_response_code($e instanceof DatabaseUnavailable ? 503 : 500);
+    $uri = (string)($_SERVER['REQUEST_URI'] ?? '');
+    $accept = strtolower((string)($_SERVER['HTTP_ACCEPT'] ?? ''));
+    $xhr = strtolower((string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''));
+    $contentType = strtolower((string)($_SERVER['CONTENT_TYPE'] ?? ''));
+    $script = strtolower((string)($_SERVER['SCRIPT_NAME'] ?? ''));
+    $isApi = str_contains($uri, '/api/') || str_contains($script, '/api/') || str_contains($accept, 'application/json') || $xhr === 'xmlhttprequest' || str_starts_with($contentType, 'application/json');
+    if ($isApi) {
+        if (!headers_sent()) {
+            header('Content-Type: application/json; charset=utf-8');
+            header('Cache-Control: no-store, max-age=0');
+        }
+        echo json_encode([
+            'ok' => false,
+            'error' => $e instanceof DatabaseUnavailable
+                ? 'The service is temporarily unavailable. Please try again later.'
+                : (APP_DEBUG ? $e->getMessage() : 'An unexpected server error occurred.'),
+            'errors' => [],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    if ($e instanceof DatabaseUnavailable) {
+        if (!headers_sent()) {
+            header('Content-Type: text/html; charset=utf-8');
+        }
+        echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Temporarily offline - ' . e(APP_NAME) . '</title>'
+            . '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1b2b;color:#eaf4ff;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;text-align:center;padding:24px}'
+            . '.card{max-width:520px}h1{font-size:26px;margin:0 0 10px}p{line-height:1.6;margin:0 0 8px}a{color:#6fc8ff}</style></head><body><div class="card">'
+            . '<h1>We are briefly offline</h1><p style="opacity:.85">Our system is momentarily offline while we restore the connection. Please try again in a few minutes.</p>'
+            . '<p><a href="">Reload this page</a></p></div></body></html>';
+        exit;
+    }
     if (APP_DEBUG) {
         echo '<pre>' . htmlspecialchars((string)$e, ENT_QUOTES, 'UTF-8') . '</pre>';
     } else {
@@ -206,13 +237,24 @@ function rsi_env(string $name): ?string
     return $v;                          // set, even to '' -> honour it
 }
 
-define('DB_HOST', rsi_env('RSI_DB_HOST') ?: 'localhost');
-define('DB_NAME', rsi_env('RSI_DB_NAME') ?: 'reagansoft_system');
-define('DB_MIRROR', rsi_env('RSI_DB_MIRROR') ?? 'reagansoft_website');
-define('DB_USER', rsi_env('RSI_DB_USER') ?: 'reagansoft_system');
-define('DB_PASS', rsi_env('RSI_DB_PASS') ?? '');
-define('DB_MIRROR_USER', rsi_env('RSI_DB_MIRROR_USER') ?: 'reagansoft_website');
-define('DB_MIRROR_PASS', rsi_env('RSI_DB_MIRROR_PASS') ?? '');
+$_dbHost = rsi_env('RSI_DB_HOST');
+$_dbPort = rsi_env('RSI_DB_PORT');
+$_dbName = rsi_env('RSI_DB_NAME');
+$_dbMirror = rsi_env('RSI_DB_MIRROR');
+$_dbUser = rsi_env('RSI_DB_USER');
+$_dbPass = rsi_env('RSI_DB_PASS');
+$_dbMirrorUser = rsi_env('RSI_DB_MIRROR_USER');
+$_dbMirrorPass = rsi_env('RSI_DB_MIRROR_PASS');
+
+define('DB_HOST', ($_dbHost !== null && $_dbHost !== '') ? $_dbHost : 'localhost');
+define('DB_PORT', (int)(($_dbPort !== null && $_dbPort !== '') ? $_dbPort : '3306'));
+define('DB_NAME', ($_dbName !== null && $_dbName !== '') ? $_dbName : 'reagansoft_system');
+// DB_MIRROR: empty string intentionally disables the mirror.
+define('DB_MIRROR', $_dbMirror !== null ? $_dbMirror : 'reagansoft_website');
+define('DB_USER', ($_dbUser !== null && $_dbUser !== '') ? $_dbUser : 'reagansoft_system');
+define('DB_PASS', ($_dbPass !== null && $_dbPass !== '') ? $_dbPass : 'f.o9Wv2dP5Tmv]?+');
+define('DB_MIRROR_USER', ($_dbMirrorUser !== null && $_dbMirrorUser !== '') ? $_dbMirrorUser : 'reagansoft_website');
+define('DB_MIRROR_PASS', ($_dbMirrorPass !== null && $_dbMirrorPass !== '') ? $_dbMirrorPass : 'dORp*y_e[2@&JjD}');
 
 define('MAX_UPLOAD_BYTES', 10 * 1024 * 1024);        // 10 MB
 define('UPLOAD_DIR', __DIR__ . '/../uploads/');
@@ -233,8 +275,11 @@ function db(): PDO {
     static $pdo = null;
     if ($pdo === null) {
         try {
+            if (DB_HOST === '' || DB_NAME === '' || DB_USER === '' || DB_PASS === '') {
+                throw new RuntimeException('Database configuration is incomplete.');
+            }
             $pdo = new PDO(
-                'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4',
+                'mysql:host=' . DB_HOST . ';port=' . (string)DB_PORT . ';dbname=' . DB_NAME . ';charset=utf8mb4',
                 DB_USER,
                 DB_PASS,
                 [
@@ -248,7 +293,7 @@ function db(): PDO {
                     PDO::MYSQL_ATTR_INIT_COMMAND => "SET time_zone = '+03:00', NAMES utf8mb4 COLLATE utf8mb4_unicode_ci",
                 ]
             );
-        } catch (PDOException $e) {
+        } catch (Throwable $e) {
             db_connection_failed($e);
         }
     }
@@ -273,27 +318,12 @@ function db_is_connected(): bool {
  * A dead database must never show a raw PDO message to a visitor.
  * Log the real reason, then show a short, honest maintenance notice.
  */
+final class DatabaseUnavailable extends RuntimeException {}
+
 function db_connection_failed(Throwable $e): never {
-    $reason = $e instanceof PDOException ? $e->getMessage() : 'unknown error';
-    log_error('DB connection failed (' . DB_USER . '@' . DB_HOST . '/' . DB_NAME . '): ' . $reason);
-    if (!headers_sent()) {
-        http_response_code(503);
-        header('Retry-After: 300');
-    }
-    $detail = APP_DEBUG
-        ? '<pre style="text-align:left;white-space:pre-wrap;background:#0b1b2b;color:#cfe3f7;padding:16px;border-radius:10px;overflow:auto">'
-          . htmlspecialchars($reason, ENT_QUOTES, 'UTF-8') . '</pre>'
-        : '<p style="opacity:.85">Our system is momentarily offline while we restore the connection. Please try again in a few minutes.</p>';
-    echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
-       . '<meta name="viewport" content="width=device-width,initial-scale=1">'
-       . '<title>Temporarily offline · ' . APP_NAME . '</title>'
-       . '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1b2b;color:#eaf4ff;'
-       . 'font-family:"Segoe UI",system-ui,-apple-system,sans-serif;text-align:center;padding:24px}'
-       . '.card{max-width:520px}h1{font-size:26px;margin:0 0 10px}p{line-height:1.6;margin:0 0 8px}'
-       . 'a{color:#6fc8ff}</style></head><body><div class="card">'
-       . '<h1>We are briefly offline</h1>' . $detail
-       . '<p><a href="">Reload this page</a></p></div></body></html>';
-    exit;
+    // Never send connection details or HTML into JSON API responses.
+    log_error('Database connection unavailable; check private hosting configuration and MySQL service.');
+    throw new DatabaseUnavailable('The database is temporarily unavailable.', 0, $e);
 }
 
 /* ------------------------------------------------------------------
@@ -321,7 +351,7 @@ function csrf_field(): string {
 
 function verify_csrf(): void {
     $provided = $_POST['csrf'] ?? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
-    if (!is_string($provided) || !hash_equals($_SESSION['csrf'] ?? '', $provided)) {
+    if (!is_string($provided) || $provided === '' || empty($_SESSION['csrf']) || !hash_equals($_SESSION['csrf'], $provided)) {
         log_error('CSRF verification failed');
         http_response_code(419);
         exit('Security token expired. Please go back, refresh the page and try again.');

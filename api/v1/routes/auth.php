@@ -31,10 +31,18 @@ function handle_auth(string $method, array $seg): bool
     $what = $seg[1] ?? '';
 
     if ($what === 'session' && $method === 'GET') {
-        api_ok([
-            'user' => api_user() ? api_user_public(api_user()) : null,
-            'csrf' => api_csrf_token(),
-        ]);
+        try {
+            $sessionUser = api_user();
+            api_ok([
+                'user' => $sessionUser ? api_user_public($sessionUser) : null,
+                'csrf' => api_csrf_token(),
+            ]);
+        } catch (DatabaseUnavailable $e) {
+            // Do not claim a stored login is valid when it cannot be checked.
+            // Keep the session cookie intact so a temporary DB outage does not
+            // destroy the user's session; protected requests still fail closed.
+            api_ok(['user' => null, 'csrf' => api_csrf_token(), 'degraded' => true]);
+        }
     }
     if ($what === 'login' && $method === 'POST') {
         auth_login();

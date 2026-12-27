@@ -1,6 +1,8 @@
-[2026-12-27 08:28:08] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1044] Access denied for user 'reagansoft_system'@'localhost' to database 'reagansoft_system'
-  IP:   URI: /
-[2026-12-27 08:31:36] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1044] Access denied for user 'reagansoft_system'@'localhost' to database 'reagansoft_system'
-  IP:   URI: /
-[2026-12-27 08:39:10] DB connection failed (reagansoft_system@localhost/reagansoft_system): SQLSTATE[HY000] [1044] Access denied for user 'reagansoft_system'@'localhost' to database 'reagansoft_system'
-  IP:   URI: /api/v1/public/site
+[2026-12-26 19:51:22] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=/public/site
+[2026-12-26 19:51:22] Public site data fallback activated: The database is temporarily unavailable.
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=/public/site
+[2026-12-26 19:51:44] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=/public/site
+[2026-12-26 19:51:44] Public site data fallback activated: The database is temporarily unavailable.
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=/public/site

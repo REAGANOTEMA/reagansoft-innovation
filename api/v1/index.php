@@ -23,6 +23,9 @@ set_exception_handler(function (Throwable $e): void {
     if ($e instanceof ApiException) {
         api_error($e->getMessage(), $e->status, $e->errors);
     }
+    if ($e instanceof DatabaseUnavailable) {
+        api_error('The service is temporarily unavailable. Please try again later.', 503);
+    }
     log_error('API unhandled: ' . (string)$e);
     $detail = APP_DEBUG ? $e->getMessage() : 'An unexpected server error occurred.';
     api_error($detail, 500);
@@ -37,10 +40,17 @@ function api_route(): string
     if (!empty($_GET['route'])) {
         $route = (string)$_GET['route'];
     } else {
-        $path = (string)parse_url((string)($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
-        $base = (string)(parse_url(APP_URL, PHP_URL_PATH) ?: '');
-        $prefix = rtrim($base, '/') . '/api/v1';
-        if (str_starts_with($path, $prefix)) {
+        $path = (string)(parse_url((string)($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/');
+        // SCRIPT_NAME remains tied to this deployed API file even when Apache
+        // internally rewrites /api/v1/auth/session to index.php.
+        $script = str_replace('\\\\', '/', (string)($_SERVER['SCRIPT_NAME'] ?? ''));
+        $scriptDir = rtrim(str_replace('\\\\', '/', dirname($script)), '/.');
+        $prefix = ($scriptDir === '' ? '' : $scriptDir) . '/api/v1';
+        // If SCRIPT_NAME is /api/v1/index.php, dirname already includes /api/v1.
+        if (str_ends_with($scriptDir, '/api/v1')) {
+            $prefix = $scriptDir;
+        }
+        if ($prefix !== '' && ($path === $prefix || str_starts_with($path, $prefix . '/'))) {
             $route = substr($path, strlen($prefix));
         } elseif (isset($_SERVER['PATH_INFO'])) {
             $route = (string)$_SERVER['PATH_INFO'];
@@ -77,6 +87,10 @@ require_once __DIR__ . '/routes/admin.php';
 $domain = $segments[0] ?? '';
 
 try {
+    // Do not force a database connection for every endpoint. Public session
+    // bootstrap and cached/public fallback content must remain available when
+    // MySQL is temporarily unavailable. Data-changing/authenticated routes
+    // acquire the database connection in their own handlers.
     $handled = match ($domain) {
         'public' => handle_public($method, $segments),
         'auth' => handle_auth($method, $segments),
@@ -91,6 +105,9 @@ try {
 } catch (ApiException $e) {
     api_error($e->getMessage(), $e->status, $e->errors);
 } catch (Throwable $e) {
+    if ($e instanceof DatabaseUnavailable) {
+        api_error('The service is temporarily unavailable. Please try again later.', 503);
+    }
     log_error('API ' . $method . ' ' . $route . ': ' . (string)$e);
     api_error(APP_DEBUG ? $e->getMessage() : 'An unexpected server error occurred.', 500);
 }

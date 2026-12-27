@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Pause, Play, Radio, Sparkles } from 'lucide-react';
 import {
+  CLIENT_IDENTITIES,
   clientForUrl,
   media,
   mediaAlt,
@@ -69,14 +70,20 @@ function LogoStage({
           decoding="async"
         />
       ) : (
-        <a
-          href={websiteUrl ?? '#'}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative z-10 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-brand-700"
-        >
-          Live project <ExternalLink className="h-3.5 w-3.5" />
-        </a>
+        websiteUrl ? (
+          <a
+            href={websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative z-10 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-brand-700"
+          >
+            Live project <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        ) : (
+          <span className="relative z-10 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-brand-700">
+            Delivered project
+          </span>
+        )
       )}
     </div>
   );
@@ -100,7 +107,6 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
   const slides = useMemo<SlideItem[]>(
     () =>
       projects
-        .filter((project) => Boolean(project.website_url))
         .filter((project) => group === 'all' || projectGroupKey(project) === group)
         .map((project) => ({ project, identity: clientForUrl(project.website_url), group: projectGroupKey(project) })),
     [projects, group],
@@ -198,7 +204,7 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
               group === 'all' ? 'border-brand-300 bg-brand-400 text-navy-950' : 'border-white/15 bg-white/[0.04] text-white/60 hover:border-white/35 hover:text-white',
             )}
           >
-            All projects <span className="ml-1 opacity-70">{projects.filter((p) => Boolean(p.website_url)).length}</span>
+            All projects <span className="ml-1 opacity-70">{projects.length}</span>
           </button>
           {groups.map((item) => (
             <button
@@ -235,7 +241,11 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
               </div>
               <div className="mt-3 flex items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">
                 <span>Brand mark · transparent</span>
-                <span className="inline-flex items-center gap-1.5 text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Live</span>
+                {current.project.website_url ? (
+                  <span className="inline-flex items-center gap-1.5 text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Live</span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 text-white/45"><span className="h-1.5 w-1.5 rounded-full bg-white/40" /> Delivered</span>
+                )}
               </div>
             </div>
 
@@ -263,14 +273,20 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
               )}
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a
-                  href={current.project.website_url ?? '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                >
-                  Visit {hostLabel(current.project.website_url ?? '')} <ArrowUpRight className="h-4 w-4" />
-                </a>
+                {current.project.website_url ? (
+                  <a
+                    href={current.project.website_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary"
+                  >
+                    Visit {hostLabel(current.project.website_url)} <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                ) : (
+                  <span className="inline-flex items-center rounded-full border border-white/15 px-4 py-2 text-[11px] font-semibold text-white/55">
+                    Live website link not published
+                  </span>
+                )}
                 {current.project.completed_at && (
                   <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">
                     Delivered {formatDate(current.project.completed_at)}
@@ -313,23 +329,22 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
           <div className={cn('client-rail-track flex gap-4', paused && 'client-rail-paused')} style={{ animationDuration: `${railDuration}s` }}>
             {[0, 1].map((copy) => (
               <div key={copy} className="flex shrink-0 gap-4" aria-hidden={copy === 1}>
-                {slides.map((item) => (
+                {CLIENT_IDENTITIES.map((identity) => (
                   <a
-                    key={`${copy}-${item.project.id}`}
-                    href={item.project.website_url ?? '#'}
+                    key={`${copy}-${identity.host}`}
+                    href={`https://${identity.host}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => setActive(slides.findIndex((s) => s.project.id === item.project.id))}
                     className="group client-rail-card flex w-[250px] shrink-0 items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-3 transition hover:border-brand-400/50 hover:bg-white/[0.09] sm:w-[280px]"
                   >
                     <div className="shrink-0">
-                      <LogoStage identity={item.identity} websiteUrl={item.project.website_url} size="small" />
+                      <LogoStage identity={identity} websiteUrl={`https://${identity.host}`} size="small" />
                     </div>
                     <div className="min-w-0">
                       <p className="truncate font-display text-[12px] font-semibold text-white transition group-hover:text-brand-200">
-                        {item.identity?.name ?? item.project.title}
+                        {identity.name}
                       </p>
-                      <p className="mt-1 truncate font-mono text-[9px] text-white/40">{hostLabel(item.project.website_url ?? '')}</p>
+                      <p className="mt-1 truncate font-mono text-[9px] text-white/40">{identity.host}</p>
                       <span className="mt-1.5 inline-flex items-center gap-1 font-mono text-[8px] uppercase tracking-[0.16em] text-brand-300">
                         Visit site <ArrowUpRight className="h-2.5 w-2.5" />
                       </span>

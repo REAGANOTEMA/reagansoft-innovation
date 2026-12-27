@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $intended = $_SESSION['intended'] ?? '';
             unset($_SESSION['intended']);
             $fallback = $u['role'] === 'client' ? app_url('client/index.php') : app_url('admin/index.php');
-            if ($redirect && str_starts_with($redirect, '/') && !str_starts_with($redirect, '//')) {
+            if ($redirect && str_starts_with($redirect, '/') && !str_starts_with($redirect, '//') && !str_contains($redirect, '\\') && !preg_match('/[\\x00-\\x1f\\x7f]/', $redirect)) {
                 redirect($redirect);
             }
             redirect($fallback);
