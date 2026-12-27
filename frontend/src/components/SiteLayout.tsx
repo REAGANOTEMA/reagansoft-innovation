@@ -577,10 +577,6 @@ function Footer() {
           <circle cx="52" cy="246" r="2" fill="currentColor" fillOpacity="0.5" />
         </svg>
       </div>
-      <p aria-hidden="true" className="pointer-events-none absolute -top-3 right-2 select-none font-display text-[64px] font-bold uppercase leading-none tracking-tight text-white/[0.025] sm:right-8 sm:text-[110px] lg:text-[140px]">
-        Reagansoft
-      </p>
-
       <div className="container-x relative pb-4 pt-10 sm:pt-14">
         <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-brand-600/25 via-white/[0.05] to-transparent p-5 shadow-[0_30px_80px_-40px_rgba(0,0,0,.8)] sm:p-8">
           <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-20" />
@@ -613,11 +609,12 @@ function Footer() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:gap-x-10 lg:grid-cols-[1.45fr_0.65fr_0.9fr_1.1fr] lg:gap-12 lg:py-14">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-9 py-10 sm:gap-x-8 sm:py-12 lg:grid-cols-[1.45fr_0.65fr_0.9fr_1.1fr] lg:gap-12 lg:py-14">
           <div className="col-span-2 lg:col-span-1">
             <Logo dark variant="real" compact />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">{settings.company_about}</p>
-            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.22em] text-brand-300">{settings.company_tagline}</p>
+            <p className="mt-3 max-w-sm font-display text-[14px] font-semibold leading-relaxed text-white/90">{settings.company_tagline}</p>
+            <p className="mt-1.5 font-mono text-[9.5px] uppercase tracking-[0.2em] text-brand-300">Jinja, Uganda</p>
+            <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-white/55">{settings.company_about}</p>
             <div className="mt-4 flex flex-wrap items-center gap-2 text-[10.5px] text-white/40">
               <span className="rounded-full border border-white/15 px-2.5 py-1 font-mono uppercase tracking-[0.12em]">
                 URSB Reg. No. {settings.company_registration_no ?? '80048847119307'}
@@ -649,6 +646,7 @@ function Footer() {
             <ul className="mt-4 space-y-3 text-[13px] sm:text-sm">
               {[
                 ['About us', '/about'],
+                ['Services', '/services'],
                 ['Our work', '/portfolio'],
                 ['Process', '/process'],
                 ['Pricing', '/pricing'],

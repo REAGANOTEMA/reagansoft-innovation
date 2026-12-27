@@ -123,6 +123,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .brand b { color: var(--blue); font-weight: 800; }
 .brand-text { line-height: 1.2; }
 .brand-tagline { display: block; margin-top: 2px; font-size: 9.5px; font-weight: 700; letter-spacing: .4px; color: var(--blue-700); font-style: italic; white-space: nowrap; }
+.brand-location { display: block; margin-top: 3px; font-size: 8.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.topbar .brand img { width: 160px; height: 58px; }
+.topbar .brand-text { max-width: 220px; }
+.topbar .brand-tagline { max-width: 220px; white-space: normal; line-height: 1.25; }
 .sidebar-brand .brand img { width: 40px; height: 40px; object-fit: contain; }
 .footer-brand .brand img { width: auto; height: 72px; max-width: 220px; object-fit: contain; }
 .info-card .brand img { width: 60px; height: 60px; object-fit: contain; }
@@ -647,7 +651,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .icon-btn:focus-vi
   border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); padding: 36px;
 }
 .auth-card .brand { justify-content: center; margin: 0 auto 18px; }
-.auth-card .brand img { width: 54px; height: 54px; object-fit: contain; }
+.auth-card .brand img { width: 168px; height: 62px; object-fit: contain; }
+.auth-card .brand-text { text-align: left; }
+.auth-card .brand-tagline { max-width: 220px; white-space: normal; }
 .auth-card h2 { text-align: center; margin-bottom: 6px; }
 .auth-sub { text-align: center; color: var(--muted); font-size: 14.5px; margin: 0 0 22px; }
 .auth-foot { text-align: center; font-size: 14px; color: var(--muted); margin-top: 20px; }
@@ -1049,6 +1055,8 @@ fieldset { border: 0; padding: 0; margin: 0; }
   .cta { padding: 38px 26px; }
   .user-meta { display: none; }
   .topbar .brand-tagline { display: none; }
+  .topbar .brand-location { display: none; }
+  .topbar .brand img { width: 132px; height: 54px; }
   .hero-motto { font-size: 14px; }
   .folio-grid { grid-template-columns: 1fr; }
   .stats.two, .stats.three { grid-template-columns: 1fr; }

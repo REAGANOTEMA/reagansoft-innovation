@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
-import { APP_BASE, CANONICAL_ORIGIN } from './env';
+import { APP_BASE, CANONICAL_ORIGIN, asset } from './env';
 
-export function usePageMeta(title: string, description?: string) {
+export function usePageMeta(title: string, description?: string, image?: string) {
+  const socialImage = image ? `${CANONICAL_ORIGIN}${asset(image)}` : undefined;
   useEffect(() => {
     const previousTitle = document.title;
     document.title = title;
@@ -41,6 +42,10 @@ export function usePageMeta(title: string, description?: string) {
       updateAttribute('meta[property="og:description"]', 'meta', 'property', 'og:description', 'content', description);
       updateAttribute('meta[name="twitter:description"]', 'meta', 'name', 'twitter:description', 'content', description);
     }
+    if (socialImage) {
+      updateAttribute('meta[property="og:image"]', 'meta', 'property', 'og:image', 'content', socialImage);
+      updateAttribute('meta[name="twitter:image"]', 'meta', 'name', 'twitter:image', 'content', socialImage);
+    }
 
     return () => {
       document.title = previousTitle;
@@ -50,5 +55,5 @@ export function usePageMeta(title: string, description?: string) {
         else node.removeAttribute(attribute);
       });
     };
-  }, [title, description]);
+  }, [title, description, socialImage]);
 }

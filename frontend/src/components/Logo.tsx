@@ -7,7 +7,7 @@ type LogoVariant = 'new' | 'real';
 export function Logo({
   dark = false,
   compact = false,
-  variant = 'new',
+  variant = 'real',
 }: {
   dark?: boolean;
   compact?: boolean;
@@ -26,14 +26,22 @@ export function Logo({
   const src = configured || fallback;
 
   return (
-    <Link to="/" className="group inline-flex items-center gap-3" aria-label="Reagansoft Innovation Limited, Home">
+    <Link
+      to="/"
+      className="group inline-flex min-w-0 items-center gap-2.5 sm:gap-3"
+      aria-label="Reagansoft Innovation Limited, Home"
+    >
       {isReal ? (
         <img
           src={src}
-          alt={compact ? 'Reagansoft Innovation Limited' : ''}
-          width={210}
-          height={144}
-          className="h-20 w-auto max-w-[210px] shrink-0 object-contain drop-shadow-[0_2px_12px_rgba(30,158,232,.18)] transition duration-300 group-hover:drop-shadow-[0_2px_18px_rgba(30,158,232,.32)]"
+          alt="Reagansoft Innovation Limited"
+          width={824}
+          height={630}
+          className={
+            compact
+              ? 'h-14 w-auto max-w-[155px] shrink-0 object-contain transition duration-300 sm:h-16 sm:max-w-[180px] group-hover:scale-[1.02]'
+              : 'h-12 w-auto max-w-[158px] shrink-0 object-contain transition duration-300 sm:h-14 sm:max-w-[190px] group-hover:scale-[1.02]'
+          }
           decoding="async"
         />
       ) : (
@@ -46,13 +54,13 @@ export function Logo({
           decoding="async"
         />
       )}
-      {!compact && !isReal && (
-        <span className="leading-tight">
-          <span className={`block font-display text-[15px] font-semibold tracking-tight ${dark ? 'text-white' : 'text-navy-900'}`}>
-            Reagansoft <span className="text-brand-500">Innovation</span>
+      {isReal && !compact && (
+        <span className="hidden min-w-0 border-l border-brand-100/80 pl-3 leading-tight sm:block">
+          <span className={`block max-w-[220px] text-pretty font-display text-[13px] font-semibold leading-snug tracking-tight lg:text-[14px] ${dark ? 'text-white' : 'text-navy-900'}`}>
+            {settings.company_tagline}
           </span>
-          <span className={`mt-0.5 block font-mono text-[9px] uppercase tracking-[0.2em] ${dark ? 'text-white/50' : 'text-ink-faint'}`}>
-            Limited · Jinja, Uganda
+          <span className={`mt-1 block font-mono text-[8.5px] uppercase tracking-[0.18em] ${dark ? 'text-brand-200/70' : 'text-brand-600/75'}`}>
+            Jinja, Uganda
           </span>
         </span>
       )}

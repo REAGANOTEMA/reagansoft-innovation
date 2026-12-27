@@ -66,8 +66,12 @@ export const MEDIA = {
   logoIganga: 'iganga-nursing-school-logo.png',
   logoSalem: 'salem-dominion-logo.png',
   logoAltar: 'logo-altar.png',
+  logoAltarPhoto: 'logo-altar.jpeg',
+  logoSalemPhoto: 'salem-dominion-logo.jpeg',
   logoReagansoft: 'rsi-logo.png',
   logoReagansoftWhite: 'rsi-logo-white.png',
+  realLogoWhite: 'real-reagansoft-logo-white.png',
+  founderAlt: 'founder.webp',
 } as const;
 
 export type MediaKey = keyof typeof MEDIA;
@@ -127,8 +131,12 @@ export const MEDIA_ALT: Record<MediaKey, string> = {
   logoIganga: 'Iganga School of Nursing and Midwifery logo, transparent background',
   logoSalem: 'Salem Dominion Ministries logo, transparent background',
   logoAltar: 'Altar at the Gates Ministries logo, transparent background',
+  logoAltarPhoto: 'Altar at the Gates Ministries identity artwork',
+  logoSalemPhoto: 'Salem Dominion Ministries identity artwork',
   logoReagansoft: 'Reagansoft Innovation Limited logo, transparent background',
   logoReagansoftWhite: 'Reagansoft Innovation Limited white logo, transparent background',
+  realLogoWhite: 'Reagansoft Innovation Limited white signature logo',
+  founderAlt: 'Reagansoft founder Reagan Otema portrait',
 };
 
 export function media(key: MediaKey): string {
@@ -140,7 +148,26 @@ export function mediaAlt(key: MediaKey): string {
 }
 
 const FULL_FRAME_FILES = new Set<string>([MEDIA.ceoBike]);
-const CONTAIN_FILES = new Set<string>([MEDIA.ceoBike, MEDIA.customSystem, MEDIA.everything, MEDIA.digitalBooks]);
+const CONTAIN_FILES = new Set<string>([
+  MEDIA.ceoBike,
+  MEDIA.customSystem,
+  MEDIA.everything,
+  MEDIA.digitalBooks,
+  MEDIA.logoParadise,
+  MEDIA.logoIganga,
+  MEDIA.logoSalem,
+  MEDIA.logoAltar,
+  MEDIA.logoAltarPhoto,
+  MEDIA.logoSalemPhoto,
+  MEDIA.logoReagansoft,
+  MEDIA.logoReagansoftWhite,
+  MEDIA.realLogoWhite,
+  MEDIA.sectors,
+  MEDIA.finance,
+  MEDIA.keyRoles,
+  MEDIA.crossPlatform,
+  MEDIA.mobileCore,
+]);
 
 export function isFullFrame(file: string): boolean {
   return FULL_FRAME_FILES.has(file.split('/').pop() ?? file);
@@ -180,10 +207,18 @@ export const REELS: Record<
   ],
   services: [
     slide('servicesShowcase', 'Service range', 'An overview of the digital services Reagansoft offers.'),
+    slide('softwareDevelopment', 'Custom engineering', 'Software shaped around the way your organisation works.'),
+    slide('businessWebsite', 'Web presence', 'Fast, trustworthy websites built for real enquiries.'),
+    slide('webMobileApps', 'Every screen', 'Applications for the browser, Android and iOS.'),
+    slide('administration', 'Operations', 'Management systems that bring daily work into one clear view.'),
     slide('aiAutomation', 'Intelligent automation', 'AI workflows that take routine work off your team’s plate.'),
-    slide('branding', 'Brand & identity', 'Visual identities designed for real products and platforms.'),
-    slide('teamFieldwork', 'On-site work', 'A Reagansoft team member at Mbarara Central Market.'),
+    slide('aiChatbots', 'Always available', 'AI assistants that answer questions and capture leads.'),
     slide('cybersecurity', 'Secure by design', 'Audits, protection and quality checks built into every release.'),
+    slide('systemIntegration', 'Connected systems', 'Payments, APIs and data flowing between the tools you use.'),
+    slide('receiptsBilling', 'Accurate records', 'Automated receipts, invoicing and daily reports.'),
+    slide('branding', 'Brand & identity', 'Visual identities designed for real products and platforms.'),
+    slide('developerClassroom', 'Skills & handover', 'Practical training so your team owns the system.'),
+    slide('teamFieldwork', 'On-site work', 'A Reagansoft team member at Mbarara Central Market.'),
     slide('remoteWork', 'Focused engineering', 'A focused workspace for software development.'),
   ],
   service: [
@@ -238,6 +273,18 @@ export const STUDIO_REEL: StudioSlide[] = REELS.about;
  * Unique cover art for each service line.
  */
 const SERVICE_ART: Record<string, MediaKey> = {
+  'custom-software-systems-development': 'softwareDevelopment',
+  'website-design-and-development': 'businessWebsite',
+  'mobile-application-development': 'webMobileApps',
+  'school-management-systems': 'administration',
+  'hospital-management-systems': 'customSystem',
+  'hotel-management-systems': 'systemIntegration',
+  'business-erp-and-automation': 'receiptsBilling',
+  'church-management-platforms': 'branding',
+  'artificial-intelligence-software-and-automation': 'aiAutomation',
+  'cybersecurity-solutions': 'cybersecurity',
+  'lost-phone-tracking-solutions': 'mobileCore',
+  'developer-training-and-software-development-education': 'developerClassroom',
   'custom-software-development': 'softwareDevelopment',
   'web-and-ecommerce-platforms': 'ecommerce',
   'mobile-app-development': 'webMobileApps',
@@ -277,19 +324,19 @@ export interface CapabilityTile {
 }
 
 export const CAPABILITY_GALLERY: CapabilityTile[] = [
-  { key: 'businessWebsite', label: 'Web', title: 'Business websites', to: '/services/web-and-ecommerce-platforms' },
-  { key: 'customSystem', label: 'Systems', title: 'Custom business systems', to: '/services/business-systems' },
-  { key: 'webMobileApps', label: 'Apps', title: 'Web and mobile apps', to: '/services/mobile-app-development' },
-  { key: 'aiAutomation', label: 'Automation', title: 'AI automation', to: '/services/ai-automation-and-autonomous-agents' },
-  { key: 'aiChatbots', label: 'Assistants', title: 'AI chat assistants', to: '/services/ai-chatbots-and-virtual-assistants' },
-  { key: 'receiptsBilling', label: 'Billing', title: 'Receipt & billing automation', to: '/services/business-systems' },
-  { key: 'ecommerce', label: 'Commerce', title: 'Ecommerce platforms', to: '/services/web-and-ecommerce-platforms' },
-  { key: 'softwareDevelopment', label: 'Engineering', title: 'Custom software', to: '/services/custom-software-development' },
-  { key: 'systemIntegration', label: 'Integration', title: 'System & payment integration', to: '/services/cloud-ai-and-digital-transformation' },
-  { key: 'cybersecurity', label: 'Security', title: 'Cybersecurity & audit', to: '/services/software-security-and-quality-assurance' },
-  { key: 'branding', label: 'Identity', title: 'Branding & visual design', to: '/services' },
-  { key: 'videoGames', label: 'Interactive', title: 'Video game development', to: '/services/game-development' },
-  { key: 'digitalBooks', label: 'Publishing', title: 'Digital books & publications', to: '/services' },
+  { key: 'businessWebsite', label: 'Web', title: 'Business websites', to: '/services/website-design-and-development' },
+  { key: 'customSystem', label: 'Systems', title: 'Custom business systems', to: '/services/custom-software-systems-development' },
+  { key: 'webMobileApps', label: 'Apps', title: 'Mobile applications', to: '/services/mobile-application-development' },
+  { key: 'administration', label: 'Operations', title: 'School & hospital systems', to: '/services/school-management-systems' },
+  { key: 'aiAutomation', label: 'Automation', title: 'AI & workflow automation', to: '/services/artificial-intelligence-software-and-automation' },
+  { key: 'aiChatbots', label: 'Assistants', title: 'AI chat assistants', to: '/services/artificial-intelligence-software-and-automation' },
+  { key: 'receiptsBilling', label: 'Billing', title: 'ERP & billing automation', to: '/services/business-erp-and-automation' },
+  { key: 'ecommerce', label: 'Commerce', title: 'Ecommerce platforms', to: '/services/website-design-and-development' },
+  { key: 'softwareDevelopment', label: 'Engineering', title: 'Custom software', to: '/services/custom-software-systems-development' },
+  { key: 'systemIntegration', label: 'Integration', title: 'Hotel & payment integration', to: '/services/hotel-management-systems' },
+  { key: 'cybersecurity', label: 'Security', title: 'Cybersecurity solutions', to: '/services/cybersecurity-solutions' },
+  { key: 'branding', label: 'Identity', title: 'Church & ministry platforms', to: '/services/church-management-platforms' },
+  { key: 'digitalBooks', label: 'Learning', title: 'Developer training', to: '/services/developer-training-and-software-development-education' },
 ];
 
 export function serviceMedia(slug = '', icon = ''): string {

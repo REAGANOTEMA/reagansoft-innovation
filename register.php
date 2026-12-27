@@ -114,7 +114,7 @@ public_head([
 ?>
 <section class="auth-page" style="border-top:1px solid var(--line)">
   <div class="auth-card">
-    <a class="brand" href="<?= app_url('') ?>"><img src="<?= e(logo_url('new')) ?>" alt="Reagansoft Innovation logo"><span class="brand-text">Reagansoft <b>Innovation</b><small class="brand-tagline"><?= e(settings('company_tagline', 'Innovating today for a smarter tomorrow.')) ?></small></span></a>
+    <a class="brand" href="<?= app_url('') ?>"><img src="<?= e(logo_url('real')) ?>" alt="Reagansoft Innovation Limited"><span class="brand-text"><small class="brand-tagline"><?= e(settings('company_tagline', 'Innovating today for a smarter tomorrow.')) ?></small><small class="brand-location">Jinja, Uganda</small></span></a>
     <h2>Create your client account</h2>
     <p class="auth-sub">Use accurate contact details so our team can reach you.</p>
     <?php if ($errors): foreach ($errors as $err): ?><div class="alert" role="alert"><?= e($err) ?></div><?php endforeach; endif; ?>

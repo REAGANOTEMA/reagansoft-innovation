@@ -106,7 +106,7 @@ export function ServiceDetail() {
                   </div>
                 </div>
 
-                <Link to={`/contact, service=${encodeURIComponent(service.name)}`} className="btn-primary mt-5 w-full">
+                <Link to={`/contact?service=${encodeURIComponent(service.name)}`} className="btn-primary mt-5 w-full">
                   Request a quote <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link to="/pricing" className="btn-ghost mt-2 w-full">
@@ -258,7 +258,7 @@ export function ServiceDetail() {
             <h2 className="h2 max-w-2xl text-white">Ready to scope {service.name.toLowerCase()}, </h2>
             <p className="max-w-xl text-sm text-white/65">Send a short brief and we will reply with next steps, a timeline and an itemised quote.</p>
             <div className="flex flex-wrap justify-center gap-3">
-              <Link to={`/contact, service=${encodeURIComponent(service.name)}`} className="btn bg-white text-navy-900 hover:bg-brand-50">
+              <Link to={`/contact?service=${encodeURIComponent(service.name)}`} className="btn bg-white text-navy-900 hover:bg-brand-50">
                 Start the conversation <ArrowRight className="h-4 w-4" />
               </Link>
               <Link to="/portfolio" className="btn border border-white/25 bg-white/5 text-white hover:bg-white/10">

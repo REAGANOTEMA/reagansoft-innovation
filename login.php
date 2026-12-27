@@ -83,7 +83,7 @@ public_head([
 ?>
 <section class="auth-page" style="border-top:1px solid var(--line)">
   <div class="auth-card">
-    <a class="brand" href="<?= app_url('') ?>"><img src="<?= e(logo_url('new')) ?>" alt="Reagansoft Innovation logo"><span class="brand-text">Reagansoft <b>Innovation</b><small class="brand-tagline"><?= e(settings('company_tagline', 'Innovating today for a smarter tomorrow.')) ?></small></span></a>
+    <a class="brand" href="<?= app_url('') ?>"><img src="<?= e(logo_url('real')) ?>" alt="Reagansoft Innovation Limited"><span class="brand-text"><small class="brand-tagline"><?= e(settings('company_tagline', 'Innovating today for a smarter tomorrow.')) ?></small><small class="brand-location">Jinja, Uganda</small></span></a>
     <h2>Welcome back</h2>
     <p class="auth-sub">Sign in to track your projects and requests.</p>
     <?php if ($error): ?><div class="alert" role="alert"><?= e($error) ?></div><?php endif; ?>

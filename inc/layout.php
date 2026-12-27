@@ -64,8 +64,8 @@ function public_head(array $page = []): void {
 <header class="topbar" id="topbar">
   <div class="container nav">
     <a class="brand" href="<?= app_url('index.php') ?>" aria-label="Reagansoft Innovation Limited, Home">
-      <img src="<?= e(logo_url('new')) ?>" alt="" width="48" height="48">
-      <span class="brand-text">Reagansoft <b>Innovation</b><small class="brand-tagline"><?= e(settings('company_tagline', 'Innovating today for a smarter tomorrow.')) ?></small></span>
+      <img src="<?= e(logo_url('real')) ?>" alt="Reagansoft Innovation Limited" width="824" height="630">
+      <span class="brand-text"><small class="brand-tagline"><?= e(settings('company_tagline', 'Innovating today for a smarter tomorrow.')) ?></small><small class="brand-location">Jinja, Uganda</small></span>
     </a>
     <button class="menu" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
       <span class="menu-icon"></span>
@@ -735,8 +735,7 @@ function dashboard_head(array $page = []): void {
   <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
     <div class="sidebar-brand">
       <a class="brand" href="<?= $loginUrl ?>">
-        <img src="<?= e(logo_url('new', true)) ?>" alt="" width="40" height="40">
-        <span class="brand-text">Reagansoft <b>Innovation</b></span>
+        <img src="<?= e(logo_url('real', true)) ?>" alt="Reagansoft Innovation Limited" width="824" height="630">
       </a>
     </div>
     <nav class="side-nav">
