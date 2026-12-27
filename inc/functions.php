@@ -85,17 +85,17 @@ function price_range(mixed $min, mixed $max, string $currency = 'UGX'): string {
  * These two ranges are the company's official pricing buckets. Every
  * price shown in the UI comes from this model (or the services table).
  * ------------------------------------------------------------------ */
-const PRICE_WEBSITE_MIN = 5000000;        // professional websites & ecommerce
-const PRICE_WEBSITE_MAX = 5000000;
+const PRICE_WEBSITE_MIN = 750000;        // professional websites & ecommerce - From 750,000 UGX
+const PRICE_WEBSITE_MAX = 12000000;      // professional websites & ecommerce - Up to 12M UGX
 
-const PRICE_APP_MIN     = 10000000;      // web & mobile apps, published ready
-const PRICE_APP_MAX     = 10000000;
+const PRICE_APP_MIN     = 3000000;       // web & mobile apps, published ready - From 3,000,000 UGX
+const PRICE_APP_MAX     = 55000000;      // web & mobile apps, published ready - Up to 55M UGX
 
-const PRICE_RECEIPT_MIN = 3000000;       // automatic receipt & billing systems
-const PRICE_RECEIPT_MAX = 10000000;
+const PRICE_RECEIPT_MIN = 1500000;       // automatic receipt & billing systems - From 1,500,000 UGX
+const PRICE_RECEIPT_MAX = 45000000;      // automatic receipt & billing systems - Up to 45M UGX
 
-const PRICE_SYSTEM_MIN  = 40000000;      // custom business systems & software (management systems)
-const PRICE_SYSTEM_MAX  = 40000000;
+const PRICE_SYSTEM_MIN  = 2500000;       // custom business systems & software (management systems) - From 2,500,000 UGX
+const PRICE_SYSTEM_MAX  = 55000000;      // custom business systems & software (management systems) - Up to 55M UGX
 
 function money_compact(float $amount): string {
     $abs = abs($amount);
