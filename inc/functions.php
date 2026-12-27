@@ -763,8 +763,9 @@ function logo_url(string $variant = 'new', bool $dark = false): string
         }
         return app_url('uploads/' . ltrim(str_replace('\\', '/', $custom), '/'));
     }
+    // Use the new official Reagansoft logo with company name
     $file = $variant === 'real'
-        ? ($dark ? 'rsi-logo-white.png' : 'rsi-logo.png')
+        ? ($dark ? 'real-reagansoft-logo-white.png' : 'reagansoft-logo.jpg')
         : ($dark ? 'rsi-mark-white.png' : 'rsi-mark.png');
     return app_url('assets/img/' . $file);
 }

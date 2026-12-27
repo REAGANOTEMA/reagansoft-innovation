@@ -83,8 +83,12 @@ require_once __DIR__ . '/routes/public.php';
 require_once __DIR__ . '/routes/auth.php';
 require_once __DIR__ . '/routes/client.php';
 require_once __DIR__ . '/routes/admin.php';
+require_once __DIR__ . '/routes/ai.php';
 
 $domain = $segments[0] ?? '';
+
+// Define constant for AI route access
+define('RSI_API', true);
 
 try {
     // Do not force a database connection for every endpoint. Public session
@@ -96,6 +100,7 @@ try {
         'auth' => handle_auth($method, $segments),
         'client' => handle_client($method, $segments),
         'admin' => handle_admin($method, $segments),
+        'ai' => handle_ai($method, $segments),
         default => false,
     };
     if (!$handled) {
