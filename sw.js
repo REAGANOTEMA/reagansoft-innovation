@@ -6,7 +6,7 @@
  * matches the install path (domain root or a subfolder).
  */
 
-const VERSION = 'rsi-v4';
+const VERSION = 'rsi-v5';
 const CACHE = `rsi-static-${VERSION}`;
 const scope = self.registration.scope;
 const SHELL_URL = new URL('index.html', `${scope}app/`).href;

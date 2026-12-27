@@ -156,7 +156,7 @@ public_head([
       <h1>Start your project with 75% of the quoted price.</h1>
       <p class="lead">Your first payment is <strong style="color:var(--navy)">75% of the real project price</strong>, credited in full against your written quotation. For <?= e($service['name'] ?? 'your project') ?> that starts at <strong style="color:var(--navy)"><?= money($deposit, $currency) ?></strong>. The remaining 25% is due only after you approve the quoted scope.</p>
     </div>
-    <?= page_image('assets/img/hero6.webp', 6, 'First payment credited against your written quotation'); ?>
+    <?= page_image('assets/img/system-intergration-and-payment.jpg', 6, 'First payment credited against your written quotation'); ?>
   </div>
 </section>
 

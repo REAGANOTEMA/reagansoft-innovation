@@ -35,14 +35,15 @@ const BIG_WIDTH = 2000;  // wider than this is wasted bytes on phones
 $codeFiles = new RecursiveIteratorIterator(
     new RecursiveDirectoryIterator($ROOT, FilesystemIterator::SKIP_DOTS)
 );
-$skipDirs = ['/storage/', '/uploads/', '/.git/', '/vendor/'];
-$exts    = ['php', 'html', 'css', 'js'];
+$skipDirs = ['/storage/', '/uploads/', '/.git/', '/vendor/', '/node_modules/'];
+$exts    = ['php', 'html', 'css', 'js', 'ts', 'tsx', 'webmanifest'];
 
 $referenced = [];
 foreach ($codeFiles as $file) {
     $path = $file->getPathname();
+    $norm = str_replace('\\', '/', $path);
     foreach ($skipDirs as $skip) {
-        if (strpos($path, $skip) !== false) { continue 2; }
+        if (strpos($norm, $skip) !== false) { continue 2; }
     }
     if (!in_array(strtolower($file->getExtension()), $exts, true)) { continue; }
     if (realpath($path) === realpath(__FILE__)) { continue; }   // never audit our own report
@@ -50,7 +51,7 @@ foreach ($codeFiles as $file) {
     $text = file_get_contents($path);
     // The (?![A-Za-z0-9]) is essential: without it a class name such as
     // .icon-badge would be read as an image file called ".ico".
-    if (preg_match_all('/[A-Za-z0-9._\-\/ ]*\.(?:png|jpe?g|webp|gif|svg|ico|avif)(?![A-Za-z0-9])/i', $text, $m)) {
+    if (preg_match_all('/[A-Za-z0-9._\-\/ ]*\.(?:png|jpe?g|webp|gif|svg|ico|avif|webmanifest)(?![A-Za-z0-9])/i', $text, $m)) {
         foreach ($m[0] as $ref) {
             $name = basename(str_replace('\\', '/', trim($ref)));
             if (strpos($name, '.') !== 0) {           // ignore a bare ".ico"
@@ -89,7 +90,7 @@ if (!$broken) {
 /* ------------------------------------------------------------------ */
 echo "\nUnreferenced images (on disk, not used anywhere)\n";
 echo str_repeat('-', 62) . "\n";
-$unused = array_diff_key($onDisk, $referenced);
+$unused = array_diff_key($onDisk, $referenced, ['reagansoft-logo.jpg' => true]);
 if (!$unused) {
     echo "  none, every file in assets/img is in use.\n";
 } else {
@@ -123,15 +124,15 @@ if (!$big) { echo "  none, all images are web-ready.\n"; }
 /* ------------------------------------------------------------------ */
 echo "\nApple touch icon\n";
 echo str_repeat('-', 62) . "\n";
-$touch = $IMG . 'apple-180.png';
+$touch = $IMG . 'rsi-icon-180.png';
 if (is_file($touch)) {
     $info = @getimagesize($touch);
-    printf("  ok       apple-180.png is %dx%d, %.1f KB (layout.php links it)\n",
+    printf("  ok       rsi-icon-180.png is %dx%d, %.1f KB (layout.php links it)\n",
         $info[0], $info[1], filesize($touch) / 1024);
     if ($info[0] !== 180) { $problems++; echo "  FIX      expected 180x180\n"; }
 } else {
     $problems++;
-    echo "  MISSING  apple-180.png\n";
+    echo "  MISSING  rsi-icon-180.png\n";
 }
 
 /* ------------------------------------------------------------------ */

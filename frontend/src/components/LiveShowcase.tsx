@@ -42,7 +42,7 @@ const slides: Slide[] = [
     to: '/services/ai-automation-and-autonomous-agents',
     cta: 'Explore AI automation',
     note: 'Built in Jinja, Uganda for businesses ready to grow with confidence.',
-    alt: MEDIA_ALT.remoteWork,
+    alt: MEDIA_ALT.technology,
   },
   {
     image: MEDIA[HERO_SLIDES[1]],
@@ -54,7 +54,7 @@ const slides: Slide[] = [
     to: '/services/custom-software-development',
     cta: 'See software services',
     note: 'One caring team from discovery to launch and beyond.',
-    alt: MEDIA_ALT.hireDevelopers,
+    alt: MEDIA_ALT.codesBanner,
   },
   {
     image: MEDIA[HERO_SLIDES[2]],
@@ -66,7 +66,7 @@ const slides: Slide[] = [
     to: '/services/web-and-ecommerce-platforms',
     cta: 'View web and mobile work',
     note: 'Designed for real people, real phones, and real business goals.',
-    alt: MEDIA_ALT.workspace,
+    alt: MEDIA_ALT.webMobileApps,
   },
   {
     image: MEDIA[HERO_SLIDES[3]],
@@ -78,7 +78,7 @@ const slides: Slide[] = [
     to: '/services/ai-chatbots-and-virtual-assistants',
     cta: 'Meet AI assistants',
     note: 'Helpful conversations, naturally connected to your business.',
-    alt: MEDIA_ALT.codingHome,
+    alt: MEDIA_ALT.aiChatbots,
   },
   {
     image: MEDIA[HERO_SLIDES[4]],
@@ -90,7 +90,7 @@ const slides: Slide[] = [
     to: '/services/machine-learning-and-predictive-analytics',
     cta: 'See cloud and AI',
     note: 'Modern tools, carefully introduced with your team.',
-    alt: MEDIA_ALT.everything,
+    alt: MEDIA_ALT.systemIntegration,
   },
   {
     image: MEDIA[HERO_SLIDES[5]],

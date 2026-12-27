@@ -764,8 +764,8 @@ function logo_url(string $variant = 'new', bool $dark = false): string
         return app_url('uploads/' . ltrim(str_replace('\\', '/', $custom), '/'));
     }
     $file = $variant === 'real'
-        ? ($dark ? 'real-reagansoft-logo-white.png' : 'real-reagansoft-logo.png')
-        : ($dark ? 'reagansoftinnovation-logo-new-white.png' : 'reagansoftinnovation-logo-new.png');
+        ? ($dark ? 'rsi-logo-white.png' : 'rsi-logo.png')
+        : ($dark ? 'rsi-mark-white.png' : 'rsi-mark.png');
     return app_url('assets/img/' . $file);
 }
 

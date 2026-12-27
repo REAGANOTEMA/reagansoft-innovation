@@ -55,19 +55,19 @@ public_head([
           supporting line, service slug ('' = general checkout),
           secondary link label, secondary link] */
       $heroSlides = [
-          ['assets/img/hero1.webp', 'Web Development', 'Websites that ', 'earn their keep', 'A fast, secure website built around your business, designed to look right on every screen and still working properly years after launch.', 'business-website', 'View web pricing', 'pricing.php'],
-          ['assets/img/hero2.webp', 'Custom Business Systems', 'Systems built around ', 'how you work', 'Client portals, management systems, dashboards and workflow automation, scoped module by module and approved by you before we write a line of code.', 'business-systems', 'See our services', 'services.php'],
-          ['assets/img/hero3.webp', 'Web & Mobile Apps', 'One app, ', 'every screen', 'Business apps delivered for the browser, Android and iOS together, prepared and published to the App Store and Google Play.', 'web-mobile-apps', 'View app pricing', 'pricing.php'],
-          ['assets/img/hero4.webp', 'Receipt & Billing Automation', 'Receipts that ', 'issue themselves', 'Your shop, school or clinic sends a professional receipt the moment a client pays, with every payment recorded and easy to find again.', 'receipt-billing', 'See how billing works', 'process.php'],
-          ['assets/img/hero5.webp', 'Ecommerce', 'Online stores that ', 'actually sell', 'Product catalogues, cart, checkout and mobile money payment flows, designed to turn visitors into paying customers.', 'ecommerce', 'View store pricing', 'pricing.php'],
-          ['assets/img/hero6.webp', '75% First Payment', 'Start with ', '75% of the quote', 'Your first payment is credited in full against your written quotation. The remaining 25% is due at handover, with no hidden charges.', '', 'How a project runs', 'process.php'],
+          ['assets/img/business-website.jpg', 'Web Development', 'Websites that ', 'earn their keep', 'A fast, secure website built around your business, designed to look right on every screen and still working properly years after launch.', 'business-website', 'View web pricing', 'pricing.php', 554, 554],
+          ['assets/img/custom-business-system.png', 'Custom Business Systems', 'Systems built around ', 'how you work', 'Client portals, management systems, dashboards and workflow automation, scoped module by module and approved by you before we write a line of code.', 'business-systems', 'See our services', 'services.php', 1050, 691],
+          ['assets/img/web-and-mobile-app-development.webp', 'Web & Mobile Apps', 'One app, ', 'every screen', 'Business apps delivered for the browser, Android and iOS together, prepared and published to the App Store and Google Play.', 'web-mobile-apps', 'View app pricing', 'pricing.php', 1536, 1024],
+          ['assets/img/reciepts-and-billing-automation.webp', 'Receipt & Billing Automation', 'Receipts that ', 'issue themselves', 'Your shop, school or clinic sends a professional receipt the moment a client pays, with every payment recorded and easy to find again.', 'receipt-billing', 'See how billing works', 'process.php', 1020, 1020],
+          ['assets/img/e-comerce-development.jpg', 'Ecommerce', 'Online stores that ', 'actually sell', 'Product catalogues, cart, checkout and mobile money payment flows, designed to turn visitors into paying customers.', 'ecommerce', 'View store pricing', 'pricing.php', 512, 288],
+          ['assets/img/hero6.webp', '75% First Payment', 'Start with ', '75% of the quote', 'Your first payment is credited in full against your written quotation. The remaining 25% is due at handover, with no hidden charges.', '', 'How a project runs', 'process.php', 1200, 675],
       ];
       ?>
       <?php foreach ($heroSlides as $si => $hs):
-          [$hImg, $hTag, $hPre, $hAccent, $hLead, $hSlug, $hAlt, $hAltUrl] = $hs;
+          [$hImg, $hTag, $hPre, $hAccent, $hLead, $hSlug, $hAlt, $hAltUrl, $hW, $hH] = $hs;
           $hSvc = $hSlug !== '' ? service_id_by_slug($hSlug) : 0; ?>
         <div class="hero-slide<?= $si === 0 ? ' s-active' : '' ?>" data-slide data-label="<?= e($hTag) ?>">
-          <img class="hero-bg" src="<?= app_url($hImg) ?>" width="1200" height="675"
+          <img class="hero-bg" src="<?= app_url($hImg) ?>" width="<?= (int) $hW ?>" height="<?= (int) $hH ?>"
                alt="<?= e($hTag) ?> &mdash; Reagansoft Innovation Limited, digital solutions in Jinja, Uganda"
                loading="<?= $si === 0 ? 'eager' : 'lazy' ?>" fetchpriority="<?= $si === 0 ? 'high' : 'auto' ?>" decoding="<?= $si === 0 ? 'sync' : 'async' ?>">
           <div class="hero-overlay" aria-hidden="true"></div>
@@ -114,7 +114,7 @@ public_head([
       <span><span class="tick"><?= icon('check') ?></span> Track every step in your secure client portal</span>
     </div>
     <div class="hero-byline">
-      <img src="<?= app_url('assets/img/director-in-gown-gradustion-in-idaho-usa-at-byu-university-image-with-bachelor-of-science-in-software-development.jpeg') ?>" alt="Reagan Otema, founder" width="40" height="40" loading="eager" fetchpriority="high" style="object-fit:cover;object-position:top;">
+      <img src="<?= app_url('assets/img/our-ceo-best-image.jpeg') ?>" alt="Reagan Otema, founder" width="40" height="40" loading="eager" fetchpriority="high" style="object-fit:cover;object-position:50% 35%;">
       <span>Built by <b>Reagan Otema</b>, founder in Jinja, Uganda  -  BSc Software Development (BYU - Idaho)</span>
     </div>
     <p class="hero-motto"><?= icon('rocket') ?> <?= e(settings('company_tagline', 'Innovating today for a smarter tomorrow.')) ?></p>
@@ -182,9 +182,9 @@ public_head([
         <figcaption><span>Engineering floor &middot; Jinja</span><b>Where the systems are built and tested.</b></figcaption>
       </figure>
       <figure class="studio-tile">
-        <img src="<?= app_url('assets/img/ui-ux-designers-isometric-composition-with-small-people-creating-custom-design-web-site-3d-vector-illustration_1284-68939.webp') ?>"
-             alt="UI and UX designers composing a custom website design"
-             width="740" height="616" loading="lazy" decoding="async">
+        <img src="<?= app_url('assets/img/branding-and-visual-identity-design.jpg') ?>"
+             alt="Branding and visual identity design crafted for digital products"
+             width="1200" height="750" loading="lazy" decoding="async">
         <figcaption><span>Product design</span><b>Interfaces before code.</b></figcaption>
       </figure>
       <figure class="studio-tile">
@@ -327,7 +327,7 @@ public_head([
       <div class="founder-stack">
         <div class="founder-card">
           <div class="founder-photo">
-            <img src="<?= app_url('assets/img/director-in-gown-gradustion-in-idaho-usa-at-byu-university-image-with-bachelor-of-science-in-software-development.jpeg') ?>" alt="Reagan Otema, founder of Reagansoft Innovation  -  Bachelor of Science in Software Development graduate">
+            <img src="<?= app_url('assets/img/our-ceo-best-image.jpeg') ?>" alt="Reagan Otema, founder of Reagansoft Innovation Limited">
           </div>
           <div class="founder-info">
             <span class="founder-role">Founder &amp; Lead Developer</span>

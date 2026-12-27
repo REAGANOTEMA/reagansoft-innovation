@@ -27,7 +27,7 @@ import { ProjectCover, ServiceGlyph, IndustryGlyph } from '../components/Graphic
 import { ProjectShowcase } from '../components/ProjectShowcase';
 import { Badge, SectionHeading } from '../components/UI';
 import { moneyBoth, usdRate } from '../lib/format';
-import { clientForUrl, media, mediaAlt, MEDIA_ALT } from '../lib/media';
+import { CAPABILITY_GALLERY, clientForUrl, frameFit, media, mediaAlt, MEDIA, MEDIA_ALT } from '../lib/media';
 import { cn } from '../lib/cn';
 
 const LiveShowcase = lazy(() =>
@@ -171,6 +171,57 @@ export function Home() {
         </div>
       </section>
 
+      <section className="relative overflow-hidden bg-navy-950 text-white">
+        <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-25" />
+        <div className="pointer-events-none absolute -right-20 top-12 h-80 w-80 rounded-full bg-brand-500/20 blur-3xl" />
+        <div className="container-x relative py-20 sm:py-24">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <Reveal>
+              <SectionHeading
+                dark
+                eyebrow="Capabilities"
+                title="Every digital discipline, one studio."
+                lead="Websites, custom systems, AI assistants, secure integrations and interactive products, designed and engineered under one roof."
+              />
+            </Reveal>
+            <Reveal delay={100}>
+              <Link to="/services" className="btn inline-flex justify-center border border-white/20 bg-white/5 text-white backdrop-blur hover:bg-white/10">
+                Explore all services <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </Reveal>
+          </div>
+
+          <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {CAPABILITY_GALLERY.map((tile, index) => (
+              <Reveal key={tile.key} delay={(index % 8) * 45}>
+                <Link
+                  to={tile.to}
+                  className="group relative block overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition duration-300 hover:-translate-y-1 hover:border-brand-400/50 hover:bg-white/[0.08]"
+                >
+                  <div className="media-glow relative aspect-[16/10] overflow-hidden bg-navy-900">
+                    <img
+                      src={media(tile.key)}
+                      alt={mediaAlt(tile.key)}
+                      className={cn('h-full w-full transition duration-700 group-hover:scale-[1.06]', frameFit(MEDIA[tile.key]))}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-transparent" />
+                    <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-navy-950/75 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.18em] text-brand-200 backdrop-blur">
+                      {tile.label}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 px-4 py-3">
+                    <span className="font-display text-[13px] font-semibold text-white">{tile.title}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-white/40 transition group-hover:text-brand-300" />
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Why us */}
       <section className="relative overflow-hidden bg-brand-50/50 py-20 sm:py-24">
         <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-brand-200/40 blur-3xl" />
@@ -261,16 +312,13 @@ export function Home() {
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5">
               <Reveal delay={80}>
                 <figure className="media-glow group relative h-full overflow-hidden rounded-3xl border border-brand-100 bg-brand-50">
-                  <picture className="block h-full w-full">
-                    <source srcSet={media('designAvif')} type="image/avif" />
-                    <img
-                      src={media('design')}
-                      alt={MEDIA_ALT.design}
-                      className="h-full min-h-[170px] w-full object-cover transition duration-700 group-hover:scale-[1.04]"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </picture>
+                  <img
+                    src={media('branding')}
+                    alt={MEDIA_ALT.branding}
+                    className="h-full min-h-[170px] w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 to-transparent p-4 text-white">
                     <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-brand-300">Product design</p>
                     <p className="mt-0.5 text-[12px] font-semibold">Interfaces before code</p>

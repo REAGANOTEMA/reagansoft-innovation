@@ -6,8 +6,9 @@ import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
 import { Badge, ErrorBlock, LoadingBlock, SectionHeading } from '../components/UI';
 import { ServiceGlyph } from '../components/Graphics';
-import { serviceMedia, REELS } from '../lib/media';
+import { frameFit, serviceMedia, REELS } from '../lib/media';
 import { CinemaBand } from '../components/CinemaBand';
+import { cn } from '../lib/cn';
 import { moneyBoth, usdRate } from '../lib/format';
 import type { Service } from '../lib/types';
 
@@ -76,7 +77,7 @@ export function ServiceDetail() {
                 <img
                   src={serviceMedia(service.slug, service.icon)}
                   alt={`${service.name} at Reagansoft Innovation`}
-                  className="aspect-[16/9] w-full object-cover"
+                   className={cn('aspect-[16/9] w-full', frameFit(serviceMedia(service.slug, service.icon)))}
                   loading="eager"
                 />
               </div>

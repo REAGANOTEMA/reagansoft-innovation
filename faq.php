@@ -34,7 +34,7 @@ public_head([
       <h1>Frequently asked questions.</h1>
       <p class="lead">Straight answers about how we work, pay and deliver.</p>
     </div>
-    <?= page_image('assets/img/hero6.webp', 6, 'Straight answers about how we work, pay and deliver'); ?>
+    <?= page_image('assets/img/hero2.webp', 2, 'Straight answers about how we work, pay and deliver'); ?>
   </div>
 </section>
 

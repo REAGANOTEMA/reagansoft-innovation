@@ -18,17 +18,23 @@ export const MEDIA = {
   engineering:
     'programming-software-interface-device-engineers-application-company-project-space-professional-solutions-systems-117127167.webp',
   design: 'ui-ux-designers-isometric-composition-with-small-people-creating-custom-design-web-site-3d-vector-illustration_1284-68939.webp',
-  designAvif:
-    'ui-ux-designers-isometric-composition-with-small-people-creating-custom-design-web-site-3d-vector-illustration_1284-68939.avif',
   code: 'code.jpg',
   languages: 'the-language-we-use.jpg',
   mobileCore: 'software-core-mobile-1024x1024.png',
-  heroWeb: 'hero1.webp',
-  heroSystems: 'hero2.webp',
-  heroApps: 'hero3.webp',
-  heroBilling: 'hero4.webp',
-  heroCommerce: 'hero5.webp',
+  businessWebsite: 'business-website.jpg',
+  customSystem: 'custom-business-system.png',
+  webMobileApps: 'web-and-mobile-app-development.webp',
+  receiptsBilling: 'reciepts-and-billing-automation.webp',
+  ecommerce: 'e-comerce-development.jpg',
   heroProcess: 'hero6.webp',
+  aiAutomation: 'ai-automation.jpg',
+  aiChatbots: 'AI-chatbots-for-customer-service.jpg',
+  branding: 'branding-and-visual-identity-design.jpg',
+  cybersecurity: 'cybersecurity-and-audit.jpg',
+  digitalBooks: 'digital-books-and-publication.webp',
+  softwareDevelopment: 'software-development.jpg',
+  systemIntegration: 'system-intergration-and-payment.jpg',
+  videoGames: 'video-game-development.webp',
   cover: 'cover.webp',
   codesBanner: 'codes-banner.webp',
   computerPortrait: 'computer-portrait.webp',
@@ -49,7 +55,6 @@ export const MEDIA = {
   workspace: 'works-space.jpg',
   codingHome: 'coding-at-home-stockcake.jpg',
   everything: 'Software-Development-everything-you-need.png',
-  costEstimation: 'Software-Development-Cost-Estimation-by-types-internationally.webp',
   developerClassroom: 'software-developer-classroom.jpg',
   developerServices: 'software-developer-services.jpg',
   sectors: 'software-developmentsectors.png',
@@ -61,8 +66,8 @@ export const MEDIA = {
   logoIganga: 'iganga-nursing-school-logo.png',
   logoSalem: 'salem-dominion-logo.png',
   logoAltar: 'logo-altar.png',
-  logoReagansoft: 'real-reagansoft-logo.png',
-  logoReagansoftWhite: 'real-reagansoft-logo-white.png',
+  logoReagansoft: 'rsi-logo.png',
+  logoReagansoftWhite: 'rsi-logo-white.png',
 } as const;
 
 export type MediaKey = keyof typeof MEDIA;
@@ -74,16 +79,23 @@ export const MEDIA_ALT: Record<MediaKey, string> = {
   technology: 'Technology graphics representing the Reagansoft engineering stack and infrastructure',
   engineering: 'Software engineers working together at modern development workstations',
   design: 'UI and UX designers composing a custom website design',
-  designAvif: 'UI and UX designers composing a custom website design',
   code: 'Clean, well-structured application source code on screen',
   languages: 'The programming languages and frameworks used by the Reagansoft team',
   mobileCore: 'Reagansoft mobile application core running on a smartphone',
-  heroWeb: 'A responsive business website designed and developed by Reagansoft Innovation',
-  heroSystems: 'Management dashboards and workflows built around real operations',
-  heroApps: 'Web and mobile application engineering for Android, iOS and the browser',
-  heroBilling: 'Receipt and billing automation software for shops, schools and clinics',
-  heroCommerce: 'Ecommerce storefront development with catalogue and checkout',
+  businessWebsite: 'A responsive business website designed and developed by Reagansoft Innovation',
+  customSystem: 'Custom business system dashboard and workflow illustration',
+  webMobileApps: 'Web and mobile application engineering for Android, iOS and the browser',
+  receiptsBilling: 'Receipt and billing automation software for shops, schools and clinics',
+  ecommerce: 'Ecommerce storefront development with catalogue and checkout',
   heroProcess: 'The Reagansoft delivery process, from discovery through launch',
+  aiAutomation: 'AI automation workflows connecting everyday business tools',
+  aiChatbots: 'AI chatbots and virtual assistants supporting customers around the clock',
+  branding: 'Branding and visual identity design crafted for digital products',
+  cybersecurity: 'Cybersecurity and audit protection for business software',
+  digitalBooks: 'Digital books and publications designed and produced by Reagansoft',
+  softwareDevelopment: 'Custom software development engineering workspace',
+  systemIntegration: 'System integration and mobile money payment architecture',
+  videoGames: 'Video game development and interactive 3D worlds',
   cover: 'Reagansoft Innovation studio cover artwork',
   codesBanner: 'Clean application source code reviewed by the Reagansoft engineering team',
   computerPortrait: 'A developer at a workstation in the Reagansoft studio',
@@ -104,7 +116,6 @@ export const MEDIA_ALT: Record<MediaKey, string> = {
   workspace: 'A bright, modern workspace where the engineering team plans and builds software',
   codingHome: 'A developer coding from home on a remote software project',
   everything: 'Everything needed to plan, design and deliver a modern software product',
-  costEstimation: 'A guide to software development cost estimation by project type and country',
   developerClassroom: 'Software developers learning and collaborating in a classroom session',
   developerServices: 'A software developer providing professional development services',
   sectors: 'The sectors served by modern software development teams',
@@ -129,13 +140,14 @@ export function mediaAlt(key: MediaKey): string {
 }
 
 const FULL_FRAME_FILES = new Set<string>([MEDIA.ceoBike]);
+const CONTAIN_FILES = new Set<string>([MEDIA.ceoBike, MEDIA.customSystem, MEDIA.everything, MEDIA.digitalBooks]);
 
 export function isFullFrame(file: string): boolean {
-  return FULL_FRAME_FILES.has(file);
+  return FULL_FRAME_FILES.has(file.split('/').pop() ?? file);
 }
 
 export function frameFit(file: string): 'object-contain' | 'object-cover' {
-  return isFullFrame(file) ? 'object-contain' : 'object-cover';
+  return CONTAIN_FILES.has(file.split('/').pop() ?? file) ? 'object-contain' : 'object-cover';
 }
 
 export interface StudioSlide {
@@ -168,39 +180,41 @@ export const REELS: Record<
   ],
   services: [
     slide('servicesShowcase', 'Service range', 'An overview of the digital services Reagansoft offers.'),
+    slide('aiAutomation', 'Intelligent automation', 'AI workflows that take routine work off your team’s plate.'),
+    slide('branding', 'Brand & identity', 'Visual identities designed for real products and platforms.'),
     slide('teamFieldwork', 'On-site work', 'A Reagansoft team member at Mbarara Central Market.'),
-    slide('team', 'The people', 'Reagansoft team members at the Jinja studio.'),
+    slide('cybersecurity', 'Secure by design', 'Audits, protection and quality checks built into every release.'),
     slide('remoteWork', 'Focused engineering', 'A focused workspace for software development.'),
   ],
   service: [
     slide('engineering', 'In the build', 'Design, architecture and engineering handled end to end.'),
+    slide('softwareDevelopment', 'Custom software', 'Software shaped around the way your organisation works.'),
     slide('sectors', 'Across sectors', 'The same discipline applied to schools, shops, clinics and offices.'),
-    slide('developerServices', 'Professional service', 'A named lead and a delivery team you can talk to directly.'),
-    slide('heroApps', 'Every screen', 'One product prepared for the browser, Android and iOS.'),
+    slide('webMobileApps', 'Every screen', 'One product prepared for the browser, Android and iOS.'),
   ],
   portfolio: [
-    slide('topDevelopers', 'The people', 'The developers behind the case studies you are reading.'),
+    slide('ecommerce', 'The outcome', 'Commerce systems designed around real customers and payments.'),
     slide('codesBanner', 'The build', 'Clean, maintainable work that teams can take ownership of.'),
-    slide('heroCommerce', 'The outcome', 'Commerce systems designed around real customers and payments.'),
+    slide('videoGames', 'Interactive work', 'Playable worlds and engaging product experiences.'),
     slide('crossPlatform', 'The reach', 'Products that look right and work well on every screen.'),
   ],
   project: [
     slide('ceoBike', 'On site', 'We go to the client, see the workflow and install where it is used.'),
     slide('codesBanner', 'The build', 'Clean, maintainable work that teams can take ownership of.'),
-    slide('heroCommerce', 'The outcome', 'Commerce systems designed around real customers and payments.'),
+    slide('ecommerce', 'The outcome', 'Commerce systems designed around real customers and payments.'),
     slide('crossPlatform', 'The reach', 'Products that look right and work well on every screen.'),
   ],
   pricing: [
-    slide('costEstimation', 'Clear estimates', 'Costs explained by project type, scope and market.'),
+    slide('softwareDevelopment', 'Clear estimates', 'Costs explained by project type, scope and market.'),
     slide('everything', 'What is included', 'Discovery, design, engineering, launch support and handover.'),
-    slide('heroBilling', 'Honest billing', 'A written quote and payments tied to accepted milestones.'),
+    slide('receiptsBilling', 'Honest billing', 'A written quote and payments tied to accepted milestones.'),
     slide('administration', 'Long-term value', 'Systems that keep saving time long after the first release.'),
   ],
   process: [
     slide('keyRoles', 'The right people', 'A named lead, designers and engineers across the whole build.'),
     slide('languages', 'Proven tools', 'A practical stack chosen for reliability and handover.'),
     slide('heroProcess', 'Visible delivery', 'Weekly increments, demos and a calm, supervised launch.'),
-    slide('codesBanner', 'Quality gates', 'Peer review and responsive checks before anything ships.'),
+    slide('systemIntegration', 'Connected systems', 'Payments, data and operations integrated into one clean flow.'),
   ],
   contact: [
     slide('cover', 'Start here', 'A conversation about your operation, not a sales script.'),
@@ -210,8 +224,8 @@ export const REELS: Record<
     slide('funders', 'With our funders', 'Reagansoft CEO Reagan Otema with the company’s funders.'),
   ],
   faq: [
-    slide('heroSystems', 'Straight answers', 'Clear scope, clear pricing and a named owner.'),
-    slide('finance', 'Finance & payments', 'Billing, records and payment flows built into the system.'),
+    slide('customSystem', 'Straight answers', 'Clear scope, clear pricing and a named owner.'),
+    slide('systemIntegration', 'Finance & payments', 'Billing, records and payment flows built into the system.'),
     slide('mobileCore', 'Any device', 'One product for the browser, Android and iOS.'),
     slide('design', 'Designed first', 'Interfaces mapped to real workflows before code begins.'),
   ],
@@ -224,18 +238,18 @@ export const STUDIO_REEL: StudioSlide[] = REELS.about;
  * Unique cover art for each service line.
  */
 const SERVICE_ART: Record<string, MediaKey> = {
-  'custom-software-development': 'engineering',
-  'web-and-ecommerce-platforms': 'heroCommerce',
-  'mobile-app-development': 'crossPlatform',
-  'business-systems': 'administration',
-  'ai-automation-and-autonomous-agents': 'technology',
-  'business-robotics-engineering': 'engineering',
-  'ai-chatbots-and-virtual-assistants': 'remoteWork',
-  'machine-learning-and-predictive-analytics': 'finance',
-  'cloud-ai-and-digital-transformation': 'codesBanner',
-  'software-security-and-quality-assurance': 'code',
-  'game-development': 'heroApps',
-  'developer-training': 'developerClassroom',
+  'custom-software-development': 'softwareDevelopment',
+  'web-and-ecommerce-platforms': 'ecommerce',
+  'mobile-app-development': 'webMobileApps',
+  'business-systems': 'customSystem',
+  'ai-automation-and-autonomous-agents': 'aiAutomation',
+  'business-robotics-engineering': 'technology',
+  'ai-chatbots-and-virtual-assistants': 'aiChatbots',
+  'machine-learning-and-predictive-analytics': 'systemIntegration',
+  'cloud-ai-and-digital-transformation': 'businessWebsite',
+  'software-security-and-quality-assurance': 'cybersecurity',
+  'game-development': 'videoGames',
+  'developer-training': 'digitalBooks',
 };
 
 const SERVICE_ART_FALLBACK: MediaKey[] = [
@@ -246,13 +260,36 @@ const SERVICE_ART_FALLBACK: MediaKey[] = [
   'hireDevelopers',
   'languages',
   'mobileCore',
-  'heroWeb',
-  'heroCommerce',
-  'heroBilling',
+  'businessWebsite',
+  'ecommerce',
+  'receiptsBilling',
   'heroProcess',
-  'heroSystems',
+  'customSystem',
   'sectors',
-  'costEstimation',
+  'softwareDevelopment',
+];
+
+export interface CapabilityTile {
+  key: MediaKey;
+  label: string;
+  title: string;
+  to: string;
+}
+
+export const CAPABILITY_GALLERY: CapabilityTile[] = [
+  { key: 'businessWebsite', label: 'Web', title: 'Business websites', to: '/services/web-and-ecommerce-platforms' },
+  { key: 'customSystem', label: 'Systems', title: 'Custom business systems', to: '/services/business-systems' },
+  { key: 'webMobileApps', label: 'Apps', title: 'Web and mobile apps', to: '/services/mobile-app-development' },
+  { key: 'aiAutomation', label: 'Automation', title: 'AI automation', to: '/services/ai-automation-and-autonomous-agents' },
+  { key: 'aiChatbots', label: 'Assistants', title: 'AI chat assistants', to: '/services/ai-chatbots-and-virtual-assistants' },
+  { key: 'receiptsBilling', label: 'Billing', title: 'Receipt & billing automation', to: '/services/business-systems' },
+  { key: 'ecommerce', label: 'Commerce', title: 'Ecommerce platforms', to: '/services/web-and-ecommerce-platforms' },
+  { key: 'softwareDevelopment', label: 'Engineering', title: 'Custom software', to: '/services/custom-software-development' },
+  { key: 'systemIntegration', label: 'Integration', title: 'System & payment integration', to: '/services/cloud-ai-and-digital-transformation' },
+  { key: 'cybersecurity', label: 'Security', title: 'Cybersecurity & audit', to: '/services/software-security-and-quality-assurance' },
+  { key: 'branding', label: 'Identity', title: 'Branding & visual design', to: '/services' },
+  { key: 'videoGames', label: 'Interactive', title: 'Video game development', to: '/services/game-development' },
+  { key: 'digitalBooks', label: 'Publishing', title: 'Digital books & publications', to: '/services' },
 ];
 
 export function serviceMedia(slug = '', icon = ''): string {
@@ -271,11 +308,11 @@ function hash(value: string): number {
 
 /** The hero opens with the newest cinematic artwork, then rotates by subject. */
 export const HERO_SLIDES: MediaKey[] = [
-  'remoteWork',
-  'hireDevelopers',
-  'workspace',
-  'codingHome',
-  'everything',
+  'technology',
+  'codesBanner',
+  'webMobileApps',
+  'aiChatbots',
+  'systemIntegration',
   'homepageHero',
   'ceoBike',
 ];

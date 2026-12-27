@@ -26,7 +26,7 @@ public_head([
       <h1>Honest ranges, agreed before we start.</h1>
       <p class="lead">We work in clear pricing starting points: professional websites and ecommerce, automatic receipt and billing systems, apps for both web and mobile app stores, and larger custom business systems. Every project begins with a first payment of <strong style="color:var(--navy)">75% of the written quote</strong>, credited in full. The final figure depends entirely on your requirements, and it is always written into a quotation that you approve before any development begins.</p>
     </div>
-    <?= page_image('assets/img/hero3.webp', 3, 'Fixed starting prices, written quotation before we build'); ?>
+    <?= page_image('assets/img/reciepts-and-billing-automation.webp', 3, 'Fixed starting prices, written quotation before we build'); ?>
   </div>
 </section>
 

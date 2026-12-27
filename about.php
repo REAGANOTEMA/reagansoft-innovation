@@ -21,7 +21,7 @@ public_head([
       <?php $projectsDeliveredAbout = max(0, (int)settings('projects_delivered_count', '100')); ?>
       <p class="lead">Reagansoft Innovation Limited helps organisations in Uganda and beyond turn everyday business processes into practical, reliable digital products. Trusted by <?= $projectsDeliveredAbout ?>+ clients, we deliver clear communication, secure builds, and long-term support.</p>
     </div>
-    <?= page_image('assets/img/hero1.webp', 1, 'Software that is built properly and kept working') ?>
+    <?= page_image('assets/img/software-development.jpg', 1, 'Software that is built properly and kept working') ?>
   </div>
 </section>
 

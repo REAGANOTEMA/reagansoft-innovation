@@ -105,7 +105,7 @@ public_head([
         </div>
       <?php endif; ?>
     </div>
-    <?= page_image('assets/img/hero4.webp', 4, 'Delivered work, published with client approval'); ?>
+    <?= page_image('assets/img/Portfolio-showcase.jpg', 4, 'Delivered work, published with client approval'); ?>
   </div>
 </section>
 

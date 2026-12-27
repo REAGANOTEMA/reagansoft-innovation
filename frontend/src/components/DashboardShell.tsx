@@ -75,13 +75,15 @@ export function DashboardShell({ variant, items, footerItems = [] }: Props) {
   const visibleFooter = footerItems.filter((item) => !item.adminOnly || isAdmin);
 
   return (
-    <div className="min-h-screen bg-[#f5f9fd]">
+    <div className="min-h-screen bg-gradient-to-br from-[#f5f9fd] via-white to-[#eef6fe]">
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-[264px] flex-col bg-navy-950 text-white transition-transform duration-300 lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-50 flex w-[264px] flex-col overflow-hidden bg-navy-950 text-white transition-transform duration-300 lg:translate-x-0',
           open ? 'translate-x-0' : '-translate-x-full',
         )}
       >
+        <div className="pointer-events-none absolute -left-20 top-24 h-64 w-64 rounded-full bg-brand-500/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-16 right-0 h-56 w-56 rounded-full bg-gold-500/10 blur-3xl" />
         <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-25" />
         <div className="relative flex h-[76px] items-center justify-between border-b border-white/10 px-4">
           <div className="min-w-0 flex-1 pr-2 [&_a]:min-w-0 [&_img]:h-10 [&_img]:w-auto [&_img]:max-w-[176px] [&_img]:brightness-110 [&_span_span:first-child]:text-[14px]">

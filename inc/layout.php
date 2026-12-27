@@ -28,7 +28,7 @@ function public_head(array $page = []): void {
     $canonicalPath = ltrim((string)($page['canonical'] ?? ''), '/');
     if ($canonicalPath === 'index.php') { $canonicalPath = ''; }
     $canon = APP_CANONICAL_ORIGIN . '/' . $canonicalPath;
-    $ogImage = APP_CANONICAL_ORIGIN . '/assets/img/og-image.jpg';
+    $ogImage = APP_CANONICAL_ORIGIN . '/assets/img/rsi-og.jpg';
     ?>
 <!doctype html>
 <html lang="en">
@@ -38,9 +38,12 @@ function public_head(array $page = []): void {
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($desc) ?>">
 <meta name="theme-color" content="#083b66">
-<link rel="icon" type="image/png" sizes="32x32" href="<?= app_url('assets/img/favicon-32.png') ?>">
-<link rel="icon" type="image/png" sizes="16x16" href="<?= app_url('assets/img/favicon-16.png') ?>">
-<link rel="apple-touch-icon" sizes="180x180" href="<?= app_url('assets/img/apple-180.png') ?>">
+<link rel="icon" href="<?= app_url('assets/img/rsi-favicon.ico') ?>" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="<?= app_url('assets/img/rsi-favicon-48.png') ?>">
+<link rel="icon" type="image/png" sizes="32x32" href="<?= app_url('assets/img/rsi-favicon-32.png') ?>">
+<link rel="icon" type="image/png" sizes="16x16" href="<?= app_url('assets/img/rsi-favicon-16.png') ?>">
+<link rel="apple-touch-icon" sizes="180x180" href="<?= app_url('assets/img/rsi-icon-180.png') ?>">
+<link rel="manifest" href="<?= app_url('assets/img/site.webmanifest') ?>">
 <?php if ($canon): ?><link rel="canonical" href="<?= e($canon) ?>"><?php endif; ?>
 <?php if ($page['robots'] ?? true): ?><meta name="robots" content="index, follow"><?php else: ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
 <meta property="og:type" content="website">
@@ -96,9 +99,19 @@ function page_image(string $src, int $idx, string $cap = '', string $alt = '', s
         $alt = 'Reagansoft Innovation Limited, ' . ($cap !== '' ? $cap : 'Jinja, Uganda');
     }
     $n = min(max($idx, 1), 6);
+    $width = 1200;
+    $height = 675;
+    $local = dirname(__DIR__) . '/' . ltrim($src, '/');
+    if (is_file($local)) {
+        $size = @getimagesize($local);
+        if (is_array($size) && $size[0] > 0 && $size[1] > 0) {
+            $width = (int) $size[0];
+            $height = (int) $size[1];
+        }
+    }
     return '<figure class="page-img">'
         . '<div class="page-img-frame frame-v' . $n . '">'
-        . '<img src="' . e(app_url($src)) . '" alt="' . e($alt) . '" width="1200" height="675" loading="' . e($loading) . '" decoding="async">'
+        . '<img src="' . e(app_url($src)) . '" alt="' . e($alt) . '" width="' . $width . '" height="' . $height . '" loading="' . e($loading) . '" decoding="async">'
         . '<span class="pi-c c1"></span><span class="pi-c c2"></span><span class="pi-c c3"></span><span class="pi-c c4"></span>'
         . '</div>'
         . '<figcaption class="page-img-cap"><span class="pi-led"></span><span>' . e($cap !== '' ? $cap : 'Reagansoft Innovation · Jinja, Uganda') . '</span></figcaption>'
@@ -706,8 +719,9 @@ function dashboard_head(array $page = []): void {
 <meta name="description" content="Client and operations portal for <?= e(settings('company_name', APP_NAME)) ?>.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#083b66">
-<link rel="icon" type="image/png" sizes="32x32" href="<?= app_url('assets/img/favicon-32.png') ?>">
-<link rel="icon" type="image/png" sizes="16x16" href="<?= app_url('assets/img/favicon-16.png') ?>">
+<link rel="icon" href="<?= app_url('assets/img/rsi-favicon.ico') ?>" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="<?= app_url('assets/img/rsi-favicon-32.png') ?>">
+<link rel="icon" type="image/png" sizes="16x16" href="<?= app_url('assets/img/rsi-favicon-16.png') ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700;800&display=swap">

@@ -6,7 +6,7 @@ import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/UI';
 import { CloudInfraArt, ServiceGlyph } from '../components/Graphics';
-import { serviceMedia, media, MEDIA_ALT, REELS } from '../lib/media';
+import { frameFit, serviceMedia, media, MEDIA_ALT, REELS } from '../lib/media';
 import { CinemaBand } from '../components/CinemaBand';
 import { cn } from '../lib/cn';
 
@@ -150,7 +150,7 @@ export function Services() {
                     <img
                       src={serviceMedia(service.slug, service.icon)}
                       alt={`${service.name} by Reagansoft Innovation`}
-                      className="h-32 w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                      className={cn('h-32 w-full transition duration-500 group-hover:scale-[1.04]', frameFit(serviceMedia(service.slug, service.icon)))}
                       loading="lazy"
                       decoding="async"
                     />
