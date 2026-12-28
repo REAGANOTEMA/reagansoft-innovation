@@ -354,8 +354,8 @@ export function About() {
               <Reveal delay={140}>
                 <figure className="media-glow group relative overflow-hidden rounded-3xl border border-brand-100 bg-navy-950">
                   <img
-                    src={media('funders')}
-                    alt={MEDIA_ALT.funders}
+                    src={media('realLogo')}
+                    alt={MEDIA_ALT.realLogo}
                     className="aspect-[16/9] w-full object-cover transition duration-700 group-hover:scale-[1.04]"
                     loading="lazy"
                     decoding="async"

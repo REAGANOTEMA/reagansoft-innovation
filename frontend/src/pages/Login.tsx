@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Lock, Mail, ShieldCheck, Sparkles } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { usePageMeta } from '../lib/seo';
@@ -14,6 +14,8 @@ export function Login() {
   const { user, login, loading } = useAuth();
   const { settings } = useSite();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const requestedService = (params.get('service') || '').trim();
   const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

@@ -57,49 +57,6 @@ const ENQUIRY_INTENTS = [
   { label: 'Contact the Development Team', prefix: 'Development team enquiry' },
 ] as const;
 
-const STUDIO_ATLAS: Array<{ key: MediaKey; label: string }> = [
-  { key: 'homepageHero', label: 'The studio at work' },
-  { key: 'portfolioShowcase', label: 'Selected outcomes' },
-  { key: 'engineering', label: 'Engineering craft' },
-  { key: 'design', label: 'Interface design' },
-  { key: 'code', label: 'Clean source code' },
-  { key: 'languages', label: 'Practical technology stack' },
-  { key: 'heroProcess', label: 'Delivery process' },
-  { key: 'codesBanner', label: 'Code review' },
-  { key: 'computerPortrait', label: 'At the workstation' },
-  { key: 'founder', label: 'Founder & CEO Reagan Otema' },
-  { key: 'founderAlt', label: 'Founder portrait' },
-  { key: 'founderGraduation', label: 'BSc Software Development, BYU' },
-  { key: 'team', label: 'The Jinja team' },
-  { key: 'teamFieldwork', label: 'On site in Mbarara' },
-  { key: 'bike', label: 'Company motorcycle' },
-  { key: 'ceoBike', label: 'On the road to clients' },
-  { key: 'ceoIsrael', label: 'Learning with global partners' },
-  { key: 'funders', label: 'Long-term backing' },
-  { key: 'officeVisitors', label: 'Visitors at the Jinja office' },
-  { key: 'remoteWork', label: 'Focused remote engineering' },
-  { key: 'hireDevelopers', label: 'Team collaboration' },
-  { key: 'workspace', label: 'The Jinja workspace' },
-  { key: 'codingHome', label: 'Remote project work' },
-  { key: 'everything', label: 'End-to-end delivery' },
-  { key: 'developerServices', label: 'Professional development services' },
-  { key: 'sectors', label: 'Sectors we serve' },
-  { key: 'finance', label: 'Finance & billing systems' },
-  { key: 'keyRoles', label: 'Roles inside a delivery team' },
-  { key: 'topDevelopers', label: 'Engineering standards' },
-  { key: 'crossPlatform', label: 'Every screen, one product' },
-  { key: 'cover', label: 'Studio cover artwork' },
-  { key: 'logoParadise', label: 'Hotel Paradise on the Nile' },
-  { key: 'logoIganga', label: 'Iganga School of Nursing and Midwifery' },
-  { key: 'logoSalem', label: 'Salem Dominion Ministries' },
-  { key: 'logoSalemPhoto', label: 'Salem Dominion identity' },
-  { key: 'logoAltar', label: 'Altar at the Gates Ministries' },
-  { key: 'logoAltarPhoto', label: 'Altar at the Gates identity' },
-  { key: 'logoReagansoft', label: 'Reagansoft Innovation' },
-  { key: 'logoReagansoftWhite', label: 'Reagansoft white mark' },
-  { key: 'realLogoWhite', label: 'Reagansoft signature white' },
-];
-
 const SERVICE_FAQS = [
   {
     q: 'How do I choose the right service?',
@@ -628,45 +585,6 @@ function TechnologyApproach() {
   );
 }
 
-function VisualAtlas() {
-  return (
-    <section className="py-20">
-      <div className="container-x">
-        <SectionHeading
-          eyebrow="Studio & visual catalogue"
-          title="The images behind the work."
-          lead="A curated visual index of our services, studio, field visits, technology, brand identity and the organisations we have built for."
-        />
-        <div className="mt-9 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
-          {STUDIO_ATLAS.map((item, index) => {
-            const src = media(item.key);
-            const isLogo = item.key.startsWith('logo') || item.key === 'realLogoWhite';
-            return (
-              <figure
-                key={`${item.key}-${index}`}
-                className="group overflow-hidden rounded-2xl border border-brand-100 bg-navy-950 shadow-[0_12px_30px_-24px_rgba(6,42,74,.5)]"
-              >
-                <div className="media-glow overflow-hidden">
-                  <img
-                    src={src}
-                    alt={mediaAlt(item.key)}
-                    className={cn('h-28 w-full transition duration-500 group-hover:scale-105', frameFit(src), isLogo && 'p-3')}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption className="bg-white px-3 py-2.5">
-                  <p className="truncate text-[10.5px] font-semibold text-navy-900">{item.label}</p>
-                  <p className="truncate font-mono text-[8.5px] uppercase tracking-[0.12em] text-ink-faint">{MEDIA[item.key]}</p>
-                </figcaption>
-              </figure>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function ServiceFaq() {
   const [open, setOpen] = useState(0);
@@ -937,7 +855,16 @@ export function Services() {
 
   const dbBySlug = useMemo(() => {
     const map = new Map<string, { slug: string; price_short: string; delivery_days?: number | null }>();
-    services.forEach((service) => map.set(service.slug, service));
+    const aliases: Record<string, string> = {
+      'web-mobile-apps': 'mobile-application-development',
+      'mobile-application-development': 'web-mobile-apps',
+      'mobile-app-development': 'mobile-application-development',
+    };
+    services.forEach((service) => {
+      map.set(service.slug, service);
+      const a = aliases[service.slug];
+      if (a) map.set(a, service);
+    });
     return map;
   }, [services]);
 
@@ -999,7 +926,6 @@ export function Services() {
       <Approach />
       <Industries />
       <TechnologyApproach />
-      <VisualAtlas />
 
       <section className="border-t border-brand-100 bg-white py-16">
         <div className="container-x flex flex-col items-center gap-6 rounded-[28px] border border-brand-100 bg-brand-50/50 p-8 text-center sm:p-12">

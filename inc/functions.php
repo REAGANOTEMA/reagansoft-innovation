@@ -1035,4 +1035,5 @@ function whatsapp_link(string $label, string $text = '', string $class = '', str
     return '<a href="' . e($url) . '" target="_blank" rel="noopener"' . $cls . $ic . '>' . $label . '</a>';
 }
 
-require_once __DIR__ . '/layout.php';
+// Legacy layout helpers are loaded by legacy PHP pages only; do not include on API/bootstrap requests.
+if (!defined('RSI_LEGACY_LAYOUT_LOADED')) { define('RSI_LEGACY_LAYOUT_LOADED', true); }

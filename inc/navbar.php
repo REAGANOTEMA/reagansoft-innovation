@@ -22,7 +22,7 @@ $nav_items = [
 // Client portal links (for authenticated users)
 $client_nav = [];
 if (is_logged_in()) {
-    $user = get_user();
+    $user = current_user();
     if ($user && $user['role'] === 'client') {
         $client_nav = [
             ['url' => 'client/index.php', 'label' => 'Client Portal', 'icon' => 'user'],

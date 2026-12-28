@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Lock, Mail, Phone, ShieldCheck, UserRound } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { usePageMeta } from '../lib/seo';
@@ -15,6 +15,8 @@ export function Register() {
   const { user, register, loading } = useAuth();
   const { settings } = useSite();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const requestedService = (params.get('service') || '').trim();
   const [form, setForm] = useState({
     full_name: '',
     company: '',
@@ -69,7 +71,7 @@ export function Register() {
         confirm: form.confirm,
         company_website: form.company_website,
       });
-      navigate('/portal', { replace: true });
+      navigate(requestedService ? `/portal/request?service=${encodeURIComponent(requestedService)}` : '/portal', { replace: true });
     } catch (err) {
       if (err instanceof ApiError) {
         const mapped: Record<string, string> = {};

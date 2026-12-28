@@ -40,7 +40,7 @@ export const MEDIA = {
   computerPortrait: 'computer-portrait.webp',
   founder: 'our-ceo-best-image.jpeg',
   ceoPortrait: 'our-ceo-best-image.jpeg',
-  team: 'reagansoft-team.jpeg',
+  team: 'reagansoft-staffs.jpeg',
   teamFieldwork: 'our-staff-in-field-work-in-mbarara.jpeg',
   servicesShowcase: 'our-services.jpeg',
   bike: 'company-bike.jpeg',
@@ -70,6 +70,7 @@ export const MEDIA = {
   logoSalemPhoto: 'salem-dominion-logo.jpeg',
   logoReagansoft: 'rsi-logo.png',
   logoReagansoftWhite: 'rsi-logo-white.png',
+  realLogo: 'reagansoft-logo.jpg',
   realLogoWhite: 'real-reagansoft-logo-white.png',
   founderAlt: 'founder.webp',
 } as const;
@@ -135,6 +136,7 @@ export const MEDIA_ALT: Record<MediaKey, string> = {
   logoSalemPhoto: 'Salem Dominion Ministries identity artwork',
   logoReagansoft: 'Reagansoft Innovation Limited logo, transparent background',
   logoReagansoftWhite: 'Reagansoft Innovation Limited white logo, transparent background',
+  realLogo: 'Reagansoft Innovation Limited official logo',
   realLogoWhite: 'Reagansoft Innovation Limited white signature logo',
   founderAlt: 'Reagansoft founder Reagan Otema portrait',
 };
@@ -147,7 +149,7 @@ export function mediaAlt(key: MediaKey): string {
   return MEDIA_ALT[key];
 }
 
-const FULL_FRAME_FILES = new Set<string>([MEDIA.ceoBike]);
+const FULL_FRAME_FILES = new Set<string>([MEDIA.ceoBike, MEDIA.team, MEDIA.ceoIsrael, MEDIA.officeVisitors, MEDIA.bike]);
 const CONTAIN_FILES = new Set<string>([
   MEDIA.ceoBike,
   MEDIA.customSystem,
@@ -161,12 +163,20 @@ const CONTAIN_FILES = new Set<string>([
   MEDIA.logoSalemPhoto,
   MEDIA.logoReagansoft,
   MEDIA.logoReagansoftWhite,
+  MEDIA.realLogo,
   MEDIA.realLogoWhite,
   MEDIA.sectors,
   MEDIA.finance,
   MEDIA.keyRoles,
   MEDIA.crossPlatform,
   MEDIA.mobileCore,
+  MEDIA.topDevelopers,
+  MEDIA.developerServices,
+  MEDIA.ceoIsrael,
+  MEDIA.funders,
+  MEDIA.code,
+  MEDIA.codesBanner,
+  MEDIA.team,
 ]);
 
 export function isFullFrame(file: string): boolean {

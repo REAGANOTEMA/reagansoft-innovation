@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Info, Send, Sparkles } from 'lucide-react';
 import { api, ApiError } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
@@ -15,6 +15,8 @@ export function NewRequest() {
   const { user } = useAuth();
   const { push } = useToast();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const requestedService = (params.get('service') || '').trim().toLowerCase();
   const [form, setForm] = useState({
     title: '',
     service_id: '',
@@ -25,6 +27,17 @@ export function NewRequest() {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (!requestedService || form.service_id) return;
+    const match = services.find((s) => s.slug.toLowerCase() === requestedService || s.id.toString() === requestedService);
+    if (match) {
+      setForm((current) => ({
+        ...current,
+        service_id: String(match.id),
+        title: current.title || `${match.name} project`,
+      }));
+    }
+  }, [requestedService, services, form.service_id]);
 
   function update(key: keyof typeof form, value: string) {
     setForm((current) => ({ ...current, [key]: value }));

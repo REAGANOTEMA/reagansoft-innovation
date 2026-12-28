@@ -106,11 +106,11 @@ export function ServiceDetail() {
                   </div>
                 </div>
 
-                <Link to={`/contact?service=${encodeURIComponent(service.name)}`} className="btn-primary mt-5 w-full">
-                  Request a quote <ArrowRight className="h-4 w-4" />
+                <Link to={`/register?service=${encodeURIComponent(service.slug)}`} className="btn-primary mt-5 w-full">
+                  Start this project <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link to="/pricing" className="btn-ghost mt-2 w-full">
-                  How pricing works
+                <Link to={`/contact?service=${encodeURIComponent(service.name)}`} className="btn-ghost mt-2 w-full">
+                  Talk to us first
                 </Link>
                 <p className="mt-4 text-center text-[10.5px] leading-relaxed text-ink-faint">
                   Every quote is itemised. No hidden fees, no surprise change requests.

@@ -130,13 +130,13 @@ header('Content-Type: text/html; charset=utf-8');
     </noscript>
     
     <!-- Google Analytics (if enabled) -->
-    <?php if (GOOGLE_ANALYTICS_ID): ?>
-        <script async src="https://www.googletagmanager.com/gtag/js?id=<?= GOOGLE_ANALYTICS_ID ?>"></script>
+    <?php if (defined('GOOGLE_ANALYTICS_ID') && GOOGLE_ANALYTICS_ID): ?>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=<?= e(GOOGLE_ANALYTICS_ID) ?>"></script>
         <script>
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', '<?= GOOGLE_ANALYTICS_ID ?>');
+            gtag('config', <?= json_encode(GOOGLE_ANALYTICS_ID) ?>);
         </script>
     <?php endif; ?>
     
