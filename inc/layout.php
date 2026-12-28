@@ -37,7 +37,7 @@ function public_head(array $page = []): void {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($desc) ?>">
-<meta name="theme-color" content="#083b66">
+<meta name="theme-color" content="#062a4a">
 <link rel="icon" href="<?= app_url('assets/img/rsi-favicon.ico') ?>" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="<?= app_url('assets/img/rsi-favicon-48.png') ?>">
 <link rel="icon" type="image/png" sizes="32x32" href="<?= app_url('assets/img/rsi-favicon-32.png') ?>">
@@ -643,7 +643,7 @@ function public_footer(): void {
   </div>
   <div class="footer-bottom">
     <div class="container">
-      <span>© <?= date('Y') ?> <?= e(settings('company_name', APP_NAME)) ?>. All rights reserved.</span>
+      <span>&copy; <?= date('Y') ?> <?= e(settings('company_name', APP_NAME)) ?>. All rights reserved.</span>
       <span><a href="<?= app_url('login.php') ?>">Client Login</a> · <a href="<?= app_url('register.php') ?>">Create Account</a></span>
     </div>
   </div>
@@ -718,7 +718,7 @@ function dashboard_head(array $page = []): void {
 <title><?= e($title) ?></title>
 <meta name="description" content="Client and operations portal for <?= e(settings('company_name', APP_NAME)) ?>.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#083b66">
+<meta name="theme-color" content="#062a4a">
 <link rel="icon" href="<?= app_url('assets/img/rsi-favicon.ico') ?>" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="<?= app_url('assets/img/rsi-favicon-32.png') ?>">
 <link rel="icon" type="image/png" sizes="16x16" href="<?= app_url('assets/img/rsi-favicon-16.png') ?>">

@@ -63,12 +63,12 @@ function money_usd(mixed $ugx): string {
     return '$' . number_format((float)$ugx / usd_rate(), 0);
 }
 
-/** "UGX 5,000,000 (Γëê $1,316)", used wherever a public price is shown. */
+/** "UGX 5,000,000 (approx. $1,316)", used wherever a public price is shown. */
 function money_both(mixed $amount, string $currency = 'UGX'): string {
     if (strtoupper($currency) !== 'UGX') {
         return money($amount, $currency);
     }
-    return money($amount, $currency) . ' (Γëê ' . money_usd($amount) . ')';
+    return money($amount, $currency) . ' (approx. ' . money_usd($amount) . ')';
 }
 
 function price_range(mixed $min, mixed $max, string $currency = 'UGX'): string {
@@ -126,7 +126,7 @@ function service_price_display(array $s, string $currency = ''): string {
     if ($type === 'contact_for_quote') return 'Contact for a quote';
     if ($type === 'range') {
         return $max > $min
-            ? money($min, $currency) . ' - ' . money($max, $currency) . ' (Γëê ' . money_usd($min) . ' - ' . money_usd($max) . ')'
+            ? money($min, $currency) . ' - ' . money($max, $currency) . ' (approx. ' . money_usd($min) . ' - ' . money_usd($max) . ')'
             : money_both($min, $currency);
     }
     return 'From ' . money_both($min, $currency);
@@ -134,8 +134,8 @@ function service_price_display(array $s, string $currency = ''): string {
 
 /**
  * Compact, short price for tight spaces (chips, selects, small cards):
- *  range -> "UGX 3M - 10M (Γëê $789 - $2,632)"
- *  starting_from -> "From UGX 5M (Γëê $1,316)"
+ *  range -> "UGX 3M - 10M (approx. $789 - $2,632)"
+ *  starting_from -> "From UGX 5M (approx. $1,316)"
  */
 function service_price_short(array $s, string $currency = ''): string {
     $currency = $currency !== '' ? $currency : settings('currency');
@@ -145,10 +145,10 @@ function service_price_short(array $s, string $currency = ''): string {
     if ($type === 'contact_for_quote') return 'Contact for a quote';
     if ($type === 'range') {
         return $max > $min
-            ? $currency . ' ' . money_compact($min) . ' - ' . money_compact($max) . ' (Γëê ' . money_usd($min) . ' - ' . money_usd($max) . ')'
-            : $currency . ' ' . money_compact($min) . ' (Γëê ' . money_usd($min) . ')';
+            ? $currency . ' ' . money_compact($min) . ' - ' . money_compact($max) . ' (approx. ' . money_usd($min) . ' - ' . money_usd($max) . ')'
+            : $currency . ' ' . money_compact($min) . ' (approx. ' . money_usd($min) . ')';
     }
-    return 'From ' . $currency . ' ' . money_compact($min) . ' (Γëê ' . money_usd($min) . ')';
+    return 'From ' . $currency . ' ' . money_compact($min) . ' (approx. ' . money_usd($min) . ')';
 }
 
 /**
@@ -201,7 +201,7 @@ function time_ago(?string $datetime): string {
 }
 
 function truncate(string $text, int $length = 90): string {
-    return mb_strimwidth($text, 0, $length, 'ΓÇª');
+    return mb_strimwidth($text, 0, $length, '...');
 }
 
 /* ------------------------------------------------------------------
@@ -367,7 +367,7 @@ function sync_first_payment_invoice(PDO $pdo, int $projectId, int $clientId, ?fl
 
     $due = max(1, (int)settings('invoices_due_days', '14'));
     $note = 'First payment, ' . FIRST_PAYMENT_PERCENT . '% of the project price'
-        . ($label !== '' ? ' (' . trim($label) . ')' : '') . '. The balance is due on delivery.';
+        . ($label !== '' ? ' (approx. ' . trim($label) . ')' : '') . '. The balance is due on delivery.';
     $status = $paid >= $target ? 'paid' : ($paid > 0 ? 'partially_paid' : 'sent');
 
     $pdo->prepare(
@@ -380,7 +380,7 @@ function sync_first_payment_invoice(PDO $pdo, int $projectId, int $clientId, ?fl
     $pdo->prepare('INSERT INTO invoice_items (invoice_id, description, quantity, unit_price) VALUES (?,?,1,?)')
         ->execute([$invId, 'First payment (' . FIRST_PAYMENT_PERCENT . '%), ' . ($label !== '' ? trim($label) : 'project price'), $target]);
 
-    audit('first_payment_priced', 'invoices', $invId, 'First payment set to ' . money($target, settings('currency')) . ' (' . FIRST_PAYMENT_PERCENT . '% of ' . money($price, settings('currency')) . ')');
+    audit('first_payment_priced', 'invoices', $invId, 'First payment set to ' . money($target, settings('currency')) . ' (approx. ' . FIRST_PAYMENT_PERCENT . '% of ' . money($price, settings('currency')) . ')');
 
     return $invId;
 }
@@ -757,17 +757,17 @@ function logo_url(string $variant = 'new', bool $dark = false): string
         ? ($dark ? 'logo_real_dark' : 'logo_real')
         : ($dark ? 'logo_mark_dark' : 'logo_mark');
     $custom = trim(settings($key, ''));
+    $basePath = rsi_base_path();
     if ($custom !== '') {
         if (preg_match('#^https?://#i', $custom)) {
             return $custom;
         }
-        return app_url('uploads/' . ltrim(str_replace('\\', '/', $custom), '/'));
+        return $basePath . '/uploads/' . ltrim(str_replace('\\', '/', $custom), '/');
     }
-    // Use the new official Reagansoft logo with company name
     $file = $variant === 'real'
-        ? ($dark ? 'real-reagansoft-logo-white.png' : 'reagansoft-logo.jpg')
+        ? ($dark ? 'rsi-logo-white.png' : 'rsi-logo.png')
         : ($dark ? 'rsi-mark-white.png' : 'rsi-mark.png');
-    return app_url('assets/img/' . $file);
+    return $basePath . '/assets/img/' . $file;
 }
 
 /** Keep the file size formatting next to the upload helpers. */
@@ -942,10 +942,10 @@ function phone_digits(?string $num): string {
         return '';
     }
     if (strpos($d, '256') === 0) {
-        return $d;                                   // already +256ΓÇª
+        return $d;                                   // already +256
     }
     if ($d[0] === '0') {
-        $d = substr($d, 1);                          // 0730ΓÇª -> 730ΓÇª
+        $d = substr($d, 1);                          // 0730... -> 730...
     }
     if (strlen($d) === 9) {
         return '256' . $d;                           // bare national number

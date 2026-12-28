@@ -806,3 +806,22 @@ Stack trace:
 Stack trace:
 #0 {main}
   IP: 127.0.0.1  URI: /services.php
+[2026-12-28 18:24:41] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'price_short' in 'field list' in C:\Users\REAGAN OTEMA\AppData\Local\Temp\opencode\check_svc.php:8
+Stack trace:
+#0 C:\Users\REAGAN OTEMA\AppData\Local\Temp\opencode\check_svc.php(8): PDO->query('SELECT id, slug...')
+#1 {main}
+  IP:   URI: 
+[2026-12-28 18:28:20] Database connection unavailable. PDO connection failed (exception=RuntimeException, code=0).  Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 18:34:22] API CSRF rejected: cookie=missing, session=active, expected_len=0, provided_len=0
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/login
+[2026-12-28 18:34:23] API CSRF rejected: cookie=missing, session=active, expected_len=0, provided_len=0
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/ai
+[2026-12-28 18:38:00] API CSRF rejected: cookie=missing, session=active, expected_len=0, provided_len=0
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/login
+[2026-12-28 18:38:00] API CSRF rejected: cookie=missing, session=active, expected_len=0, provided_len=0
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/ai
+[2026-12-28 18:38:10] API CSRF rejected: cookie=missing, session=active, expected_len=0, provided_len=0
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/login
+[2026-12-28 18:38:10] API CSRF rejected: cookie=missing, session=active, expected_len=0, provided_len=0
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/ai

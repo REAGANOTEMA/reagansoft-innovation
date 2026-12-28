@@ -39,8 +39,8 @@ export function Logo({
           height={630}
           className={
             compact
-              ? 'h-14 w-auto max-w-[155px] shrink-0 object-contain transition duration-300 sm:h-16 sm:max-w-[180px] group-hover:scale-[1.02]'
-              : 'h-12 w-auto max-w-[158px] shrink-0 object-contain transition duration-300 sm:h-14 sm:max-w-[190px] group-hover:scale-[1.02]'
+              ? 'h-16 w-auto max-w-[170px] shrink-0 object-contain transition duration-300 sm:h-[72px] sm:max-w-[200px] group-hover:scale-[1.02]'
+              : 'h-16 w-auto max-w-[150px] shrink-0 object-contain transition duration-300 sm:h-[72px] sm:max-w-[175px] lg:h-20 lg:max-w-[195px] group-hover:scale-[1.02]'
           }
           decoding="async"
         />
@@ -55,8 +55,8 @@ export function Logo({
         />
       )}
       {isReal && !compact && (
-        <span className="hidden min-w-0 border-l border-brand-100/80 pl-3 leading-tight sm:block">
-          <span className={`block max-w-[220px] text-pretty font-display text-[13px] font-semibold leading-snug tracking-tight lg:text-[14px] ${dark ? 'text-white' : 'text-navy-900'}`}>
+        <span className={`hidden min-w-0 border-l pl-3.5 leading-tight sm:block ${dark ? 'border-white/15' : 'border-brand-100'}`}>
+          <span className={`block max-w-[220px] text-pretty font-display text-[13px] font-semibold leading-snug tracking-tight lg:text-[14px] ${dark ? 'text-white/90' : 'text-navy-900'}`}>
             {settings.company_tagline}
           </span>
           <span className={`mt-1 block font-mono text-[8.5px] uppercase tracking-[0.18em] ${dark ? 'text-brand-200/70' : 'text-brand-600/75'}`}>

@@ -29,7 +29,11 @@ final class ApiException extends RuntimeException
 
 function api_response(array $payload, int $status = 200): never
 {
-    http_response_code($status);
+    if (function_exists('http_status_line')) {
+        http_status_line($status);
+    } else {
+        http_response_code($status);
+    }
     echo json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -191,12 +195,110 @@ function api_csrf_token(): string
 
 function api_require_csrf(): void
 {
-    $provided = (string)($_SERVER['HTTP_X_CSRF_TOKEN'] ?? ($_POST['csrf'] ?? ''));
+    $jsonToken = null;
+    if (str_contains(strtolower((string)($_SERVER['CONTENT_TYPE'] ?? '')), 'application/json')) {
+        $rawBody = file_get_contents('php://input');
+        if (is_string($rawBody) && $rawBody !== '') {
+            $decodedBody = json_decode($rawBody, true);
+            if (is_array($decodedBody) && isset($decodedBody['csrf']) && is_string($decodedBody['csrf'])) {
+                $jsonToken = $decodedBody['csrf'];
+            }
+        }
+    }
+    $provided = (string)($_SERVER['HTTP_X_CSRF_TOKEN'] ?? ($_POST['csrf'] ?? $jsonToken ?? ''));
     $expected = (string)($_SESSION['csrf'] ?? '');
     if ($provided === '' || $expected === '' || !hash_equals($expected, $provided)) {
+        log_error('API CSRF rejected: cookie=' . (!empty($_COOKIE[session_name()]) ? 'present' : 'missing')
+            . ', session=' . (session_status() === PHP_SESSION_ACTIVE ? 'active' : 'inactive')
+            . ', expected_len=' . strlen($expected) . ', provided_len=' . strlen($provided));
         audit('csrf_rejected', null, null, 'API request with an invalid security token');
         throw new ApiException('Your security token expired. Refresh the page and try again.', 419);
     }
+}
+
+/**
+ * Calls the configured OpenAI chat completions endpoint and returns the
+ * assistant text. Never fabricates a response: missing configuration or
+ * upstream failures throw an ApiException so callers can respond honestly.
+ */
+function rsi_openai_chat(array $messages, ?string $model = null): string
+{
+    $apiKey = rsi_env('RSI_OPENAI_API_KEY');
+    if ($apiKey === null || trim($apiKey) === '') {
+        $apiKey = rsi_env('OPENAI_API_KEY');
+    }
+    $apiKey = trim((string)$apiKey);
+
+    $providerRaw = trim((string)(rsi_env('RSI_AI_PROVIDER') ?? rsi_env('AI_PROVIDER') ?? ''));
+    $provider = $providerRaw !== '' ? strtolower($providerRaw) : 'openai';
+
+    if ($provider !== 'openai' || $apiKey === '') {
+        throw new ApiException('The AI concierge is not configured yet. Please use the contact form or WhatsApp.', 503);
+    }
+
+    $modelRaw = trim((string)$model);
+    if ($modelRaw === '') {
+        $modelRaw = trim((string)(rsi_env('RSI_AI_MODEL') ?? rsi_env('AI_MODEL') ?? ''));
+    }
+    $model = $modelRaw !== '' ? $modelRaw : 'gpt-4o-mini';
+
+    $payload = json_encode([
+        'model' => $model,
+        'messages' => $messages,
+        'temperature' => 0.4,
+        'max_tokens' => 500,
+    ], JSON_UNESCAPED_SLASHES);
+
+    $url = 'https://api.openai.com/v1/chat/completions';
+    $headers = [
+        'Authorization: Bearer ' . $apiKey,
+        'Content-Type: application/json',
+        'Accept: application/json',
+    ];
+
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => $payload,
+            CURLOPT_HTTPHEADER => $headers,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 25,
+            CURLOPT_CONNECTTIMEOUT => 8,
+        ]);
+        $response = curl_exec($ch);
+        $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $curlError = curl_error($ch);
+        curl_close($ch);
+        if ($response === false || $status < 200 || $status >= 300) {
+            $decoded = is_string($response) ? json_decode($response, true) : null;
+            $providerCode = (string)($decoded['error']['code'] ?? $decoded['error']['type'] ?? '');
+            log_error('OpenAI request failed: HTTP ' . $status . ' ' . $providerCode . ' ' . $curlError);
+            throw new ApiException('Nova could not reach the live AI model right now. Please try again or use WhatsApp.', 503);
+        }
+    } else {
+        $context = stream_context_create([
+            'http' => [
+                'method' => 'POST',
+                'header' => implode("\r\n", $headers),
+                'content' => $payload,
+                'timeout' => 25,
+                'ignore_errors' => true,
+            ],
+        ]);
+        $response = @file_get_contents($url, false, $context);
+        if ($response === false) {
+            log_error('OpenAI request failed: stream transport error.');
+            throw new ApiException('Nova could not reach the live AI model right now. Please try again or use WhatsApp.', 503);
+        }
+    }
+
+    $decoded = json_decode((string)$response, true);
+    $answer = trim((string)($decoded['choices'][0]['message']['content'] ?? ''));
+    if ($answer === '') {
+        throw new ApiException('Nova could not produce an answer right now. Please try again.', 502);
+    }
+    return $answer;
 }
 
 function api_rate_limit_login(string $email): void

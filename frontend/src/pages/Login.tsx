@@ -153,7 +153,7 @@ export function Login() {
               </Field>
 
               <button type="submit" disabled={busy} className="btn-primary w-full">
-                {busy ? <><Spinner className="h-4 w-4 text-white" /> Signing in…</> : <>Sign in <ArrowRight className="h-4 w-4" /></>}
+                {busy ? <><Spinner className="h-4 w-4 text-white" /> Signing in...</> : <>Sign in <ArrowRight className="h-4 w-4" /></>}
               </button>
             </form>
 

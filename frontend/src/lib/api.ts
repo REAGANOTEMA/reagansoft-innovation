@@ -21,13 +21,42 @@ export class ApiError extends Error {
 }
 
 let csrfToken = '';
+let sessionBootstrapped = false;
+let sessionPromise: Promise<string> | null = null;
 
 export function setCsrf(token: string): void {
   csrfToken = token;
+  if (token) sessionBootstrapped = true;
 }
 
 export function getCsrf(): string {
   return csrfToken;
+}
+
+export function bootstrapSession(force = false): Promise<string> {
+  if (!force && sessionBootstrapped && csrfToken) return Promise.resolve(csrfToken);
+  if (!sessionPromise) {
+    sessionPromise = (async () => {
+      try {
+        const res = await fetch(`${API_BASE}/auth/session`, {
+          credentials: 'same-origin',
+          cache: 'no-store',
+          headers: { Accept: 'application/json' },
+        });
+        const json = (await res.json()) as { data?: { csrf?: string } };
+        if (json.data?.csrf) {
+          csrfToken = json.data.csrf;
+          sessionBootstrapped = true;
+        }
+      } catch {
+        /* Callers surface their own network or HTTP errors. */
+      } finally {
+        sessionPromise = null;
+      }
+      return csrfToken;
+    })();
+  }
+  return sessionPromise;
 }
 
 type Options = {
@@ -37,7 +66,7 @@ type Options = {
   signal?: AbortSignal;
 };
 
-export async function api<T = unknown>(path: string, options: Options = {}): Promise<{ data: T; meta?: Record<string, unknown> }> {
+export async function api<T = unknown>(path: string, options: Options = {}, retried = false): Promise<{ data: T; meta?: Record<string, unknown> }> {
   const method = options.method ?? 'GET';
   let url = `${API_BASE}/${path.replace(/^\//, '')}`;
   if (options.query) {
@@ -50,6 +79,7 @@ export async function api<T = unknown>(path: string, options: Options = {}): Pro
   }
 
   const headers: Record<string, string> = { Accept: 'application/json' };
+  if (!sessionBootstrapped || (method !== 'GET' && !csrfToken)) await bootstrapSession();
   if (csrfToken && method !== 'GET') headers['X-CSRF-Token'] = csrfToken;
 
   let body: BodyInit | undefined;
@@ -67,6 +97,7 @@ export async function api<T = unknown>(path: string, options: Options = {}): Pro
       headers,
       body,
       credentials: 'same-origin',
+      cache: method === 'GET' ? 'no-store' : 'default',
       signal: options.signal,
     });
   } catch (error) {
@@ -85,6 +116,15 @@ export async function api<T = unknown>(path: string, options: Options = {}): Pro
         : 'The server returned an unexpected response. Check that the API route is configured to return JSON.',
       response.status,
     );
+  }
+
+  // Transparently recover from an expired CSRF token (e.g. session rotated
+  // in another tab) by refreshing the token once and replaying the request.
+  if (response.status === 419 && method !== 'GET' && !retried) {
+    csrfToken = '';
+    sessionBootstrapped = false;
+    await bootstrapSession(true);
+    if (csrfToken) return api(path, options, true);
   }
 
   if (!response.ok || !payload || payload.ok === false) {

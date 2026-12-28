@@ -21,6 +21,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { SERVICE_CATALOGUE, type CatalogueService } from '../data/serviceCatalogue';
+import { canonicalServiceSlug } from '../lib/serviceSlugs';
 import { useSite } from '../lib/site';
 import { usePageMeta } from '../lib/seo';
 import { useToast } from '../components/Toast';
@@ -277,7 +278,7 @@ function ServiceFeature({
 }) {
   const reversed = index % 2 === 1;
   const primary = media(service.image);
-  const price = dbService?.price_short || service.priceLabel;
+  const price = service.priceLabel === 'Contact for a quote' ? service.priceLabel : (dbService?.price_short || service.priceLabel);
 
   return (
     <article id={service.slug} className="relative scroll-mt-36 overflow-hidden border-b border-brand-100/80 py-16 sm:py-22">
@@ -393,11 +394,9 @@ function ServiceFeature({
               <button type="button" onClick={() => onEnquire(service.name)} className="btn bg-white text-navy-950 btn-sm hover:bg-brand-50">
                 {service.enquiryCta} <ArrowRight className="h-3.5 w-3.5" />
               </button>
-              {dbService && (
-                <Link to={`/services/${dbService.slug}`} className="btn border border-white/20 bg-white/5 text-white btn-sm hover:bg-white/10">
-                  Full detail <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              )}
+              <Link to={`/services/${service.slug}`} className="btn border border-white/20 bg-white/5 text-white btn-sm hover:bg-white/10">
+                Full detail <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
         </Reveal>
@@ -855,15 +854,9 @@ export function Services() {
 
   const dbBySlug = useMemo(() => {
     const map = new Map<string, { slug: string; price_short: string; delivery_days?: number | null }>();
-    const aliases: Record<string, string> = {
-      'web-mobile-apps': 'mobile-application-development',
-      'mobile-application-development': 'web-mobile-apps',
-      'mobile-app-development': 'mobile-application-development',
-    };
     services.forEach((service) => {
       map.set(service.slug, service);
-      const a = aliases[service.slug];
-      if (a) map.set(a, service);
+      map.set(canonicalServiceSlug(service.slug), service);
     });
     return map;
   }, [services]);
@@ -907,7 +900,7 @@ export function Services() {
             key={service.slug}
             service={service}
             index={index}
-            dbService={dbBySlug.get(service.slug)}
+            dbService={dbBySlug.get(canonicalServiceSlug(service.slug))}
             onEnquire={handleEnquire}
           />
         ))}

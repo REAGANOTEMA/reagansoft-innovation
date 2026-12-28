@@ -71,8 +71,8 @@ export const MEDIA = {
   logoSalemPhoto: 'salem-dominion-logo.jpeg',
   logoReagansoft: 'rsi-logo.png',
   logoReagansoftWhite: 'rsi-logo-white.png',
-  realLogo: 'reagansoft-logo.jpg',
-  realLogoWhite: 'real-reagansoft-logo-white.png',
+  realLogo: 'rsi-logo.png',
+  realLogoWhite: 'rsi-logo-white.png',
   founderAlt: 'founder.webp',
 } as const;
 

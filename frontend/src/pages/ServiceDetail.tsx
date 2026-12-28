@@ -6,13 +6,13 @@ import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
 import { Badge, ErrorBlock, LoadingBlock, SectionHeading } from '../components/UI';
 import { ServiceGlyph } from '../components/Graphics';
-import { serviceMedia, REELS } from '../lib/media';
+import { media, serviceMedia, REELS } from '../lib/media';
 import { CinemaBand } from '../components/CinemaBand';
-import { cn } from '../lib/cn';
 import { money } from '../lib/format';
 import type { Service } from '../lib/types';
 import { useCart } from '../lib/cart';
 import { catalogueServiceBySlug } from '../data/serviceCatalogue';
+import { canonicalServiceSlug } from '../lib/serviceSlugs';
 import { useToast } from '../components/Toast';
 
 const included = [
@@ -21,7 +21,7 @@ const included = [
   { icon: BadgeCheck, title: 'Build & QA', text: 'Development in visible increments with responsive and functional testing.' },
   { icon: ShieldCheck, title: 'Launch support', text: 'Deployment, data checks, training and a post launch stabilisation window.' },
   { icon: LifeBuoy, title: 'Handover pack', text: 'Credentials, documentation and guidance for ongoing maintenance.' },
-  { icon: Wallet, title: 'Clear payment plan', text: 'Deposit to start, milestone payments as work is accepted, final balance at handover.' },
+  { icon: Wallet, title: 'Clear payment plan', text: 'Booking deposit before pricing, 75% first payment once priced, balance on delivery.' },
 ];
 
 export function ServiceDetail() {
@@ -29,17 +29,19 @@ export function ServiceDetail() {
   const { services, settings } = useSite();
   const { addService } = useCart();
   const { push } = useToast();
-  const fallback = services.find((item) => item.slug === slug);
+  const canonical = canonicalServiceSlug(slug);
+  const fallback = services.find((item) => item.slug === slug) ?? services.find((item) => item.slug === canonical);
   const { data, loading, error, reload } = useApi<{ service: Service; related: Service[] }>(`public/services/${encodeURIComponent(slug)}`);
 
-  const service = data?.service ?? fallback;
-  const related = data?.related ?? services.filter((item) => item.slug !== slug).slice(0, 3);
-  const catalogue = catalogueServiceBySlug(slug);
+  const service = fallback ?? data?.service;
+  const related = data?.related ?? services.filter((item) => item.id !== service?.id).slice(0, 3);
+  const catalogue = catalogueServiceBySlug(slug) ?? (slug !== canonical ? catalogueServiceBySlug(canonical) : undefined);
   const displayName = catalogue?.name ?? service?.name ?? 'Service';
   const displayDescription = catalogue
     ? `${catalogue.intro} ${catalogue.description.join(' ')}`
     : service?.description;
-  const detailFeatures = catalogue?.capabilities ?? service?.features ?? [];
+  const detailFeatures = catalogue?.capabilities?.length ? catalogue.capabilities : (service?.features ?? []);
+  const isReferenceLine = Boolean(service && service.name !== displayName);
 
   usePageMeta(
     service ? `${displayName}, Reagansoft Innovation` : 'Service, Reagansoft Innovation',
@@ -47,12 +49,13 @@ export function ServiceDetail() {
   );
 
   if (!service) {
-    if (loading) return <div className="container-x py-20"><LoadingBlock label="Loading service...…" /></div>;
+    if (loading) return <div className="container-x py-20"><LoadingBlock label="Loading service..." /></div>;
     return (
       <div className="container-x py-20">
         <ErrorBlock message={error || 'We could not find that service.'} onRetry={reload} />
-        <div className="mt-6 text-center">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link to="/services" className="btn-ghost btn-sm"><ArrowLeft className="h-3.5 w-3.5" /> All services</Link>
+          <Link to="/contact" className="btn-primary btn-sm">Talk to our team</Link>
         </div>
       </div>
     );
@@ -74,20 +77,20 @@ export function ServiceDetail() {
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
               <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white text-brand-600 shadow-soft ring-1 ring-brand-100">
-                <ServiceGlyph name={service.icon} className="h-7 w-7" />
+                <ServiceGlyph name={catalogue?.icon ?? service.icon} className="h-7 w-7" />
               </span>
               <h1 className="h1 mt-5 max-w-3xl text-navy-900">{displayName}</h1>
               <p className="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-ink-muted">{displayDescription}</p>
               <div className="mt-6 flex flex-wrap items-center gap-2">
-                <Badge tone="blue">{service.price_short}</Badge>
+                <Badge tone="blue">{catalogue?.priceLabel === 'Contact for a quote' ? catalogue.priceLabel : service.price_short}</Badge>
                 {service.delivery_days && <Badge tone="cyan"><Clock3 className="h-3 w-3" /> About {service.delivery_days} days</Badge>}
                 <Badge tone="green"><ShieldCheck className="h-3 w-3" /> Fixed scope before work</Badge>
               </div>
               <div className="media-glow mt-7 overflow-hidden rounded-3xl border border-brand-100 bg-white shadow-soft">
                 <img
-                  src={serviceMedia(slug, service.icon)}
+                  src={catalogue ? media(catalogue.image) : serviceMedia(service.slug, service.icon)}
                   alt={`${displayName} at Reagansoft Innovation`}
-                   className='aspect-[4/3] w-full bg-slate-100 object-contain object-center p-2 sm:aspect-[16/10]'
+                  className="aspect-[4/3] w-full bg-slate-100 object-contain object-center p-2 sm:aspect-[16/10]"
                   loading="eager"
                 />
               </div>
@@ -98,36 +101,51 @@ export function ServiceDetail() {
                 <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink-faint">Investment</p>
                 <p className="mt-2 font-display text-2xl font-semibold text-navy-900">{service.price_short}</p>
                 {service.price_note && <p className="mt-1 text-[12px] text-ink-muted">{service.price_note}</p>}
+                {isReferenceLine && (
+                  <p className="mt-3 rounded-xl bg-brand-50/70 px-3 py-2 text-[11.5px] leading-relaxed text-brand-800">
+                    Shown from our {service.name} service line as a real starting reference. Your {displayName} scope is quoted separately in writing.
+                  </p>
+                )}
 
                 <div className="mt-4 space-y-2 rounded-2xl bg-brand-50/60 p-4 text-[12px] text-ink-soft">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-ink-muted">Pricing model</span>
                     <span className="font-semibold capitalize">{service.pricing_type.replace(/_/g, ' ')}</span>
                   </div>
-                  {service.price_max && (
+                  {service.price_max ? (
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-ink-muted">Typical ceiling</span>
                       <span className="font-semibold">{money(service.price_max, service.currency)}</span>
                     </div>
+                  ) : null}
+                  {Number(settings.project_deposit) > 0 && (
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-ink-muted">Booking deposit</span>
+                      <span className="font-semibold">{money(settings.project_deposit, service.currency)}</span>
+                    </div>
                   )}
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-ink-muted">First payment</span>
+                    <span className="text-ink-muted">First payment once priced</span>
                     <span className="font-semibold">75% of your written quote</span>
                   </div>
                 </div>
 
-                <button type="button" onClick={() => { addService({ ...service, name: displayName, slug, description: displayDescription || service.description }); push('success', `${displayName} added to your quote basket.`); }} className="btn-primary mt-5 w-full">
-                  Add to quote basket <ArrowRight className="h-4 w-4" />
+                <Link to={`/contact?service=${encodeURIComponent(displayName)}`} className="btn-primary mt-5 w-full">
+                  {catalogue?.enquiryCta ?? 'Request a written quote'} <ArrowRight className="h-4 w-4" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => { addService(service); push('success', `${service.name} added to your quote basket.`); }}
+                  className="btn-ghost mt-2 w-full"
+                >
+                  {isReferenceLine ? `Add ${service.name} to basket` : 'Add to quote basket'}
                 </button>
                 <Link to="/cart" className="btn-ghost mt-2 w-full">Review quote basket</Link>
-                <Link to={`/register?service=${encodeURIComponent(slug)}`} className="btn-ghost mt-2 w-full">
+                <Link to={`/register?service=${encodeURIComponent(displayName)}`} className="btn-ghost mt-2 w-full">
                   Start this project
                 </Link>
-                <Link to={`/contact?service=${encodeURIComponent(displayName)}`} className="btn-ghost mt-2 w-full">
-                  Talk to us first
-                </Link>
                 <p className="mt-4 text-center text-[10.5px] leading-relaxed text-ink-faint">
-                  Every quote is itemised in Ugandan shillings. No hidden fees, no surprise change requests.
+                  Every quote is itemised in Ugandan shillings. Booking deposits count toward your first payment invoice. No hidden fees.
                 </p>
               </div>
             </Reveal>
@@ -209,7 +227,7 @@ export function ServiceDetail() {
           <aside className="space-y-4">
             <Reveal delay={60}>
               <div className="rounded-3xl border border-brand-100 bg-brand-50/50 p-6">
-                <h3 className="font-display text-base font-semibold text-navy-900">Good fit if you need…</h3>
+                <h3 className="font-display text-base font-semibold text-navy-900">Good fit if you need...</h3>
                 <ul className="mt-3 space-y-2 text-[12.5px] text-ink-soft">
                   {[
                     'A dependable partner, not a one off freelancer',
@@ -269,7 +287,7 @@ export function ServiceDetail() {
       <section className="py-16">
         <div className="container-x">
           <div className="flex flex-col items-center gap-4 rounded-3xl bg-gradient-to-br from-brand-600 to-navy-900 px-6 py-10 text-center text-white sm:px-10">
-            <h2 className="h2 max-w-2xl text-white">Ready to scope {displayName.toLowerCase()}, </h2>
+            <h2 className="h2 max-w-2xl text-white">Ready to scope {displayName.toLowerCase()}?</h2>
             <p className="max-w-xl text-sm text-white/65">Send a short brief and we will reply with next steps, a timeline and an itemised quote.</p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link to={`/contact?service=${encodeURIComponent(displayName)}`} className="btn bg-white text-navy-900 hover:bg-brand-50">

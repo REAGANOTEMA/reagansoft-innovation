@@ -39,10 +39,10 @@ const WELCOME = 'Hello, I am Nova, your Reagansoft AI concierge. Tell me what yo
 
 const STATE_META: Record<NovaState, { label: string; dot: string; caption: string }> = {
   idle: { label: 'Ready', dot: 'bg-emerald-400', caption: 'Ready when you are' },
-  listening: { label: 'Listening', dot: 'bg-sky-400', caption: 'Listening to your question…' },
-  thinking: { label: 'Thinking', dot: 'bg-gold-400', caption: 'Reviewing approved company knowledge…' },
-  speaking: { label: 'Speaking', dot: 'bg-brand-400', caption: 'Speaking with you…' },
-  responding: { label: 'Responding', dot: 'bg-brand-400', caption: 'Preparing your response…' },
+  listening: { label: 'Listening', dot: 'bg-sky-400', caption: 'Listening to your question...' },
+  thinking: { label: 'Thinking', dot: 'bg-gold-400', caption: 'Reviewing approved company knowledge...' },
+  speaking: { label: 'Speaking', dot: 'bg-brand-400', caption: 'Speaking with you...' },
+  responding: { label: 'Responding', dot: 'bg-brand-400', caption: 'Preparing your response...' },
   closing: { label: 'Closing', dot: 'bg-white/40', caption: 'Goodbye for now' },
 };
 
@@ -224,7 +224,7 @@ export function AiGuide() {
           aria-label="Nova AI concierge"
           className={cn(
             'flex h-full flex-col overflow-hidden rounded-[26px] border border-white/12 bg-navy-950 text-white shadow-[0_40px_120px_-28px_rgba(0,0,0,.92)] backdrop-blur-2xl',
-            !full && 'h-[min(88vh,740px)] w-[min(94vw,430px)]',
+            !full && 'h-[min(88dvh,740px)] w-[min(94vw,430px)]',
           )}
         >
           <header className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-3">
@@ -272,7 +272,7 @@ export function AiGuide() {
               <div className="absolute inset-x-4 bottom-3 flex items-end justify-between gap-3">
                 <div>
                   <p className="font-display text-xs font-semibold text-white/90">Nova</p>
-                  <p className="text-[10px] text-white/55">{voice.interim ? `“${voice.interim}”` : meta.caption}</p>
+                  <p className="text-[10px] text-white/55">{voice.interim ? `'${voice.interim}"` : meta.caption}</p>
                 </div>
                 <VoiceWave active={activeAudio} />
               </div>
@@ -301,7 +301,7 @@ export function AiGuide() {
                 {sending && (
                   <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.05] px-3 py-2 text-[11px] text-white/60">
                     <VoiceWave active />
-                    Nova is thinking…
+                    Nova is thinking...
                   </div>
                 )}
               </div>
@@ -421,7 +421,7 @@ export function AiGuide() {
                     value={input}
                     disabled={sending}
                     onChange={(event) => setInput(event.target.value)}
-                    placeholder={sending ? 'Nova is thinking…' : 'Ask Nova anything about our work…'}
+                    placeholder={sending ? 'Nova is thinking...' : 'Ask Nova anything about our work...'}
                     aria-label="Message Nova"
                     className="min-w-0 flex-1 rounded-xl border border-white/12 bg-white/5 px-3 py-2 text-sm text-white outline-none placeholder:text-white/30 focus:border-brand-400 disabled:opacity-60"
                   />

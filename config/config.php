@@ -33,8 +33,11 @@ function rsi_load_env(): void
         if (strlen($value) >= 2 && (($value[0] === '"' && str_ends_with($value, '"')) || ($value[0] === "'" && str_ends_with($value, "'")))) {
             $value = substr($value, 1, -1);
         }
-        if (getenv($name) === false) {
+        $existing = getenv($name);
+        if ($existing === false) {
             putenv($name . '=' . $value);
+        } elseif ($existing !== $value) {
+            $GLOBALS['__rsi_env_overrides'][] = $name;
         }
     }
 }
@@ -122,7 +125,9 @@ if (session_status() === PHP_SESSION_NONE) {
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
-    session_start();
+    if (!@session_start() || session_status() !== PHP_SESSION_ACTIVE) {
+        log_error('Session start failed. Verify PHP session.save_path exists and is writable by the web server user.');
+    }
 }
 
 /* ------------------------------------------------------------------
@@ -132,9 +137,9 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header('Permissions-Policy: camera=(), microphone=(self), geolocation=(), interest-cohort=()');
-// Google Fonts (Space Grotesk / Inter / JetBrains Mono) are fetched from
+// Google Fonts (Sora / Inter / IBM Plex Mono) are fetched from
 // fonts.googleapis.com (stylesheets) and fonts.gstatic.com (font files).
-header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
+header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
 header('X-XSS-Protection: 1; mode=block');
 
 /* ------------------------------------------------------------------
@@ -154,6 +159,11 @@ function rsi_request_scheme(): string {
         return 'https';
     }
     if (strtolower(trim(explode(',', (string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''))[0])) === 'https') {
+        return 'https';
+    }
+    if (strtolower((string)($_SERVER['HTTP_X_FORWARDED_SSL'] ?? '')) === 'on'
+        || strtolower((string)($_SERVER['HTTP_FRONT_END_HTTPS'] ?? '')) === 'on'
+        || str_contains(strtolower((string)($_SERVER['HTTP_CF_VISITOR'] ?? '')), '"https"')) {
         return 'https';
     }
     return ((int)($_SERVER['SERVER_PORT'] ?? 0) === 443) ? 'https' : 'http';
@@ -329,12 +339,23 @@ function db_connection_failed(Throwable $e): never {
     // DSN, username, password, hostname or raw PDO message to API visitors.
     $driverAvailable = class_exists(PDO::class)
         && in_array('mysql', PDO::getAvailableDrivers(), true);
+    $code = (string)$e->getCode();
+    $hint = match ($code) {
+        '1045' => 'Access denied: DB username, password, or host grant is wrong for this MySQL server.',
+        '1049' => 'Unknown database: RSI_DB_NAME does not exist on this MySQL server.',
+        '2002', '2003' => 'Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket).',
+        '2006', '2013' => 'MySQL server closed the connection or timed out.',
+        default => '',
+    };
     $reason = !$driverAvailable
         ? 'PDO MySQL driver is not installed/enabled on this hosting PHP runtime.'
-        : 'PDO connection failed (exception=' . get_class($e)
-            . ', code=' . (string)$e->getCode() . ').';
-    log_error('Database connection unavailable. ' . $reason
-        . ' Verify RSI_DB_HOST, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.');
+        : 'PDO connection failed (exception=' . get_class($e) . ', code=' . $code . '). ' . $hint;
+    $overrides = array_values(array_unique($GLOBALS['__rsi_env_overrides'] ?? []));
+    $overrideNote = $overrides !== []
+        ? ' Server environment variables differ from and override .env for: ' . implode(', ', $overrides) . '.'
+        : '';
+    log_error('Database connection unavailable. ' . $reason . $overrideNote
+        . ' Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.');
     throw new DatabaseUnavailable('The database is temporarily unavailable.', 0, $e);
 }
 
@@ -348,6 +369,26 @@ function e(mixed $value): string {
 function redirect(string $path): never {
     header('Location: ' . $path);
     exit;
+}
+
+function http_status_line(int $code): void {
+    static $reasons = [
+        200 => 'OK', 201 => 'Created', 202 => 'Accepted', 204 => 'No Content',
+        301 => 'Moved Permanently', 302 => 'Found', 304 => 'Not Modified',
+        400 => 'Bad Request', 401 => 'Unauthorized', 402 => 'Payment Required',
+        403 => 'Forbidden', 404 => 'Not Found', 405 => 'Method Not Allowed',
+        406 => 'Not Acceptable', 408 => 'Request Timeout', 409 => 'Conflict',
+        410 => 'Gone', 413 => 'Payload Too Large', 415 => 'Unsupported Media Type',
+        419 => 'Page Expired', 422 => 'Unprocessable Entity', 423 => 'Locked',
+        429 => 'Too Many Requests', 500 => 'Internal Server Error',
+        501 => 'Not Implemented', 502 => 'Bad Gateway', 503 => 'Service Unavailable',
+        504 => 'Gateway Timeout',
+    ];
+    if (isset($reasons[$code])) {
+        header('HTTP/1.1 ' . $code . ' ' . $reasons[$code]);
+        return;
+    }
+    http_response_code($code);
 }
 
 function csrf_token(): string {
@@ -365,7 +406,7 @@ function verify_csrf(): void {
     $provided = $_POST['csrf'] ?? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
     if (!is_string($provided) || $provided === '' || empty($_SESSION['csrf']) || !hash_equals($_SESSION['csrf'], $provided)) {
         log_error('CSRF verification failed');
-        http_response_code(419);
+        http_status_line(419);
         exit('Security token expired. Please go back, refresh the page and try again.');
     }
 }

@@ -4,7 +4,7 @@
  * - Network-first for navigation.
  * - Cache-first for static assets only.
  */
-const CACHE_NAME = 'rsi-app-v3';
+const CACHE_NAME = 'rsi-app-v4';
 const STATIC_EXT = /\.(?:css|js|mjs|png|jpg|jpeg|webp|svg|ico|woff2?|ttf|map|webmanifest)$/i;
 
 self.addEventListener('install', (event) => {

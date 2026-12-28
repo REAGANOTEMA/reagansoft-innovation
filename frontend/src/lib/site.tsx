@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { api, setCsrf } from './api';
+import { api } from './api';
 import type { Project, Service, Settings, SiteData } from './types';
 
 const fallbackSettings: Settings = {
@@ -49,9 +49,9 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     try {
       const res = await api<SiteData>('public/site');
       setData(res.data);
-      if (res.data.csrf) setCsrf(res.data.csrf);
     } catch {
-      /* The fallback content keeps the marketing site usable offline. */
+      // Keep marketing content usable when the DB is briefly unavailable;
+      // api() already established CSRF via the session bootstrap.
     } finally {
       setLoading(false);
     }
