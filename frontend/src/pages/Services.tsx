@@ -116,7 +116,7 @@ function HeroReel() {
             <img
               src={media(slide.key)}
               alt=""
-              className={cn('h-full w-full object-cover', index === active && !paused && 'kenburns')}
+              className={cn('h-full w-full object-contain object-center bg-navy-950', index === active && !paused && 'kenburns')}
               loading={index === 0 ? 'eager' : 'lazy'}
               decoding="async"
             />
@@ -293,7 +293,7 @@ function ServiceFeature({
               <img
                 src={primary}
                 alt={mediaAlt(service.image)}
-                className={cn('aspect-[16/11] w-full transition duration-700 group-hover:scale-[1.04]', frameFit(primary))}
+                className='aspect-[4/3] w-full bg-slate-100 object-contain object-center p-2 transition duration-700 group-hover:scale-[1.02] sm:aspect-[16/10]'
                 loading="lazy"
                 decoding="async"
               />
@@ -315,7 +315,7 @@ function ServiceFeature({
                     <img
                       src={src}
                       alt={mediaAlt(key)}
-                      className={cn('h-20 w-full transition duration-500 hover:scale-105', frameFit(src))}
+                      className='h-24 w-full bg-slate-50 object-contain object-center p-1.5 transition duration-500 hover:scale-105 sm:h-28'
                       loading="lazy"
                       decoding="async"
                     />
@@ -489,7 +489,7 @@ function Approach() {
           ))}
         </div>
         <div className="mt-8 overflow-hidden rounded-[26px] border border-brand-100">
-          <img src={media('heroProcess')} alt={MEDIA_ALT.heroProcess} className={cn('h-56 w-full sm:h-72', frameFit(media('heroProcess')))} loading="lazy" decoding="async" />
+          <img src={media('heroProcess')} alt={MEDIA_ALT.heroProcess} className={cn('h-56 w-full bg-white object-center sm:h-72', frameFit(media('heroProcess')))} loading="lazy" decoding="async" />
         </div>
       </div>
     </section>
@@ -517,7 +517,7 @@ function Industries() {
           {marks.map((item) => (
             <div key={`${item.key}-${item.sector}`} className="flex items-center gap-4 rounded-2xl border border-brand-100 bg-white p-4 shadow-[0_10px_30px_-26px_rgba(6,42,74,.45)]">
               <div className="grid h-16 w-16 shrink-0 place-items-center rounded-xl bg-navy-950 p-2">
-                <img src={media(item.key)} alt={mediaAlt(item.key)} className={cn('h-full w-full', frameFit(media(item.key)))} loading="lazy" decoding="async" />
+                <img src={media(item.key)} alt={mediaAlt(item.key)} className={cn('h-full w-full object-center', frameFit(media(item.key)))} loading="lazy" decoding="async" />
               </div>
               <div className="min-w-0">
                 <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-brand-600">{item.sector}</p>

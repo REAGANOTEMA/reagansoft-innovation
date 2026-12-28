@@ -149,7 +149,7 @@ export function mediaAlt(key: MediaKey): string {
   return MEDIA_ALT[key];
 }
 
-const FULL_FRAME_FILES = new Set<string>([MEDIA.ceoBike, MEDIA.team, MEDIA.ceoIsrael, MEDIA.officeVisitors, MEDIA.bike]);
+const FULL_FRAME_FILES = new Set<string>([MEDIA.ceoBike, MEDIA.team, MEDIA.ceoIsrael, MEDIA.officeVisitors, MEDIA.bike, MEDIA.customSystem, MEDIA.businessWebsite, MEDIA.webMobileApps, MEDIA.mobileCore, MEDIA.ecommerce, MEDIA.branding, MEDIA.videoGames, MEDIA.digitalBooks, MEDIA.aiAutomation, MEDIA.aiChatbots, MEDIA.cybersecurity, MEDIA.customSystem, MEDIA.administration, MEDIA.systemIntegration, MEDIA.heroProcess, MEDIA.computerPortrait, MEDIA.languages, MEDIA.code, MEDIA.codesBanner, MEDIA.portfolioShowcase, MEDIA.homepageHero]);
 const CONTAIN_FILES = new Set<string>([
   MEDIA.ceoBike,
   MEDIA.customSystem,

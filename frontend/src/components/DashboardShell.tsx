@@ -170,7 +170,7 @@ export function DashboardShell({ variant, items, footerItems = [] }: Props) {
             <div className="[&_img]:h-8 [&_img]:w-auto [&_img]:max-w-[132px] [&_span]:hidden">
               <Logo compact />
             </div>
-            <span className="hidden truncate font-display text-[13px] font-semibold text-navy-900 xs:inline sm:inline">Reagansoft</span>
+            <span className="hidden truncate font-display text-[13px] font-semibold text-navy-900 xs:inline sm:inline">Reagansoft Innovation</span>
           </div>
 
           <form onSubmit={submitSearch} className="hidden max-w-sm flex-1 items-center gap-2 rounded-xl border border-brand-100 bg-white px-3 py-2 text-sm text-ink-muted focus-within:border-brand-300 sm:flex">

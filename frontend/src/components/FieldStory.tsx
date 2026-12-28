@@ -84,13 +84,13 @@ export function FieldRouteArt({ className, idPrefix = 'field-route' }: { classNa
 }
 
 /**
- * A cinematic field story built around the company Yamaha. The photography
- * sits in a lit, bracketed frame and the words underneath stay human: this is
- * about showing up in person, not about selling a motorcycle.
+ * Field presence story: shows Reagansoft's hands-on delivery approach in a
+ * professional, trust-focused way.
  */
 export function FieldStory() {
   const { settings } = useSite();
   const ceo = settings.company_founder || 'Reagan Otema';
+  const firstName = ceo.split(' ')[0] || 'Our team';
 
   return (
     <section className="relative isolate overflow-hidden bg-navy-950 py-20 text-white sm:py-24">
@@ -109,7 +109,7 @@ export function FieldStory() {
                 <img
                   src={media('ceoBike')}
                   alt={mediaAlt('ceoBike')}
-                  className="block aspect-square w-full object-contain object-center"
+                  className="block aspect-[4/5] w-full object-contain object-center bg-navy-950/40"
                   loading="lazy"
                   decoding="async"
                 />
@@ -126,38 +126,37 @@ export function FieldStory() {
                     <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-300" />
                   </span>
                   <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-white/85">
-                    Field log · 001 / Jinja
+                    On-site delivery
                   </span>
                 </div>
 
                 <div className="absolute inset-x-5 bottom-5">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-brand-300">On the road with {ceo}</p>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-brand-300">Hands-on leadership</p>
                   <p className="mt-1 max-w-md font-display text-lg font-semibold leading-snug text-white sm:text-xl">
-                    A working bike for a working studio.
+                    We meet clients where the work happens.
                   </p>
                 </div>
               </div>
               <figcaption className="px-4 pb-3 pt-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/45">
-                    {ceo} &amp; the company Yamaha
+                    {ceo}, Founder &amp; CEO
                   </span>
                   <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-brand-300/80">
-                    Install · Train · Support
+                    Install . Train . Support
                   </span>
                 </div>
                 <p className="mt-3 border-t border-white/10 pt-3 text-[12px] leading-relaxed text-white/65">
-                  Our team is willing to reach our clients as far as they are. We will come to install the system,
-                  train the people who will use it, and stay close for whatever comes next.
+                  We visit client sites to understand operations, install systems properly, train the people who will use them, and provide dependable follow-up support.
                 </p>
               </figcaption>
               </figure>
               <div className="float-soft absolute -bottom-5 -left-3 hidden rounded-2xl border border-white/15 bg-navy-900/90 px-4 py-3 shadow-lift backdrop-blur sm:block">
-                <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-brand-300">Field note</p>
-                <p className="mt-1 text-[11px] font-semibold text-white">We come to you</p>
+                <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-brand-300">Client support</p>
+                <p className="mt-1 text-[11px] font-semibold text-white">On-site when needed</p>
               </div>
               <div className="float-soft absolute -right-3 top-1/3 hidden rounded-2xl border border-white/15 bg-navy-900/90 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-white/70 shadow-lift backdrop-blur sm:block" style={{ animationDelay: '-3s' }}>
-                Install · Train · Support
+                Install . Train . Support
               </div>
             </div>
           </Tilt>
@@ -166,18 +165,13 @@ export function FieldStory() {
         <Reveal delay={120}>
           <span className="eyebrow text-brand-300">Out of the studio</span>
           <h2 className="h2 mt-3 text-balance text-white">
-            The CEO, the Yamaha and the road to your door.
+            Practical delivery, wherever your team works.
           </h2>
           <p className="mt-5 text-[14px] leading-relaxed text-white/70">
-            Most of the useful conversations in this business do not happen around a boardroom table. They happen at a school gate,
-            in a shop doorway, or in a hotel lobby while someone explains the notebook they still use to keep everything straight.
-            {ceo.split(' ')[0]} goes to those places himself.
+            Good software starts with understanding the real environment it will serve. Our team takes time to visit client locations across Uganda, listen to the people doing the work, and learn the processes behind the problem before proposing a solution.
           </p>
           <p className="mt-4 text-[14px] leading-relaxed text-white/70">
-            The company Yamaha is painted in Reagansoft blue, which is partly practical and partly a promise. Our teams are willing to
-            reach our clients wherever they are, to install the systems, train the people who use them, and handle all the other little
-            things that make a launch work. When the bike pulls up, it means the person who shaped your system is close enough to see it
-            working with your own team.
+            {firstName} and the Reagansoft team handle delivery with care—from planning and installation to staff training and post-launch support. The goal is simple: a system your team understands, trusts, and can rely on every day.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-2">
@@ -188,16 +182,16 @@ export function FieldStory() {
               <Route className="mr-1.5 h-3.5 w-3.5 text-brand-300" /> Training on site
             </span>
             <span className="badge border border-white/15 bg-white/5 text-white/75">
-              <Navigation className="mr-1.5 h-3.5 w-3.5 text-brand-300" /> As far as you are
+              <Navigation className="mr-1.5 h-3.5 w-3.5 text-brand-300" /> Support across Uganda
             </span>
           </div>
 
           <div className="relative mt-7 overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6">
             <FieldRouteArt idPrefix="field-story-route" className="pointer-events-none absolute -bottom-6 -right-6 w-[240px] opacity-60 sm:w-[280px]" />
             <div className="relative">
-              <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-brand-300">A note from the road</p>
+              <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-brand-300">Our commitment</p>
               <blockquote className="mt-3 max-w-md font-display text-[17px] font-medium leading-snug text-white sm:text-lg">
-                “Software makes more sense when you have stood where the work actually happens.”
+                "We build practical systems and stay close enough to make sure they work for the people using them."
               </blockquote>
               <p className="mt-3 text-[11.5px] text-white/50">
                 &mdash; {ceo}, Founder &amp; CEO
@@ -209,7 +203,7 @@ export function FieldStory() {
             to="/contact"
             className="group/link mt-7 inline-flex items-center gap-2 text-[13px] font-semibold text-white transition hover:text-brand-200"
           >
-            Arrange a visit or a site survey
+            Book a site visit or consultation
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
           </Link>
         </Reveal>

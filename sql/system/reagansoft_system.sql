@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 21, 2026 at 01:50 PM
+-- Generation Time: Dec 28, 2026 at 08:30 AM
 -- Server version: 10.11.20-MariaDB
--- PHP Version: 8.4.28
+-- PHP Version: 8.4.29
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -84,7 +84,93 @@ INSERT INTO `activity_logs` (`id`, `user_id`, `action`, `entity_type`, `entity_i
 (39, 1, 'login', 'users', 1, 'Signed in as admin', '197.239.14.120', '2026-11-15 19:18:57'),
 (40, 1, 'logout', 'users', 1, 'Signed out', '197.239.14.120', '2026-11-15 19:19:26'),
 (41, 1, 'login', 'users', 1, 'Signed in as admin', '102.86.11.18', '2026-11-17 17:50:15'),
-(42, 1, 'logout', 'users', 1, 'Signed out', '102.86.11.18', '2026-11-17 17:51:22');
+(42, 1, 'logout', 'users', 1, 'Signed out', '102.86.11.18', '2026-11-17 17:51:22'),
+(43, NULL, 'csrf_rejected', NULL, NULL, 'API request with an invalid security token', '197.239.6.126', '2026-11-28 06:19:05'),
+(44, NULL, 'csrf_rejected', NULL, NULL, 'API request with an invalid security token', '197.239.6.126', '2026-11-28 06:19:15'),
+(45, 1, 'login', 'users', 1, 'Signed in as admin', '197.239.6.126', '2026-11-28 06:19:53'),
+(46, 1, 'project_created', 'projects', 49, 'Created RSI-2026-00008 for client #59', '197.239.6.126', '2026-11-28 06:21:53'),
+(47, 1, 'project_updated', 'projects', 49, 'Updated RSI-2026-00008', '197.239.6.126', '2026-11-28 06:23:49'),
+(48, 1, 'project_updated', 'projects', 2, 'Updated RSI-2026-00002', '197.239.6.126', '2026-11-28 06:27:53'),
+(49, 1, 'project_updated', 'projects', 5, 'Updated RSI-2026-00005', '197.239.6.126', '2026-11-28 06:28:24'),
+(50, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(51, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(52, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(53, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(54, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(55, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(56, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(57, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(58, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(59, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(60, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(61, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(62, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(63, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(64, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(65, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(66, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(67, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(68, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(69, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(70, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(71, 1, 'task_updated', 'project_tasks', 7, 'Updated task #7', '197.239.6.126', '2026-11-28 06:28:39'),
+(72, 1, 'project_updated', 'projects', 3, 'Updated RSI-2026-00003', '197.239.6.126', '2026-11-28 06:28:56'),
+(73, 1, 'logout', 'users', 1, 'Signed out', '197.239.6.126', '2026-11-28 06:29:48'),
+(74, NULL, 'csrf_rejected', NULL, NULL, 'API request with an invalid security token', '197.239.6.126', '2026-11-28 06:32:13'),
+(75, NULL, 'csrf_rejected', NULL, NULL, 'API request with an invalid security token', '197.239.6.126', '2026-11-28 06:32:17'),
+(76, NULL, 'csrf_rejected', NULL, NULL, 'API request with an invalid security token', '197.239.6.126', '2026-11-28 06:32:33'),
+(77, NULL, 'csrf_rejected', NULL, NULL, 'API request with an invalid security token', '197.239.6.126', '2026-11-28 06:32:37'),
+(78, NULL, 'csrf_rejected', NULL, NULL, 'API request with an invalid security token', '197.239.6.126', '2026-11-28 06:32:48'),
+(79, 1, 'login', 'users', 1, 'Signed in as admin', '197.239.6.126', '2026-11-28 06:33:19'),
+(80, 1, 'project_updated', 'projects', 49, 'Updated RSI-2026-00008', '197.239.6.126', '2026-11-28 06:33:42'),
+(81, 1, 'logout', 'users', 1, 'Signed out', '197.239.6.126', '2026-11-28 06:33:48'),
+(82, NULL, 'csrf_rejected', NULL, NULL, 'API request with an invalid security token', '102.86.23.86', '2026-12-06 18:26:09'),
+(83, 1, 'login', 'users', 1, 'Signed in as admin', '102.86.23.86', '2026-12-06 18:26:58'),
+(84, 1, 'project_updated', 'projects', 49, 'Updated RSI-2026-00008', '102.86.23.86', '2026-12-06 18:28:37'),
+(85, 1, 'avatar_updated', 'users', 1, 'Updated profile photo', '102.86.23.86', '2026-12-06 18:30:01'),
+(86, 1, 'profile_updated', 'users', 1, 'Updated account details', '102.86.23.86', '2026-12-06 18:30:07'),
+(87, 1, 'avatar_updated', 'users', 1, 'Updated profile photo', '102.86.23.86', '2026-12-06 18:31:32'),
+(88, 1, 'profile_updated', 'users', 1, 'Updated account details', '102.86.23.86', '2026-12-06 18:31:38'),
+(89, 1, 'logout', 'users', 1, 'Signed out', '102.86.23.86', '2026-12-06 18:32:51'),
+(90, NULL, 'csrf_rejected', NULL, NULL, 'API request with an invalid security token', '197.239.6.221', '2026-12-07 16:06:47'),
+(91, 1, 'login', 'users', 1, 'Signed in as admin', '197.239.6.221', '2026-12-07 16:07:23'),
+(92, 1, 'logout', 'users', 1, 'Signed out', '197.239.6.221', '2026-12-07 16:12:22'),
+(93, 1, 'login', 'users', 1, 'Signed in as admin', '197.239.12.13', '2026-12-12 03:30:06'),
+(94, NULL, 'csrf_rejected', NULL, NULL, 'API request with an invalid security token', '102.86.13.151', '2026-12-12 18:59:24'),
+(95, 1, 'login', 'users', 1, 'Signed in as admin', '102.86.5.169', '2026-12-14 04:29:47'),
+(96, 1, 'login', 'users', 1, 'Signed in as admin', '102.80.52.245', '2026-12-15 04:07:41'),
+(97, 1, 'login', 'users', 1, 'Signed in as admin', '102.80.2.249', '2026-12-27 05:31:30'),
+(98, 1, 'logout', 'users', 1, 'Signed out', '102.80.2.249', '2026-12-27 05:31:38'),
+(99, NULL, 'csrf_rejected', NULL, NULL, 'API request with an invalid security token', '102.80.2.249', '2026-12-27 05:39:42'),
+(100, 1, 'login', 'users', 1, 'Signed in as admin', '102.80.2.249', '2026-12-27 05:40:07'),
+(101, NULL, 'login_failed', 'auth', NULL, 'Failed sign-in for admin@reagansoft.com', '102.80.2.249', '2026-12-27 06:08:45'),
+(102, NULL, 'login_failed', 'auth', NULL, 'Failed sign-in for admin@reagansoft.com', '102.80.2.249', '2026-12-27 06:08:53'),
+(103, 1, 'login', 'users', 1, 'Signed in as admin', '102.80.2.249', '2026-12-27 06:09:02'),
+(104, 1, 'logout', 'users', 1, 'Signed out', '102.80.2.249', '2026-12-27 06:09:38');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `ai_conversations`
+--
+
+CREATE TABLE `ai_conversations` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `session_id` varchar(128) NOT NULL DEFAULT '',
+  `user_message` text NOT NULL,
+  `ai_response` text NOT NULL,
+  `role` enum('user','assistant','system') NOT NULL DEFAULT 'user',
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `ai_conversations`
+--
+
+INSERT INTO `ai_conversations` (`id`, `user_id`, `session_id`, `user_message`, `ai_response`, `role`, `created_at`, `updated_at`) VALUES
+(1, NULL, 'migration_test', 'Migration Test', 'AI conversations table created successfully', 'system', '2026-12-27 18:53:06', '2026-12-27 18:53:06');
 
 -- --------------------------------------------------------
 
@@ -251,7 +337,15 @@ INSERT INTO `notifications` (`id`, `user_id`, `title`, `message`, `type`, `is_re
 (14, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 1, NULL, '2026-11-15 06:23:20'),
 (15, 7, 'Project updated', 'RSI-2026-00006 is now testing.', 'project', 0, 6, '2026-11-15 18:14:18'),
 (16, 7, 'Project updated', 'RSI-2026-00006 is now completed.', 'project', 0, 6, '2026-11-15 18:41:27'),
-(17, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 1, NULL, '2026-11-17 17:50:15');
+(17, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 1, NULL, '2026-11-17 17:50:15'),
+(18, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 1, NULL, '2026-11-28 06:19:53'),
+(19, 59, 'Project created', 'Project RSI-2026-00008 has been created for you.', 'project', 0, 49, '2026-11-28 06:21:53'),
+(20, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 1, NULL, '2026-12-06 18:26:58'),
+(21, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 1, NULL, '2026-12-07 16:07:23'),
+(22, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 0, NULL, '2026-12-12 03:30:06'),
+(23, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 0, NULL, '2026-12-14 04:29:47'),
+(24, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 0, NULL, '2026-12-15 04:07:41'),
+(25, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 0, NULL, '2026-12-27 05:31:30');
 
 -- --------------------------------------------------------
 
@@ -314,15 +408,13 @@ CREATE TABLE `projects` (
 
 INSERT INTO `projects` (`id`, `ref_no`, `client_id`, `service_id`, `assigned_to`, `title`, `description`, `requirements`, `website_url`, `deliverables`, `cover_art`, `budget`, `priority`, `status`, `progress`, `deadline`, `started_at`, `completed_at`, `submitted_at`, `updated_at`) VALUES
 (1, 'RSI-2026-00001', 3, 1, 1, 'Company Website - Kireka Farm Supplies Ltd', 'A responsive company website that presents the farm supply catalogue, the company story and the contact details, with a lead-capture enquiry form and the SEO foundations a rural supplier needs to be found on Google.', 'Six information pages, enquiry form, WhatsApp integration, Google Map, photo gallery.', NULL, 'Website', 'agriculture', 8500000.00, 'normal', 'COMPLETED', 100, '2026-04-20', '2026-03-02 00:00:00', '2026-04-18 00:00:00', '2026-02-25 21:00:00', '2026-11-14 09:46:17'),
-(2, 'RSI-2026-00002', 4, 3, 2, 'Sales & Stock Management System - Pearl Holdings Ltd', 'A custom management system for tracking sales, stock levels, suppliers and daily reports across the Pearl Holdings outlets in the Eastern region.', 'User roles for cashier and manager, product and stock modules, purchase tracking, daily sales reports, backup.', NULL, NULL, 'commerce', 14500000.00, 'high', 'IN_PROGRESS', 70, '2026-09-30', '2026-07-06 00:00:00', NULL, '2026-06-30 21:00:00', '2026-11-14 09:46:17'),
-(3, 'RSI-2026-00003', 5, 2, 2, 'Ecommerce Store - Mulumba & Sons Traders', 'An online store for hardware and farm inputs with a product catalogue, cart, order management and mobile money ready payment architecture.', 'Product categories and search, cart and checkout, order dashboard, inventory, mobile money payment ready structure.', NULL, NULL, 'commerce', 9800000.00, 'normal', 'QUOTATION', 0, NULL, NULL, NULL, '2026-09-09 21:00:00', '2026-11-14 09:46:17'),
+(2, 'RSI-2026-00002', 4, 3, 2, 'Sales & Stock Management System - Pearl Holdings Ltd', 'A custom management system for tracking sales, stock levels, suppliers and daily reports across the Pearl Holdings outlets in the Eastern region.', 'User roles for cashier and manager, product and stock modules, purchase tracking, daily sales reports, backup.', NULL, NULL, 'commerce', 14500000.00, 'high', 'IN_PROGRESS', 100, '2026-09-30', '2026-07-06 00:00:00', NULL, '2026-06-30 21:00:00', '2026-11-28 06:27:53'),
+(3, 'RSI-2026-00003', 5, 2, 2, 'Ecommerce Store - Mulumba & Sons Traders', 'An online store for hardware and farm inputs with a product catalogue, cart, order management and mobile money ready payment architecture.', 'Product categories and search, cart and checkout, order dashboard, inventory, mobile money payment ready structure.', NULL, NULL, 'commerce', 9800000.00, 'normal', 'QUOTATION', 100, NULL, NULL, NULL, '2026-09-09 21:00:00', '2026-11-28 06:28:56'),
 (4, 'RSI-2026-00004', 6, 3, NULL, 'Customer Feedback Portal - Agnes Nakato', 'A small portal where customers submit feedback and track the response, with a staff review dashboard.', 'Feedback form, automatic acknowledgements, staff review queue, simple analytics.', NULL, NULL, 'systems', 3500000.00, 'low', 'NEW', 0, NULL, NULL, NULL, '2026-09-19 21:00:00', '2026-11-14 09:46:17'),
-(5, 'RSI-2026-00005', 3, 8, 1, 'Brand Refresh & Business Cards - Kireka Farm Supplies Ltd', 'Logo refresh, updated colour palette and print ready business cards and letterheads for the farm supply brand.', 'Two logo options, brand colours and typography, business cards, letterheads.', NULL, 'Branding', 'agriculture', 650000.00, 'normal', 'REVIEWING', 15, NULL, NULL, NULL, '2026-09-17 21:00:00', '2026-11-14 09:46:17'),
+(5, 'RSI-2026-00005', 3, 8, 1, 'Brand Refresh & Business Cards - Kireka Farm Supplies Ltd', 'Logo refresh, updated colour palette and print ready business cards and letterheads for the farm supply brand.', 'Two logo options, brand colours and typography, business cards, letterheads.', NULL, 'Branding', 'agriculture', 650000.00, 'normal', 'REVIEWING', 100, NULL, NULL, NULL, '2026-09-17 21:00:00', '2026-11-28 06:28:24'),
 (6, 'RSI-2026-00006', 7, 3, 1, 'Hotel Website, Booking System & Guest App - Hotel Paradise on the Nile', 'A digital front desk for the hotel: a fast website for rooms and facilities, a booking and availability system the front office runs itself, and a guest app for enquiries, directions and offers.', 'Website with rooms, facilities, gallery and contact pages, online availability and booking enquiry system, front-desk reservation calendar, guest and staff logins, Android guest app, WhatsApp and Google Maps, gallery the hotel updates itself, SSL and nightly backups.', 'https://hotelparadiseonthenile.info', 'Website, Mobile apps, automated receipts, staffs\' dashboards, payments integrations, URA EFRIS, POS automatic receipts, audio instruments, ai voice guide,', 'hospitality', 38000000.00, 'high', 'COMPLETED', 100, '2026-06-30', '2026-02-09 00:00:00', '2026-06-19 00:00:00', '2026-01-13 21:00:00', '2026-11-15 19:16:42'),
 (7, 'RSI-2026-00007', 8, 4, 1, 'Website, Student Portal & Apps - Iganga School of Nursing and Midwifery', 'One digital home for the school: a public website for applicants and parents, a records and fees portal the staff use every day, and a mobile app that puts results, fees and announcements in a student\'s pocket.', 'Public website with programmes, fees structure and contacts, online application and enquiry form, student records and fees portal, staff andbursar logins, results and progress reports, Android app for results and school announcements, SMS and email alerts, Google Maps, SSL and nightly backups.', 'https://igangaschoolofnursingandmidwifery.ac.ug', 'Website, Business system, Mobile apps students\' portals, staffs\' dashboards, report cards system, automatic receipts, payments intergrations, URA EFRIS intergrations', 'education', 16000000.00, 'high', 'COMPLETED', 100, '2026-06-30', '2026-01-12 00:00:00', '2026-06-26 00:00:00', '2025-11-23 21:00:00', '2026-11-15 19:10:24'),
-(8, 'RSI-2026-00010', 9, 3, 1, 'Church Website & Ministry Platform - Salem Dominion Ministries', 'A welcoming digital home for Salem Dominion Ministries: a fast public website for sermons, events, ministries and giving, backed by an editorial dashboard the church team updates itself and a mobile experience for the congregation.', 'Public website with sermon archive, event calendar, ministry pages, online giving and contact forms, staff dashboard for updates and media, responsive mobile experience, SSL and backups.', 'https://salemdominionministries.com', 'Website, Business system, Mobile apps, Admin dashboard', 'ministry', 12000000.00, 'high', 'COMPLETED', 100, '2026-07-30', '2026-03-01 00:00:00', '2026-07-18 00:00:00', '2026-02-15 21:00:00', '2026-12-20 09:00:00'),
-(9, 'RSI-2026-00011', 10, 3, 1, 'Church Website & Ministry Portal - Altar at the Gates Ministries', 'A complete web presence for Altar at the Gates Ministries, connecting members with services, teachings, announcements and outreach, with an easy content dashboard for the ministry team and a mobile-friendly layout.', 'Public website with services, teachings, events, giving and contact pages, ministry content management dashboard, responsive mobile design, WhatsApp and maps integration, SSL and backups.', 'https://altaratthegatesministries.org', 'Website, Business system, Mobile apps, Admin dashboard', 'ministry', 11000000.00, 'high', 'COMPLETED', 100, '2026-09-05', '2026-04-10 00:00:00', '2026-08-26 00:00:00', '2026-03-28 21:00:00', '2026-12-20 09:00:00'),
-(10, 'RSI-2026-00012', 11, 4, 1, 'Company Website & Client Portal - Reagansoft Innovation Limited', 'Our own digital flagship: a cinematic company website, service catalogue, live showcase of delivered work and a secure client portal where projects, quotations, invoices, files and messages stay in one place.', 'Cinematic responsive website, service and portfolio pages, secure client and staff portals, quotation and invoicing workflow, role-based access, real-time project tracking, API and media library.', 'https://reagansoftinnovation.com', 'Website, Business system, Client portal, Mobile apps', 'systems', 45000000.00, 'high', 'COMPLETED', 100, '2026-10-15', '2026-02-01 00:00:00', '2026-09-30 00:00:00', '2026-01-20 21:00:00', '2026-12-20 09:00:00');
+(49, 'RSI-2026-00008', 59, 7, 1, 'church', 'church management system and a website for Salem dominion church', 'all paid', 'https://salemdominionministries.com/', 'System, donations, website, app', NULL, 18000000.00, 'high', 'APPROVED', 100, '2026-08-03', NULL, NULL, '2026-11-28 06:21:53', '2026-11-28 06:33:42');
 
 -- --------------------------------------------------------
 
@@ -406,7 +498,7 @@ INSERT INTO `project_tasks` (`id`, `project_id`, `assigned_to`, `title`, `descri
 (4, 2, 2, 'Database design', 'Design tables for products, stock, sales and suppliers.', 'COMPLETED', 100, 'high', '2026-07-06', '2026-07-12', 1, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
 (5, 2, 2, 'Sales dashboard module', 'Build the cashier sales entry and manager dashboard.', 'IN_PROGRESS', 60, 'high', '2026-07-15', '2026-09-01', 1, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
 (6, 2, 1, 'Reports & exports', 'Daily sales reports and CSV export for management.', 'TODO', 0, 'medium', NULL, '2026-09-25', 1, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
-(7, 3, 2, 'Catalogue & cart', 'Product catalogue, search and shopping cart.', 'TODO', 0, 'high', NULL, '2026-10-05', 1, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
+(7, 3, 2, 'Catalogue & cart', 'Product catalogue, search and shopping cart.', 'TODO', 100, 'high', NULL, '2026-10-05', 1, '2026-10-31 07:13:45', '2026-11-28 06:28:39'),
 (8, 6, 2, 'Rooms & facilities pages', 'Build the rooms, facilities and gallery pages with the hotel photography.', 'COMPLETED', 100, 'high', '2026-02-09', '2026-03-20', 1, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
 (9, 6, 2, 'Booking enquiry form', 'Availability enquiry form that reaches the hotel WhatsApp and email, with the stay details captured.', 'COMPLETED', 100, 'high', '2026-03-23', '2026-04-24', 1, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
 (10, 6, 2, 'Booking calendar & guest app', 'Front-desk reservation calendar plus the Android guest app for enquiries and offers.', 'COMPLETED', 100, 'high', '2026-04-27', '2026-06-05', 1, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
@@ -499,12 +591,12 @@ CREATE TABLE `services` (
 --
 
 INSERT INTO `services` (`id`, `name`, `slug`, `description`, `price_min`, `price_max`, `currency`, `pricing_type`, `price_note`, `features`, `delivery_days`, `icon`, `status`, `sort_order`, `created_at`) VALUES
-(1, 'Business Website Development', 'business-website', 'A professional, responsive company website with clear structure, contact integration, SEO foundations and a design that represents your brand.', 800000.00, 12000000.00, 'UGX', 'range', 'Professional company websites', 'Custom responsive design for mobile, tablet and desktop\r\nContact & enquiry form\r\nWhatsApp and phone integration\r\nSearch engine friendly structure\r\nGoogle Map & business details\r\nTraining on how to manage content', 14, 'globe', 'active', 1, '2026-10-31 07:13:45'),
-(2, 'Ecommerce Development', 'ecommerce', 'Online stores with product catalogues, order management and a payment architecture ready for mobile money and bank integration.', 1200000.00, 18000000.00, 'UGX', 'range', 'Online stores & checkout', 'Product catalogue and categories\r\nShopping cart and checkout\r\nOrder management dashboard\r\nMobile money and bank payment ready architecture\r\nInventory management\r\nDelivery and order tracking', 30, 'cart', 'active', 2, '2026-10-31 07:13:45'),
-(3, 'Custom Business Systems', 'business-systems', 'Management systems built for schools, hospitals, NGOs, government offices and companies, with client portals, dashboards, workflow automation and database driven tools around your real business processes.', 22000000.00, 55000000.00, 'UGX', 'range', 'Multi-role business systems', 'Role based user access\r\nOnline fees, payments & mobile money\r\nDashboards and reports\r\nWorkflow automation\r\nSMS notifications\r\nUser training and handover', 30, 'cpu', 'active', 3, '2026-10-31 07:13:45'),
-(4, 'Software Development', 'software-dev', 'Custom web applications and internal business systems built with modern PHP/MySQL technology, secure by default and tailored to you.', 15000000.00, 45000000.00, 'UGX', 'range', 'Bespoke web applications', 'Requirements analysis\r\nCustom database design\r\nSecure authentication\r\nAdministration panels\r\nAPI and integration ready\r\nDeployment and support', 30, 'code-s', 'active', 4, '2026-10-31 07:13:45'),
-(5, 'Web & Mobile App Development', 'web-mobile-apps', 'Business apps built to work as a website, an Android app and an iOS app, prepared, tested and published to the Apple App Store and Google Play.', 12000000.00, NULL, 'UGX', 'starting_from', 'App Store & Google Play builds', 'Web, Android & iOS builds\r\nApp Store & Google Play publication\r\nPush and SMS notifications\r\nMobile money & bank payments\r\nDashboards and admin panels\r\nTesting across devices', 30, 'mobile', 'active', 5, '2026-10-31 07:13:45'),
-(6, 'Receipt & Billing Automation', 'receipt-billing', 'Automatic receipt and invoice generation, so every sale prints or sends a professional receipt instantly, with totals, mobile money references and daily reports.', 3500000.00, 9000000.00, 'UGX', 'range', 'Automated receipts & reports', 'Automatic receipt printing and sending\r\nInvoice generation and numbering\r\nMobile money reference capture\r\nDaily cash & sales totals\r\nShop, school and clinic billing\r\nReport formats for daily and monthly use', 14, 'receipt', 'active', 6, '2026-10-31 07:13:45'),
+(1, 'Business Website Development', 'business-website', 'A professional, responsive company website with clear structure, contact integration, SEO foundations and a design that represents your brand.', 750000.00, 12000000.00, 'UGX', 'range', 'Professional company websites - From 750,000 UGX + 75% deposit', 'Custom responsive design for mobile, tablet and desktop\r\nContact & enquiry form\r\nWhatsApp and phone integration\r\nSearch engine friendly structure\r\nGoogle Map & business details\r\nTraining on how to manage content', 14, 'globe', 'active', 1, '2026-10-31 07:13:45'),
+(2, 'Ecommerce Development', 'ecommerce', 'Online stores with product catalogues, order management and a payment architecture ready for mobile money and bank integration.', 1200000.00, 55000000.00, 'UGX', 'range', 'Mobile apps for iOS/Android - From 3,000,000 UGX + 75% deposit', 'Product catalogue and categories\r\nShopping cart and checkout\r\nOrder management dashboard\r\nMobile money and bank payment ready architecture\r\nInventory management\r\nDelivery and order tracking', 90, 'cart', 'active', 2, '2026-10-31 07:13:45'),
+(3, 'Custom Business Systems', 'business-systems', 'Management systems built for schools, hospitals, NGOs, government offices and companies, with client portals, dashboards, workflow automation and database driven tools around your real business processes.', 2500000.00, 55000000.00, 'UGX', 'range', 'Custom business systems - From 2,500,000 UGX + 75% deposit', 'Role based user access\r\nOnline fees, payments & mobile money\r\nDashboards and reports\r\nWorkflow automation\r\nSMS notifications\r\nUser training and handover', 90, 'cpu', 'active', 3, '2026-10-31 07:13:45'),
+(4, 'Software Development', 'software-dev', 'Custom web applications and internal business systems built with modern PHP/MySQL technology, secure by default and tailored to you.', 1500000.00, 45000000.00, 'UGX', 'range', 'School management systems - From 1,500,000 UGX + 75% deposit', 'Requirements analysis\r\nCustom database design\r\nSecure authentication\r\nAdministration panels\r\nAPI and integration ready\r\nDeployment and support', 30, 'code-s', 'active', 4, '2026-10-31 07:13:45'),
+(5, 'Web & Mobile App Development', 'web-mobile-apps', 'Business apps built to work as a website, an Android app and an iOS app, prepared, tested and published to the Apple App Store and Google Play.', 2000000.00, 45000000.00, 'UGX', 'starting_from', 'Hotel management systems - From 2,000,000 UGX + 75% deposit', 'Web, Android & iOS builds\r\nApp Store & Google Play publication\r\nPush and SMS notifications\r\nMobile money & bank payments\r\nDashboards and admin panels\r\nTesting across devices', 30, 'mobile', 'active', 5, '2026-10-31 07:13:45'),
+(6, 'Receipt & Billing Automation', 'receipt-billing', 'Automatic receipt and invoice generation, so every sale prints or sends a professional receipt instantly, with totals, mobile money references and daily reports.', 2500000.00, 55000000.00, 'UGX', 'range', 'Business ERP & automation - From 2,500,000 UGX + 75% deposit', 'Automatic receipt printing and sending\r\nInvoice generation and numbering\r\nMobile money reference capture\r\nDaily cash & sales totals\r\nShop, school and clinic billing\r\nReport formats for daily and monthly use', 90, 'receipt', 'active', 6, '2026-10-31 07:13:45'),
 (7, 'Custom Digital Solutions', 'custom-solutions', 'A specific business problem that does not fit a ready made package? We design and build the right digital solution for it.', 0.00, NULL, 'UGX', 'contact_for_quote', 'Contact for a quote', 'Consultation and scoping\r\nFeasibility recommendation\r\nBespoke design and build\r\nTesting and quality assurance\r\nDeployment\r\nOngoing support', 21, 'layers', 'active', 7, '2026-10-31 07:13:45'),
 (8, 'Graphic & Branding Design', 'branding', 'Logos, brand guidelines, business cards, posters and digital design that give your company a consistent and professional identity.', 350000.00, NULL, 'UGX', 'starting_from', 'Identity & brand systems', 'Logo design options\r\nBrand colour and typography\r\nBusiness cards and letterheads\r\nSocial media graphics\r\nPrint ready file delivery\r\nUsage guideline document', 7, 'palette', 'active', 8, '2026-10-31 07:13:45'),
 (9, 'Website Maintenance', 'maintenance', 'Security updates, backups, content changes and technical support so your website stays fast, safe and up to date.', 180000.00, NULL, 'UGX', 'starting_from', 'Care plans & support', 'Monthly security checks\r\nRegular backups\r\nContent and image updates\r\nPerformance monitoring\r\nPriority technical support\r\nUptime reporting', 1, 'shield', 'active', 9, '2026-10-31 07:13:45'),
@@ -598,7 +690,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `full_name`, `email`, `phone`, `password_hash`, `role`, `company`, `address`, `avatar`, `payer_type`, `tax_id`, `national_id`, `country`, `city`, `billing_terms_at`, `active`, `failed_logins`, `locked_until`, `last_login_at`, `created_at`, `updated_at`) VALUES
-(1, 'Reagan Otema', 'admin@reagansoft.com', '+256730314979', '$2y$10$tMnC5w2GX.0oZO.uSfCj0OmXD/hFciZbBmarhVzW2gVVHsDrSdMoC', 'admin', 'Reagansoft Innovation Limited', 'Jinja, Uganda', NULL, 'business', '1042214553', 'CM9801910356YD', 'Uganda', 'Jinja', NULL, 1, 0, NULL, '2026-11-17 20:50:15', '2026-10-31 07:13:45', '2026-11-17 17:50:15'),
+(1, 'Reagan Otema', 'admin@reagansoft.com', '+256730314979', '$2y$10$tMnC5w2GX.0oZO.uSfCj0OmXD/hFciZbBmarhVzW2gVVHsDrSdMoC', 'admin', 'Reagansoft Innovation Limited', 'Jinja, Uganda', 'avatars/2026/018b503f4c80117fd8ac6f0c80ef1f69.png', 'business', '1042214553', 'CM9801910356YD', 'Uganda', 'Jinja', NULL, 1, 0, NULL, '2026-12-27 09:09:02', '2026-10-31 07:13:45', '2026-12-27 06:09:02'),
 (2, 'Sarah Namukasa', 'staff@reagansoft.com', '+256772514889', '$2y$10$yzlD5fteOLtKy0yV4pB/HONLqntQJqYIEOI161ik7Ji0ct8QLbdGu', 'staff', NULL, NULL, NULL, 'business', NULL, NULL, 'Uganda', NULL, NULL, 1, 0, NULL, NULL, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
 (3, 'Amara Kaggwa', 'amara@kirekafarms.com', '+256702456789', '$2y$10$yzlD5fteOLtKy0yV4pB/HONLqntQJqYIEOI161ik7Ji0ct8QLbdGu', 'client', 'Kireka Farm Supplies Ltd', 'Kireka, Kampala', NULL, 'business', '1002456789', '256754321098', 'Uganda', 'Kampala', '2026-01-12 09:14:00', 1, 0, NULL, NULL, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
 (4, 'Grace Ayebare', 'grace@pearlholdings.com', '+256778987654', '$2y$10$yzlD5fteOLtKy0yV4pB/HONLqntQJqYIEOI161ik7Ji0ct8QLbdGu', 'client', 'Pearl Holdings Ltd', 'Jinja, Uganda', NULL, 'business', '1008765432', '256701234567', 'Uganda', 'Jinja', '2026-01-18 10:02:00', 1, 0, NULL, NULL, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
@@ -606,9 +698,6 @@ INSERT INTO `users` (`id`, `full_name`, `email`, `phone`, `password_hash`, `role
 (6, 'Agnes Nakato', 'agnesnakato@gmail.com', '+256759135790', '$2y$10$yzlD5fteOLtKy0yV4pB/HONLqntQJqYIEOI161ik7Ji0ct8QLbdGu', 'client', NULL, 'Plot 14, Nalufenya, Jinja', NULL, 'individual', NULL, '256700112233', 'Uganda', 'Jinja', '2026-02-11 08:55:00', 1, 0, NULL, NULL, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
 (7, 'Hotel Paradise on the Nile', 'info@hotelparadiseonthenile.co.ug', '+256772455519', '$2y$10$axm28zT44L..QUgAa9IigOeMDYmrQBxEPquzjO.IynYWtioBVj.ue', 'client', 'Hotel Paradise on the Nile', 'Main Street, Jinja, Uganda', NULL, 'business', '1015246800', NULL, 'Uganda', 'Jinja', '2026-01-25 11:20:00', 1, 0, NULL, NULL, '2026-10-31 07:13:45', '2026-11-15 18:17:14'),
 (8, 'Iganga School of Nursing and Midwifery', 'info@igangaschoolofnursingandmidwifery.ac.ug', '+256701489236', '$2y$10$/IcTGU46JXr3J8/901EgrOs/fammTmlnfN99/W3z3juGPXLAO4tUq', 'client', 'Iganga School of Nursing and Midwifery', 'Iganga, Uganda', NULL, 'business', '1009988776', NULL, 'Uganda', 'Iganga', '2026-01-14 16:08:00', 1, 0, NULL, NULL, '2026-10-31 07:13:45', '2026-11-15 18:49:01'),
-(9, 'Salem Dominion Ministries', 'info@salemdominionministries.com', '+256772514889', '$2y$10$yzlD5fteOLtKy0yV4pB/HONLqntQJqYIEOI161ik7Ji0ct8QLbdGu', 'client', 'Salem Dominion Ministries', 'Jinja, Uganda', NULL, 'business', NULL, NULL, 'Uganda', 'Jinja', NULL, 1, 0, NULL, NULL, '2026-12-20 09:00:00', '2026-12-20 09:00:00'),
-(10, 'Altar at the Gates Ministries', 'info@altaratthegatesministries.org', '+256772514889', '$2y$10$yzlD5fteOLtKy0yV4pB/HONLqntQJqYIEOI161ik7Ji0ct8QLbdGu', 'client', 'Altar at the Gates Ministries', 'Jinja, Uganda', NULL, 'business', NULL, NULL, 'Uganda', 'Jinja', NULL, 1, 0, NULL, NULL, '2026-12-20 09:00:00', '2026-12-20 09:00:00'),
-(11, 'Reagansoft Innovation Limited', 'info@reagansoftinnovation.com', '+256772514889', '$2y$10$yzlD5fteOLtKy0yV4pB/HONLqntQJqYIEOI161ik7Ji0ct8QLbdGu', 'client', 'Reagansoft Innovation Limited', 'Jinja, Uganda', NULL, 'business', NULL, NULL, 'Uganda', 'Jinja', NULL, 1, 0, NULL, NULL, '2026-12-20 09:00:00', '2026-12-20 09:00:00'),
 (59, 'Otema Reagan', 'reaganotema2022@gmail.com', '+256772514889', '$2y$10$4/tBbTfFGCxgLM9.2BAhpuleuBPunFLhS5lGVkobzuFEA.Vv6Ctbe', 'client', 'NCBS Jinja', NULL, NULL, 'business', NULL, NULL, 'Uganda', NULL, NULL, 1, 0, NULL, '2026-11-15 07:04:45', '2026-11-14 10:56:48', '2026-11-15 04:04:45');
 
 --
@@ -624,6 +713,15 @@ ALTER TABLE `activity_logs`
   ADD KEY `idx_logs_user` (`user_id`),
   ADD KEY `idx_logs_created` (`created_at`),
   ADD KEY `idx_logs_action` (`action`);
+
+--
+-- Indexes for table `ai_conversations`
+--
+ALTER TABLE `ai_conversations`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_user_id` (`user_id`),
+  ADD KEY `idx_session_id` (`session_id`),
+  ADD KEY `idx_created_at` (`created_at`);
 
 --
 -- Indexes for table `contact_messages`
@@ -777,7 +875,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `activity_logs`
 --
 ALTER TABLE `activity_logs`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=105;
+
+--
+-- AUTO_INCREMENT for table `ai_conversations`
+--
+ALTER TABLE `ai_conversations`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `contact_messages`
@@ -813,7 +917,7 @@ ALTER TABLE `newsletter_subscribers`
 -- AUTO_INCREMENT for table `notifications`
 --
 ALTER TABLE `notifications`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT for table `payments`
@@ -825,7 +929,7 @@ ALTER TABLE `payments`
 -- AUTO_INCREMENT for table `projects`
 --
 ALTER TABLE `projects`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=49;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=50;
 
 --
 -- AUTO_INCREMENT for table `project_files`

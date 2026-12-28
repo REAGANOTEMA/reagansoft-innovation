@@ -6,10 +6,10 @@ import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
 import { Badge, ErrorBlock, LoadingBlock, SectionHeading } from '../components/UI';
 import { ServiceGlyph } from '../components/Graphics';
-import { frameFit, serviceMedia, REELS } from '../lib/media';
+import { serviceMedia, REELS } from '../lib/media';
 import { CinemaBand } from '../components/CinemaBand';
 import { cn } from '../lib/cn';
-import { moneyBoth, usdRate } from '../lib/format';
+import { money } from '../lib/format';
 import type { Service } from '../lib/types';
 
 const included = [
@@ -24,7 +24,6 @@ const included = [
 export function ServiceDetail() {
   const { slug = '' } = useParams();
   const { services, settings } = useSite();
-  const rate = usdRate(settings.usd_rate);
   const fallback = services.find((item) => item.slug === slug);
   const { data, loading, error, reload } = useApi<{ service: Service; related: Service[] }>(`public/services/${encodeURIComponent(slug)}`);
 
@@ -77,7 +76,7 @@ export function ServiceDetail() {
                 <img
                   src={serviceMedia(service.slug, service.icon)}
                   alt={`${service.name} at Reagansoft Innovation`}
-                   className={cn('aspect-[16/9] w-full', frameFit(serviceMedia(service.slug, service.icon)))}
+                   className='aspect-[4/3] w-full bg-slate-100 object-contain object-center p-2 sm:aspect-[16/10]'
                   loading="eager"
                 />
               </div>
@@ -97,7 +96,7 @@ export function ServiceDetail() {
                   {service.price_max && (
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-ink-muted">Typical ceiling</span>
-                      <span className="font-semibold">{moneyBoth(service.price_max, service.currency, rate)}</span>
+                      <span className="font-semibold">{money(service.price_max, service.currency)}</span>
                     </div>
                   )}
                   <div className="flex items-center justify-between gap-3">
@@ -113,7 +112,7 @@ export function ServiceDetail() {
                   Talk to us first
                 </Link>
                 <p className="mt-4 text-center text-[10.5px] leading-relaxed text-ink-faint">
-                  Every quote is itemised. No hidden fees, no surprise change requests. USD values are estimates.
+                  Every quote is itemised in Ugandan shillings. No hidden fees, no surprise change requests.
                 </p>
               </div>
             </Reveal>

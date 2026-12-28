@@ -11,7 +11,7 @@ import { REELS } from '../lib/media';
 export function Pricing() {
   usePageMeta(
     'Pricing and Investment | Reagansoft Innovation',
-    'Clear, friendly pricing for software, AI automation, and business robotics. Explore packages in UGX or USD and estimate your project with confidence.',
+    'Clear, practical pricing for software, websites, systems, AI and digital solutions. Review published Uganda market prices and request a written quotation.',
   );
   const { settings, services, loading } = useSite();
   const featuredServices = services.slice(0, 6);
@@ -107,16 +107,16 @@ export function Pricing() {
               <div className="flex items-center gap-3">
                 <span className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-50 text-emerald-600"><Wallet className="h-5 w-5" /></span>
                 <div>
-                  <h2 className="font-display text-lg font-semibold text-navy-900">A payment rhythm that feels comfortable</h2>
-                  <p className="text-[11px] text-ink-muted">Clear steps, clear communication.</p>
+                  <h2 className="font-display text-lg font-semibold text-navy-900">A clear, comfortable payment plan</h2>
+                  <p className="text-[11px] text-ink-muted">Transparent milestones and written agreements.</p>
                 </div>
               </div>
               <ol className="mt-5 space-y-4">
                 {[
-                  ['Discovery and proposal', 'We listen, shape the scope, and share a clear written proposal.'],
-                  ['Project kickoff', 'A 75% first payment reserves your build slot and gets work moving.'],
-                  ['Build and review', 'You see progress in weekly demos and give feedback along the way.'],
-                  ['Launch and handover', 'We train your team, launch with care, and the final 25% is due at handover.'],
+                  ['Discovery and proposal', 'We review your needs, define the scope, and share a clear written proposal.'],
+                  ['Project kickoff', 'A 75% first payment confirms the project and allows work to begin.'],
+                  ['Build and review', 'You review progress through demos and feedback at agreed milestones.'],
+                  ['Launch and handover', 'We train your team, launch the solution, and the final 25% is due at handover.'],
                 ].map(([title, text], index) => (
                   <li key={title} className="flex gap-3">
                     <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-50 font-mono text-[10px] font-bold text-brand-700">{index + 1}</span>
@@ -129,16 +129,16 @@ export function Pricing() {
               </ol>
             </div>
           </Reveal>
-          <Reveal delay={100}>
+                    <Reveal delay={100}>
             <div className="flex h-full flex-col justify-center rounded-3xl bg-navy-950 p-8 text-white">
               <span className="eyebrow text-brand-300">Ready when you are</span>
-              <h2 className="h2 mt-3 text-white">Let us build something your customers will love.</h2>
+              <h2 className="h2 mt-3 text-white">Let us scope the right solution for your business.</h2>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/65">
-                Call us on {settings.company_phone} or {settings.company_phone_alt}. You can also reach us on WhatsApp or send a message through the contact form and we will respond with warmth and clarity.
+                Call us on {settings.company_phone} or {settings.company_phone_alt}. You can also reach us on WhatsApp or send a message through the contact form for a clear, practical response.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link to="/contact" className="btn-primary">Book a consultation <ArrowRight className="h-4 w-4" /></Link>
-                <a href={`https://wa.me/${(settings.company_whatsapp || settings.company_phone).replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="btn border border-white/15 bg-white/5 text-white hover:bg-white/10">Chat on WhatsApp</a>
+                <a href={`https://wa.me/${(settings.company_whatsapp || settings.company_phone).replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="btn border border-white/15 bg-white/5 text-white hover:bg-white/10">Chat on WhatsApp</a>
               </div>
             </div>
           </Reveal>
