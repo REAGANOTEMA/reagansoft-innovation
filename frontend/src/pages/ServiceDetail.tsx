@@ -113,7 +113,7 @@ export function ServiceDetail() {
                   Talk to us first
                 </Link>
                 <p className="mt-4 text-center text-[10.5px] leading-relaxed text-ink-faint">
-                  Every quote is itemised. No hidden fees, no surprise change requests.
+                  Every quote is itemised. No hidden fees, no surprise change requests. USD values are estimates.
                 </p>
               </div>
             </Reveal>

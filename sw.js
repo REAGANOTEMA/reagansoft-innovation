@@ -1,118 +1,68 @@
 /**
- * REAGANSOFT INNOVATION - SERVICE WORKER
- * PWA Service Worker for offline support and caching
+ * Reagansoft Innovation service worker (production-safe).
+ * - Never caches API/auth/admin responses.
+ * - Network-first for navigation.
+ * - Cache-first for static assets only.
  */
+const CACHE_NAME = 'rsi-app-v3';
+const STATIC_EXT = /\.(?:css|js|mjs|png|jpg|jpeg|webp|svg|ico|woff2?|ttf|map|webmanifest)$/i;
 
-const CACHE_NAME = 'rsi-v1';
-const ASSETS_TO_CACHE = [
-    '/',
-    '/index.php',
-    '/assets/css/premium-design.css',
-    '/assets/js/ai-robot.js',
-    '/assets/img/reagansoft-logo.jpg',
-    '/assets/img/custom-business-system.png',
-    '/assets/img/business-website.jpg',
-    '/assets/img/web-and-mobile-app-development.webp',
-    '/assets/img/iganga-nursing-school-logo.png',
-    '/assets/img/paradise-logo.png',
-    '/assets/img/Administration-system.jpg',
-    '/assets/img/salem-dominion-logo.png',
-    '/assets/img/ai-automation.jpg',
-    '/assets/img/cybersecurity-and-audit.jpg',
-    '/assets/img/system-intergration-and-payment.jpg',
-    '/assets/img/software-developer-classroom.jpg',
-    'https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap',
-    'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap',
-    'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap',
-    'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'
-];
-
-// Cache static assets
 self.addEventListener('install', (event) => {
-    event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then((cache) => cache.addAll(ASSETS_TO_CACHE))
-    );
-    self.skipWaiting();
+  self.skipWaiting();
 });
 
-// Delete old caches
 self.addEventListener('activate', (event) => {
-    event.waitUntil(
-        caches.keys().then((cacheNames) => {
-            return Promise.all(
-                cacheNames.map((cacheName) => {
-                    if (cacheName !== CACHE_NAME) {
-                        return caches.delete(cacheName);
-                    }
-                })
-            );
-        })
-    );
-    self.clients.claim();
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 
-// Serve from cache when offline
 self.addEventListener('fetch', (event) => {
-    // Don't cache API requests
-    if (event.request.url.includes('/api/') || 
-        event.request.url.includes('/admin/') ||
-        event.request.url.includes('/client/') ||
-        event.request.method !== 'GET') {
-        return;
-    }
-    
-    // Try network first, then cache
-    event.respondWith(
-        fetch(event.request)
-            .then((response) => {
-                const responseClone = response.clone();
-                caches.open(CACHE_NAME)
-                    .then((cache) => {
-                        cache.put(event.request, responseClone);
-                    });
-                return response;
-            })
-            .catch(() => {
-                return caches.match(event.request)
-                    .then((response) => {
-                        return response || caches.match('/offline.php');
-                    });
-            })
-    );
-});
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
 
-// Background sync for form submissions
-self.addEventListener('sync', (event) => {
-    if (event.tag === 'submit-form') {
-        event.waitUntil(
-            // Handle form submission sync
-            Promise.resolve()
-        );
-    }
-});
+  const path = url.pathname;
+  const isApi = path.includes('/api/') || path.includes('/admin/') || path.includes('/client/') || path.includes('/portal/') || path.includes('/console/');
+  if (isApi) return; // never cache private/dynamic API responses
 
-// Push notifications
-self.addEventListener('push', (event) => {
-    const data = event.data?.json();
-    
-    if (data) {
-        self.registration.showNotification(data.title, {
-            body: data.body,
-            icon: '/assets/icons/android-chrome-192x192.png',
-            data: data.url,
-            badge: '/assets/icons/badge-72x72.png'
-        });
-    }
-});
+  // Navigation: network-first, fallback to cached shell or offline page.
+  if (req.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(req);
+        const cache = await caches.open(CACHE_NAME);
+        cache.put(req, fresh.clone());
+        return fresh;
+      } catch (_) {
+        const cached = await caches.match(req);
+        if (cached) return cached;
+        const shell = await caches.match('./index.php') || await caches.match('./');
+        if (shell) return shell;
+        return new Response('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline</title></head><body style="font-family:system-ui;padding:2rem;line-height:1.5"><h2>You are offline</h2><p>Reagansoft Innovation could not reach the network. Please reconnect and try again.</p></body></html>', { headers: { 'Content-Type': 'text/html; charset=utf-8' }, status: 503 });
+      }
+    })());
+    return;
+  }
 
-// Handle notification click
-self.addEventListener('notificationclick', (event) => {
-    event.notification.close();
-    
-    if (event.notification.data) {
-        clients.openWindow(event.notification.data);
-    } else {
-        clients.openWindow('/');
-    }
+  // Static assets: cache-first.
+  if (STATIC_EXT.test(path)) {
+    event.respondWith((async () => {
+      const cached = await caches.match(req);
+      if (cached) return cached;
+      try {
+        const fresh = await fetch(req);
+        if (fresh && fresh.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          cache.put(req, fresh.clone());
+        }
+        return fresh;
+      } catch (_) {
+        return cached || Response.error();
+      }
+    })());
+  }
 });
