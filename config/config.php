@@ -191,6 +191,7 @@ function rsi_base_path(): string {
 define('APP_NAME', 'Reagansoft Innovation Limited');
 define('APP_SHORT', 'RSI');
 define('APP_URL', rtrim(rsi_env('RSI_APP_URL') ?: rsi_request_scheme() . '://' . rsi_request_host() . rsi_base_path(), '/'));
+define('SITE_URL', APP_URL);
 define('APP_CANONICAL_ORIGIN', 'https://reagansoftinnovation.com');
 define('APP_FOUNDER', 'Reagan Otema');
 define('APP_LOCATION', 'Jinja, Uganda');
@@ -487,3 +488,4 @@ require_once __DIR__ . '/../inc/functions.php';
 // page that can take money, checkout.php, client/project.php and
 // client/billing.php.
 require_once __DIR__ . '/../inc/billing.php';
+require_once __DIR__ . '/../inc/layout.php';

@@ -5,12 +5,12 @@ require_once __DIR__ . '/../config/config.php';
 try {
     $pdo = db();
     $pdo->query('SELECT 1')->fetchColumn();
-    echo "Database connection: OK\\n";
+    echo "Database connection: OK\n";
     foreach (['users', 'settings', 'activity_logs'] as $table) {
         $pdo->query("SELECT 1 FROM `$table` LIMIT 1");
-        echo "Required table $table: OK\\n";
+        echo "Required table $table: OK\n";
     }
 } catch (Throwable $e) {
-    fwrite(STDERR, "Database or required table check failed. Verify hosting settings and schema privately.\\n");
+    fwrite(STDERR, "Database or required table check failed. Verify hosting settings and schema privately.\n");
     exit(1);
 }

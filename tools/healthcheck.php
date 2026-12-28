@@ -49,7 +49,7 @@ try {
     $result['primary_database'] = $pdo->query('SELECT DATABASE()')->fetchColumn();
     $tables = $pdo->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
     $result['primary_table_count'] = count($tables);
-    $required = ['users','settings','services','projects','project_requests','invoices','payments','messages','notifications','activity_logs','contact_messages','quotations'];
+    $required = ['users','settings','services','projects','project_tasks','project_messages','project_files','quotations','quotation_items','invoices','invoice_items','payments','expenses','notifications','activity_logs','contact_messages','newsletter_subscribers'];
     $result['missing_required_tables'] = array_values(array_diff($required, $tables));
 } catch (Throwable $e) {
     $result['primary_connection'] = 'failed';

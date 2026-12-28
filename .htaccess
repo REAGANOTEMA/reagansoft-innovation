@@ -12,6 +12,8 @@ AddType font/woff2 .woff2
 AddType font/woff .woff
 AddType video/mp4 .mp4
 AddType video/webm .webm
+AddType application/javascript .js .mjs
+AddType text/css .css
 
 # Never serve source, database dumps, logs or editor debris. robots.txt is
 # deliberately not listed here: it must stay readable for crawlers.

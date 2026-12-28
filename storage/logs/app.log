@@ -680,3 +680,129 @@ Stack trace:
   IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
 [2026-12-28 12:17:49] settings() fallback: The database is temporarily unavailable.
   IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 16:18:06] Database connection unavailable. PDO connection failed (exception=PDOException, code=1044). Verify RSI_DB_HOST, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 16:18:30] Database connection unavailable. PDO connection failed (exception=PDOException, code=1044). Verify RSI_DB_HOST, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/services/artificial-intelligence-software-and-automation
+[2026-12-28 16:18:35] Database connection unavailable. PDO connection failed (exception=PDOException, code=1044). Verify RSI_DB_HOST, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/portfolio
+[2026-12-28 16:18:45] Database connection unavailable. PDO connection failed (exception=PDOException, code=1044). Verify RSI_DB_HOST, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/login
+[2026-12-28 16:18:45] audit() failed: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/login
+[2026-12-28 17:02:27] Database connection unavailable. PDO connection failed (exception=PDOException, code=1044). Verify RSI_DB_HOST, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP:   URI: 
+[2026-12-28 17:07:37] Database connection unavailable. PDO connection failed (exception=PDOException, code=1044). Verify RSI_DB_HOST, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 17:09:08] Database connection unavailable. PDO connection failed (exception=PDOException, code=1044). Verify RSI_DB_HOST, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/services/artificial-intelligence-software-and-automation
+[2026-12-28 17:10:54] Database connection unavailable. PDO connection failed (exception=RuntimeException, code=0). Verify RSI_DB_HOST, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 17:13:25] Database connection unavailable. PDO connection failed (exception=RuntimeException, code=0). Verify RSI_DB_HOST, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 17:13:50] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\audit.php:39
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/audit.php
+[2026-12-28 17:13:51] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\clients.php:53
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/clients.php
+[2026-12-28 17:13:51] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\files.php:68
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/files.php
+[2026-12-28 17:13:51] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\index.php:42
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/index.php
+[2026-12-28 17:13:51] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\invoices.php:118
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/invoices.php
+[2026-12-28 17:13:51] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\messages.php:65
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/messages.php
+[2026-12-28 17:13:51] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\project.php:351
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/project.php?id=1
+[2026-12-28 17:13:51] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\projects.php:51
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/projects.php
+[2026-12-28 17:13:51] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\quotations.php:61
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/quotations.php
+[2026-12-28 17:13:51] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\reports.php:47
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/reports.php
+[2026-12-28 17:13:52] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\requests.php:16
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/requests.php
+[2026-12-28 17:13:52] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\services.php:80
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/services.php
+[2026-12-28 17:13:52] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\settings.php:88
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/settings.php
+[2026-12-28 17:13:52] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\tasks.php:91
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/tasks.php
+[2026-12-28 17:13:52] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\users.php:68
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/users.php
+[2026-12-28 17:13:52] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\client\billing.php:69
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /client/billing.php
+[2026-12-28 17:13:52] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\client\files.php:16
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /client/files.php
+[2026-12-28 17:13:52] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\client\index.php:32
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /client/index.php
+[2026-12-28 17:13:52] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\client\messages.php:17
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /client/messages.php
+[2026-12-28 17:13:52] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\client\notifications.php:31
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /client/notifications.php
+[2026-12-28 17:13:52] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\client\profile.php:97
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /client/profile.php
+[2026-12-28 17:13:52] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\client\project.php:142
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /client/project.php?id=1
+[2026-12-28 17:13:52] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\client\projects.php:45
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /client/projects.php
+[2026-12-28 17:13:52] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\client\request.php:99
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /client/request.php
+[2026-12-28 17:14:03] Error: Call to undefined function dashboard_head() in C:\xampp\htdocs\reagansoft-innovation\admin\index.php:42
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /admin/index.php
+[2026-12-28 17:16:54] Database connection unavailable. PDO connection failed (exception=RuntimeException, code=0). Verify RSI_DB_HOST, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 17:17:56] Error: Undefined constant "SITE_URL" in C:\xampp\htdocs\reagansoft-innovation\services.php:174
+Stack trace:
+#0 {main}
+  IP: 127.0.0.1  URI: /services.php
