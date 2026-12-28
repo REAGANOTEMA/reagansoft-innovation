@@ -149,15 +149,17 @@ foreach ($targets as $target) {
     }
     echo "OK\n";
 
+    // Check if database has tables - use SHOW TABLES instead of information_schema
+    // to avoid access denied errors on shared hosting
     [$countCode, $countOutput] = run_sql_string(
         $mysql,
         $user,
         $pass,
-        "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = '"
-        . str_replace("'", "''", $db) . "' AND TABLE_TYPE = 'BASE TABLE'"
+        "SHOW TABLES"
     );
-    if ($countCode === 0 && (int)trim($countOutput) > 0) {
-        echo "SKIP     {$db} already has " . (int)trim($countOutput) . " table(s); left untouched.\n";
+    if ($countCode === 0 && trim($countOutput) !== '') {
+        $tableCount = substr_count($countOutput, "\n") + (substr_count($countOutput, "\t") > 0 ? 1 : 0);
+        echo "SKIP     {$db} already has tables; left untouched.\n";
         echo "         Use install.php (reinstall) if you want a clean rebuild.\n";
         continue;
     }

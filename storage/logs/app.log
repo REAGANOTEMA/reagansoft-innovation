@@ -148,3 +148,139 @@ Stack trace:
 #3 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(20): require_once('C:\\xampp\\htdocs...')
 #4 {main}
   IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-27 23:05:18] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-27 23:05:18] settings() fallback: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-27 23:05:18] Error: Undefined constant "GOOGLE_ANALYTICS_ID" in C:\xampp\htdocs\reagansoft-innovation\inc\layout.php:133
+Stack trace:
+#0 C:\xampp\htdocs\reagansoft-innovation\inc\functions.php(1038): require_once()
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(473): require_once('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(11): require_once('C:\\xampp\\htdocs...')
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(20): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-27 23:05:18] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-27 23:05:18] settings() fallback: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-27 23:05:18] Error: Undefined constant "GOOGLE_ANALYTICS_ID" in C:\xampp\htdocs\reagansoft-innovation\inc\layout.php:133
+Stack trace:
+#0 C:\xampp\htdocs\reagansoft-innovation\inc\functions.php(1038): require_once()
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(473): require_once('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(11): require_once('C:\\xampp\\htdocs...')
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(20): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-27 23:10:27] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-27 23:10:27] settings() fallback: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-27 23:10:27] Error: Undefined constant "GOOGLE_ANALYTICS_ID" in C:\xampp\htdocs\reagansoft-innovation\inc\layout.php:133
+Stack trace:
+#0 C:\xampp\htdocs\reagansoft-innovation\inc\functions.php(1038): require_once()
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(473): require_once('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(11): require_once('C:\\xampp\\htdocs...')
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(20): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-27 23:10:27] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-27 23:10:27] settings() fallback: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-27 23:10:27] Error: Undefined constant "GOOGLE_ANALYTICS_ID" in C:\xampp\htdocs\reagansoft-innovation\inc\layout.php:133
+Stack trace:
+#0 C:\xampp\htdocs\reagansoft-innovation\inc\functions.php(1038): require_once()
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(473): require_once('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(11): require_once('C:\\xampp\\htdocs...')
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(20): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-27 23:12:56] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-27 23:12:56] settings() fallback: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-27 23:12:56] Error: Undefined constant "GOOGLE_ANALYTICS_ID" in C:\xampp\htdocs\reagansoft-innovation\inc\layout.php:133
+Stack trace:
+#0 C:\xampp\htdocs\reagansoft-innovation\inc\functions.php(1038): require_once()
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(473): require_once('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(11): require_once('C:\\xampp\\htdocs...')
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(20): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-27 23:12:56] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-27 23:12:56] settings() fallback: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-27 23:12:56] Error: Undefined constant "GOOGLE_ANALYTICS_ID" in C:\xampp\htdocs\reagansoft-innovation\inc\layout.php:133
+Stack trace:
+#0 C:\xampp\htdocs\reagansoft-innovation\inc\functions.php(1038): require_once()
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(473): require_once('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(11): require_once('C:\\xampp\\htdocs...')
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(20): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-27 23:16:04] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP:   URI: 
+[2026-12-27 23:16:04] settings() fallback: The database is temporarily unavailable.
+  IP:   URI: 
+[2026-12-27 23:17:16] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-27 23:17:16] settings() fallback: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-27 23:17:16] Error: Undefined constant "GOOGLE_ANALYTICS_ID" in C:\xampp\htdocs\reagansoft-innovation\inc\layout.php:133
+Stack trace:
+#0 C:\xampp\htdocs\reagansoft-innovation\inc\functions.php(1038): require_once()
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(473): require_once('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(11): require_once('C:\\xampp\\htdocs...')
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(20): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-27 23:17:16] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-27 23:17:16] settings() fallback: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-27 23:17:16] Error: Undefined constant "GOOGLE_ANALYTICS_ID" in C:\xampp\htdocs\reagansoft-innovation\inc\layout.php:133
+Stack trace:
+#0 C:\xampp\htdocs\reagansoft-innovation\inc\functions.php(1038): require_once()
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(473): require_once('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(11): require_once('C:\\xampp\\htdocs...')
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(20): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-28 07:41:06] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 07:41:06] settings() fallback: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 07:41:06] Error: Undefined constant "GOOGLE_ANALYTICS_ID" in C:\xampp\htdocs\reagansoft-innovation\inc\layout.php:133
+Stack trace:
+#0 C:\xampp\htdocs\reagansoft-innovation\inc\functions.php(1038): require_once()
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(473): require_once('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(11): require_once('C:\\xampp\\htdocs...')
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(20): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 07:41:10] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-28 07:41:10] settings() fallback: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-28 07:41:10] Error: Undefined constant "GOOGLE_ANALYTICS_ID" in C:\xampp\htdocs\reagansoft-innovation\inc\layout.php:133
+Stack trace:
+#0 C:\xampp\htdocs\reagansoft-innovation\inc\functions.php(1038): require_once()
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(473): require_once('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(11): require_once('C:\\xampp\\htdocs...')
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(20): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/session
+[2026-12-28 07:41:25] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/services/mobile-application-development
+[2026-12-28 07:41:25] settings() fallback: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/services/mobile-application-development
+[2026-12-28 07:41:25] Error: Undefined constant "GOOGLE_ANALYTICS_ID" in C:\xampp\htdocs\reagansoft-innovation\inc\layout.php:133
+Stack trace:
+#0 C:\xampp\htdocs\reagansoft-innovation\inc\functions.php(1038): require_once()
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(473): require_once('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(11): require_once('C:\\xampp\\htdocs...')
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(20): require_once('C:\\xampp\\htdocs...')
+#4 {main}
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/services/mobile-application-development

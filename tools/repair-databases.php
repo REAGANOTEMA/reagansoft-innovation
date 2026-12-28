@@ -65,9 +65,17 @@ function connect(string $db, string $user, string $pass): PDO
 
 function table_exists(PDO $pdo, string $db, string $table): bool
 {
-    $st = $pdo->prepare('SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ?');
-    $st->execute([$db, $table]);
-    return (int)$st->fetchColumn() > 0;
+    // Use SHOW TABLES instead of information_schema to avoid access denied errors
+    // on shared hosting where users don't have information_schema permissions
+    try {
+        $st = $pdo->prepare('SHOW TABLES FROM `' . $db . '` LIKE ?');
+        $st->execute([$table]);
+        return $st->fetchColumn() !== false;
+    } catch (Throwable $e) {
+        // Fallback: try with the table name directly
+        $rows = $pdo->query('SHOW TABLES FROM `' . $db . '`')->fetchAll(PDO::FETCH_COLUMN);
+        return in_array($table, $rows, true);
+    }
 }
 
 function columns(PDO $pdo, string $table): array
@@ -216,12 +224,15 @@ foreach ($targets as $target) {
             }
         }
 
-        $fk = $pdo->prepare(
-            "SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS
-             WHERE CONSTRAINT_SCHEMA = ? AND TABLE_NAME = 'activity_logs' AND CONSTRAINT_TYPE = 'FOREIGN KEY'"
-        );
-        $fk->execute([$db]);
-        $hasFk = (int)$fk->fetchColumn() > 0;
+        // Check for foreign key - use SHOW CREATE TABLE which doesn't require information_schema access
+        try {
+            $fk = $pdo->query("SHOW CREATE TABLE `activity_logs`");
+            $create = $fk->fetchColumn(1);
+            $hasFk = str_contains($create, 'FOREIGN KEY') || str_contains($create, 'CONSTRAINT');
+        } catch (Throwable $e) {
+            // Fallback: assume no foreign key if we can't check
+            $hasFk = false;
+        }
         $usersExists = table_exists($pdo, $db, 'users');
 
         if (!$hasFk && $usersExists) {

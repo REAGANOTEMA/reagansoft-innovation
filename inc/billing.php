@@ -92,21 +92,20 @@ function billing_schema_ready(): bool
         $st->execute(array_merge(['users'], $columns));
         $ready = count($st->fetchAll(PDO::FETCH_COLUMN)) === count($columns);
     } catch (Throwable $e) {
-        // Some shared hosts refuse information_schema outright. Fall
-        // back to asking for the columns by name, one query each. Slower
-        // but it is the only question those hosts allow.
-        $found = 0;
+        // Some shared hosts refuse information_schema outright.
+        // Fall back to using SHOW COLUMNS which doesn't require special permissions
         try {
+            $st = db()->query('SHOW COLUMNS FROM `users`');
+            $existingColumns = $st->fetchAll(PDO::FETCH_COLUMN);
+            $ready = true;
             foreach ($columns as $col) {
-                $q = db()->prepare(
-                    'SELECT COUNT(*) FROM information_schema.COLUMNS
-                      WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?'
-                );
-                $q->execute(['users', $col]);
-                $found += (int)$q->fetchColumn();
+                if (!in_array($col, $existingColumns, true)) {
+                    $ready = false;
+                    break;
+                }
             }
-            $ready = $found === count($columns);
         } catch (Throwable $e2) {
+            // If SHOW COLUMNS also fails, assume columns don't exist
             $ready = false;
         }
     }
