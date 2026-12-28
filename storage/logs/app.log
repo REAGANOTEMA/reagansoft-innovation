@@ -624,3 +624,27 @@ Stack trace:
   IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
 [2026-12-28 09:26:09] settings() fallback: The database is temporarily unavailable.
   IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 11:16:03] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 11:16:03] Public site data fallback activated: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 11:16:03] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 11:16:03] settings() fallback: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 11:23:56] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 11:23:56] Public site data fallback activated: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 11:23:56] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 11:23:56] settings() fallback: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 11:27:03] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 11:27:03] Public site data fallback activated: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 11:27:03] Database connection unavailable; check private hosting configuration and MySQL service.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-28 11:27:03] settings() fallback: The database is temporarily unavailable.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site

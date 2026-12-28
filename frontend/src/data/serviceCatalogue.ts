@@ -234,8 +234,8 @@ export const SERVICE_CATALOGUE: CatalogueService[] = [
   },
   {
     number: '07',
-    slug: 'business-erp-and-automation',
-    name: 'Business ERP and Automation',
+    slug: 'receipt-billing',
+    name: 'Receipt name: 'Business ERP and Automation', Billing Automation',
     short: 'ERP & automation',
     eyebrow: 'One clear operation',
     icon: 'cpu',

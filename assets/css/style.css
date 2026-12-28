@@ -559,6 +559,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .icon-btn:focus-vi
 .studio-body .lead { margin-bottom: 4px; }
 .studio-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
+/* Studio responsive - stack on mobile */
+@media (max-width: 900px) {
+  .studio { grid-template-columns: 1fr; gap: 32px; }
+  .studio-frame { aspect-ratio: 16 / 9; }
+}
+
+@media (max-width: 640px) {
+  .studio { gap: 24px; }
+  .studio-actions { flex-direction: column; }
+  .studio-actions .btn { width: 100%; }
+}
+
 /* Six promises read better as a 3 x 2 block than as 4 + 2 orphans. */
 .steps.six { grid-template-columns: repeat(3, 1fr); }
 .steps.six .step { display: flex; flex-direction: column; }
