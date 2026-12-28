@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 28, 2026 at 01:39 PM
+-- Generation Time: Dec 28, 2026 at 08:30 AM
 -- Server version: 10.11.20-MariaDB
 -- PHP Version: 8.4.29
 
@@ -479,9 +479,7 @@ INSERT INTO `services` (`id`, `name`, `slug`, `description`, `price_min`, `price
 (11, 'Digital Books & Publications', 'digital-books', 'Professional layout and cover design, editing and ebook formats so your books look great in print and on Kindle, tablets and phones.', 1000000.00, NULL, 'UGX', 'starting_from', 'Ebooks and print ready books', 'Book layout and cover design\r\nEbook formats for common readers\r\nPrint ready file delivery\r\nEditing and proofreading\r\nTables, charts and diagrams\r\nProfessional illustration support', 14, 'book', 'active', 11, '2026-10-31 07:13:45'),
 (12, 'Chatbots & Smart Automation', 'chat-automation', 'Business chatbots and smart automation that answer customer questions, capture leads and handle routine tasks automatically, day and night.', 5000000.00, 15000000.00, 'UGX', 'range', 'Chatbots & business automation', 'Business chatbot built into your site\r\nAutomated replies and FAQs\r\nLead capture and handover\r\nWorkflow automation\r\nSMS and WhatsApp integration\r\nTraining and handover', 21, 'chat', 'active', 12, '2026-10-31 07:13:45'),
 (13, 'System Integration & Payments', 'system-integration', 'Connecting your systems, websites and apps: mobile money and bank payment links, SMS services, APIs and data exchange between the tools you already use.', 3000000.00, 15000000.00, 'UGX', 'range', 'Payments, SMS, APIs & system links', 'Mobile money & bank payment links\r\nSMS notification services\r\nAPI connections between systems\r\nData import and export\r\nSystem to system linking\r\nTesting and security review', 14, 'link', 'active', 13, '2026-10-31 07:13:45'),
-(14, 'Cybersecurity & Audits', 'cybersecurity', 'Security audits, vulnerability fixes, backups and data protection so your website and systems stay safe from attacks and data loss.', 1000000.00, NULL, 'UGX', 'starting_from', 'Security audits & protection', 'Full security audit of your systems\r\nVulnerability and patch fixes\r\nBackup and recovery setup\r\nUser access and permission review\r\nThreat and activity monitoring\r\nSecurity handover guide', 7, 'lock', 'active', 14, '2026-10-31 07:13:45'),
-(59, 'Lost Phone Tracking Solutions', 'lost-phone-tracking-solutions', 'Responsible mobile device tracking and remote security tools for individuals, families and organisations that need to locate or protect a lost phone. Tracking is configured only for devices owned by the requester or explicitly authorised for management.', 0.00, NULL, 'UGX', 'contact_for_quote', 'Scoped around authorised device setup, platform tooling and recovery requirements', 'Approved device tracking setup for Android and iOS\nRemote lock, device marking and recovery guidance\nAccount security review after a device loss\nOrganisation device register and authorised management policies\nPrivacy-first consent and ownership safeguards\nStaff guidance and recovery documentation', NULL, 'smartphone', 'active', 15, '2026-12-28 10:37:45'),
-(60, 'Developer Training and Software Development Education', 'developer-training-and-software-development-education', 'Hands-on training and mentoring that give teams the confidence to use, maintain and extend the software they work with. Workshops cover modern web development, databases, secure coding, AI tools and practical engineering habits.', 1000000.00, NULL, 'UGX', 'starting_from', 'Workshops and mentoring, tailored to group size and goals', 'Hands-on end user and administrator workshops\nModern web, database and software engineering practice\nSecure coding, code review and testing habits\nPractical AI tools for business and development teams\nCustom learning plans, documentation and recorded walkthroughs\nFollow-up mentoring and certificates of participation', NULL, 'book-open', 'active', 16, '2026-12-28 10:37:45');
+(14, 'Cybersecurity & Audits', 'cybersecurity', 'Security audits, vulnerability fixes, backups and data protection so your website and systems stay safe from attacks and data loss.', 1000000.00, NULL, 'UGX', 'starting_from', 'Security audits & protection', 'Full security audit of your systems\r\nVulnerability and patch fixes\r\nBackup and recovery setup\r\nUser access and permission review\r\nThreat and activity monitoring\r\nSecurity handover guide', 7, 'lock', 'active', 14, '2026-10-31 07:13:45');
 
 -- --------------------------------------------------------
 
@@ -841,7 +839,7 @@ ALTER TABLE `quotation_items`
 -- AUTO_INCREMENT for table `services`
 --
 ALTER TABLE `services`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=59;
 
 --
 -- AUTO_INCREMENT for table `settings`

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 28, 2026 at 01:39 PM
+-- Generation Time: Dec 28, 2026 at 08:30 AM
 -- Server version: 10.11.20-MariaDB
 -- PHP Version: 8.4.29
 
@@ -146,9 +146,7 @@ INSERT INTO `activity_logs` (`id`, `user_id`, `action`, `entity_type`, `entity_i
 (101, NULL, 'login_failed', 'auth', NULL, 'Failed sign-in for admin@reagansoft.com', '102.80.2.249', '2026-12-27 06:08:45'),
 (102, NULL, 'login_failed', 'auth', NULL, 'Failed sign-in for admin@reagansoft.com', '102.80.2.249', '2026-12-27 06:08:53'),
 (103, 1, 'login', 'users', 1, 'Signed in as admin', '102.80.2.249', '2026-12-27 06:09:02'),
-(104, 1, 'logout', 'users', 1, 'Signed out', '102.80.2.249', '2026-12-27 06:09:38'),
-(105, 1, 'login', 'users', 1, 'Signed in as admin', '102.86.26.102', '2026-12-28 05:44:42'),
-(106, 1, 'logout', 'users', 1, 'Signed out', '102.86.26.102', '2026-12-28 05:45:04');
+(104, 1, 'logout', 'users', 1, 'Signed out', '102.80.2.249', '2026-12-27 06:09:38');
 
 -- --------------------------------------------------------
 
@@ -344,11 +342,10 @@ INSERT INTO `notifications` (`id`, `user_id`, `title`, `message`, `type`, `is_re
 (19, 59, 'Project created', 'Project RSI-2026-00008 has been created for you.', 'project', 0, 49, '2026-11-28 06:21:53'),
 (20, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 1, NULL, '2026-12-06 18:26:58'),
 (21, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 1, NULL, '2026-12-07 16:07:23'),
-(22, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 1, NULL, '2026-12-12 03:30:06'),
-(23, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 1, NULL, '2026-12-14 04:29:47'),
-(24, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 1, NULL, '2026-12-15 04:07:41'),
-(25, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 1, NULL, '2026-12-27 05:31:30'),
-(26, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 1, NULL, '2026-12-28 05:44:42');
+(22, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 0, NULL, '2026-12-12 03:30:06'),
+(23, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 0, NULL, '2026-12-14 04:29:47'),
+(24, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 0, NULL, '2026-12-15 04:07:41'),
+(25, 1, 'Welcome back', 'You have signed in to your portal.', 'info', 0, NULL, '2026-12-27 05:31:30');
 
 -- --------------------------------------------------------
 
@@ -607,9 +604,7 @@ INSERT INTO `services` (`id`, `name`, `slug`, `description`, `price_min`, `price
 (11, 'Digital Books & Publications', 'digital-books', 'Professional layout and cover design, editing and ebook formats so your books look great in print and on Kindle, tablets and phones.', 1200000.00, NULL, 'UGX', 'starting_from', 'Print & ebook production', 'Book layout and cover design\r\nEbook formats for common readers\r\nPrint ready file delivery\r\nEditing and proofreading\r\nTables, charts and diagrams\r\nProfessional illustration support', 14, 'book', 'active', 11, '2026-10-31 07:13:45'),
 (12, 'Chatbots & Smart Automation', 'chat-automation', 'Business chatbots and smart automation that answer customer questions, capture leads and handle routine tasks automatically, day and night.', 6000000.00, 16000000.00, 'UGX', 'range', 'Conversational automation', 'Business chatbot built into your site\r\nAutomated replies and FAQs\r\nLead capture and handover\r\nWorkflow automation\r\nSMS and WhatsApp integration\r\nTraining and handover', 21, 'chat', 'active', 12, '2026-10-31 07:13:45'),
 (13, 'System Integration & Payments', 'system-integration', 'Connecting your systems, websites and apps: mobile money and bank payment links, SMS services, APIs and data exchange between the tools you already use.', 4000000.00, 18000000.00, 'UGX', 'range', 'APIs, payments & data links', 'Mobile money & bank payment links\r\nSMS notification services\r\nAPI connections between systems\r\nData import and export\r\nSystem to system linking\r\nTesting and security review', 14, 'link', 'active', 13, '2026-10-31 07:13:45'),
-(14, 'Cybersecurity & Audits', 'cybersecurity', 'Security audits, vulnerability fixes, backups and data protection so your website and systems stay safe from attacks and data loss.', 1400000.00, NULL, 'UGX', 'starting_from', 'Audits & hardening', 'Full security audit of your systems\r\nVulnerability and patch fixes\r\nBackup and recovery setup\r\nUser access and permission review\r\nThreat and activity monitoring\r\nSecurity handover guide', 7, 'lock', 'active', 14, '2026-10-31 07:13:45'),
-(59, 'Lost Phone Tracking Solutions', 'lost-phone-tracking-solutions', 'Responsible mobile device tracking and remote security tools for individuals, families and organisations that need to locate or protect a lost phone. Tracking is configured only for devices owned by the requester or explicitly authorised for management.', 0.00, NULL, 'UGX', 'contact_for_quote', 'Scoped around authorised device setup, platform tooling and recovery requirements', 'Approved device tracking setup for Android and iOS\nRemote lock, device marking and recovery guidance\nAccount security review after a device loss\nOrganisation device register and authorised management policies\nPrivacy-first consent and ownership safeguards\nStaff guidance and recovery documentation', NULL, 'smartphone', 'active', 15, '2026-12-28 10:37:34'),
-(60, 'Developer Training and Software Development Education', 'developer-training-and-software-development-education', 'Hands-on training and mentoring that give teams the confidence to use, maintain and extend the software they work with. Workshops cover modern web development, databases, secure coding, AI tools and practical engineering habits.', 1000000.00, NULL, 'UGX', 'starting_from', 'Workshops and mentoring, tailored to group size and goals', 'Hands-on end user and administrator workshops\nModern web, database and software engineering practice\nSecure coding, code review and testing habits\nPractical AI tools for business and development teams\nCustom learning plans, documentation and recorded walkthroughs\nFollow-up mentoring and certificates of participation', NULL, 'book-open', 'active', 16, '2026-12-28 10:37:34');
+(14, 'Cybersecurity & Audits', 'cybersecurity', 'Security audits, vulnerability fixes, backups and data protection so your website and systems stay safe from attacks and data loss.', 1400000.00, NULL, 'UGX', 'starting_from', 'Audits & hardening', 'Full security audit of your systems\r\nVulnerability and patch fixes\r\nBackup and recovery setup\r\nUser access and permission review\r\nThreat and activity monitoring\r\nSecurity handover guide', 7, 'lock', 'active', 14, '2026-10-31 07:13:45');
 
 -- --------------------------------------------------------
 
@@ -695,7 +690,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `full_name`, `email`, `phone`, `password_hash`, `role`, `company`, `address`, `avatar`, `payer_type`, `tax_id`, `national_id`, `country`, `city`, `billing_terms_at`, `active`, `failed_logins`, `locked_until`, `last_login_at`, `created_at`, `updated_at`) VALUES
-(1, 'Reagan Otema', 'admin@reagansoft.com', '+256730314979', '$2y$10$tMnC5w2GX.0oZO.uSfCj0OmXD/hFciZbBmarhVzW2gVVHsDrSdMoC', 'admin', 'Reagansoft Innovation Limited', 'Jinja, Uganda', 'avatars/2026/018b503f4c80117fd8ac6f0c80ef1f69.png', 'business', '1042214553', 'CM9801910356YD', 'Uganda', 'Jinja', NULL, 1, 0, NULL, '2026-12-28 08:44:42', '2026-10-31 07:13:45', '2026-12-28 05:44:42'),
+(1, 'Reagan Otema', 'admin@reagansoft.com', '+256730314979', '$2y$10$tMnC5w2GX.0oZO.uSfCj0OmXD/hFciZbBmarhVzW2gVVHsDrSdMoC', 'admin', 'Reagansoft Innovation Limited', 'Jinja, Uganda', 'avatars/2026/018b503f4c80117fd8ac6f0c80ef1f69.png', 'business', '1042214553', 'CM9801910356YD', 'Uganda', 'Jinja', NULL, 1, 0, NULL, '2026-12-27 09:09:02', '2026-10-31 07:13:45', '2026-12-27 06:09:02'),
 (2, 'Sarah Namukasa', 'staff@reagansoft.com', '+256772514889', '$2y$10$yzlD5fteOLtKy0yV4pB/HONLqntQJqYIEOI161ik7Ji0ct8QLbdGu', 'staff', NULL, NULL, NULL, 'business', NULL, NULL, 'Uganda', NULL, NULL, 1, 0, NULL, NULL, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
 (3, 'Amara Kaggwa', 'amara@kirekafarms.com', '+256702456789', '$2y$10$yzlD5fteOLtKy0yV4pB/HONLqntQJqYIEOI161ik7Ji0ct8QLbdGu', 'client', 'Kireka Farm Supplies Ltd', 'Kireka, Kampala', NULL, 'business', '1002456789', '256754321098', 'Uganda', 'Kampala', '2026-01-12 09:14:00', 1, 0, NULL, NULL, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
 (4, 'Grace Ayebare', 'grace@pearlholdings.com', '+256778987654', '$2y$10$yzlD5fteOLtKy0yV4pB/HONLqntQJqYIEOI161ik7Ji0ct8QLbdGu', 'client', 'Pearl Holdings Ltd', 'Jinja, Uganda', NULL, 'business', '1008765432', '256701234567', 'Uganda', 'Jinja', '2026-01-18 10:02:00', 1, 0, NULL, NULL, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
@@ -880,7 +875,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `activity_logs`
 --
 ALTER TABLE `activity_logs`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=107;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=105;
 
 --
 -- AUTO_INCREMENT for table `ai_conversations`
@@ -922,7 +917,7 @@ ALTER TABLE `newsletter_subscribers`
 -- AUTO_INCREMENT for table `notifications`
 --
 ALTER TABLE `notifications`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT for table `payments`
@@ -970,7 +965,7 @@ ALTER TABLE `quotation_items`
 -- AUTO_INCREMENT for table `services`
 --
 ALTER TABLE `services`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=59;
 
 --
 -- AUTO_INCREMENT for table `settings`

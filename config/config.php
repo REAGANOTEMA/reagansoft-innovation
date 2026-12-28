@@ -324,8 +324,16 @@ function db_is_connected(): bool {
 final class DatabaseUnavailable extends RuntimeException {}
 
 function db_connection_failed(Throwable $e): never {
-    // Never send connection details or HTML into JSON API responses.
-    log_error('Database connection unavailable; check private hosting configuration and MySQL service.');
+    // Keep diagnostics in the private server log only. Never return the
+    // DSN, username, password, hostname or raw PDO message to API visitors.
+    $driverAvailable = class_exists(PDO::class)
+        && in_array('mysql', PDO::getAvailableDrivers(), true);
+    $reason = !$driverAvailable
+        ? 'PDO MySQL driver is not installed/enabled on this hosting PHP runtime.'
+        : 'PDO connection failed (exception=' . get_class($e)
+            . ', code=' . (string)$e->getCode() . ').';
+    log_error('Database connection unavailable. ' . $reason
+        . ' Verify RSI_DB_HOST, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.');
     throw new DatabaseUnavailable('The database is temporarily unavailable.', 0, $e);
 }
 

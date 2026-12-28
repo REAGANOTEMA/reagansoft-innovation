@@ -419,3 +419,16 @@ Before announcing your new website, do one final check:
 ---
 
 *This deployment guide assumes you have basic web hosting knowledge. If you need more detailed help with any step, refer to the documentation files or contact your hosting provider.*
+
+
+## Production database connection (December 2026)
+
+The source archive's original private environment file identified the MySQL
+host as `localhost`, with primary user `reagansoft_system` and mirror user
+`reagansoft_website`. The production package preserves those identifiers and
+uses `reagansoft_system` as the primary application database and
+`reagansoft_website` as the mirror. Copy `.env.hosting.example` to `.env` and
+enter the existing database passwords privately. The archive intentionally
+contains no plaintext passwords. Confirm the host/user identifiers against
+your hosting control panel before deploying. Run `php tools/db-check.php`
+from the hosting account's CLI to verify connectivity and schema.
