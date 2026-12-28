@@ -262,10 +262,8 @@ body {
 
 .studio-reel .image-container img {
     width: 100%;
-    height: auto;
-    max-width: 100%;
-    display: block;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
     filter: brightness(0.5) saturate(1.1);
 }
 
@@ -470,7 +468,7 @@ body {
 
 .service-card .image {
     width: 100%;
-    min-height: 180px;
+    height: 180px;
     border-radius: var(--radius-lg);
     overflow: hidden;
     margin-bottom: 1.25rem;
@@ -479,14 +477,13 @@ body {
 
 .service-card .image img {
     width: 100%;
-    height: auto;
-    max-width: 100%;
-    display: block;
+    height: 100%;
+    object-fit: cover;
     transition: transform 0.4s ease;
 }
 
 .service-card:hover .image img {
-    transform: scale(1.02);
+    transform: scale(1.05);
 }
 
 .service-card .image::after {
@@ -624,7 +621,7 @@ body {
 
 .modal-body .modal-image {
     width: 100%;
-    min-height: 250px;
+    height: 250px;
     border-radius: var(--radius-lg);
     overflow: hidden;
     margin-bottom: 1.5rem;
@@ -632,9 +629,8 @@ body {
 
 .modal-body .modal-image img {
     width: 100%;
-    height: auto;
-    max-width: 100%;
-    display: block;
+    height: 100%;
+    object-fit: cover;
 }
 
 .modal-body .description {
@@ -1003,7 +999,7 @@ body {
     }
     
     .modal-body .modal-image {
-        min-height: 180px;
+        height: 180px;
     }
     
     .modal-body .pricing-section {
@@ -1053,7 +1049,7 @@ body {
     }
     
     .service-card .image {
-        min-height: 150px;
+        height: 150px;
     }
     
     .search-sort-container .search-box input {

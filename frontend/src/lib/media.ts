@@ -12,6 +12,7 @@ import { asset } from './env';
  */
 export const MEDIA = {
   homepageHero: 'Homepage-hero.jpg',
+  heroArchitecture: 'reagansoft-hero-architecture.webp',
   portfolioShowcase: 'Portfolio-showcase.jpg',
   administration: 'Administration-system.jpg',
   technology: 'Technology-graphics.jpg',
@@ -46,7 +47,7 @@ export const MEDIA = {
   bike: 'company-bike.jpeg',
   ceoBike: 'ceo-on-bike.jpeg',
   ceoIsrael: 'ceo-in-israel-with-his-friend.jpeg',
-  funders: 'reagansoft-staffs.jpeg',
+  funders: 'our funders-with-ceo.jpeg',
   officeVisitors: 'director-and-aliyah-and-joy-from-america-visiting-at-main-office-in-jinja.jpeg',
   founderGraduation:
     'director-in-gown-gradustion-in-idaho-usa-at-byu-university-image-with-bachelor-of-science-in-software-development.jpeg',
@@ -79,6 +80,7 @@ export type MediaKey = keyof typeof MEDIA;
 
 export const MEDIA_ALT: Record<MediaKey, string> = {
   homepageHero: 'Reagansoft Innovation engineers working in a modern technology studio',
+  heroArchitecture: 'Cinematic 3D illustration of connected cloud infrastructure, secure data systems, analytics and digital engineering',
   portfolioShowcase: 'A curated showcase of digital products delivered by Reagansoft Innovation',
   administration: 'Reagansoft administration system dashboard with live operational records',
   technology: 'Technology graphics representing the Reagansoft engineering stack and infrastructure',
@@ -112,7 +114,7 @@ export const MEDIA_ALT: Record<MediaKey, string> = {
   bike: 'The Reagansoft company motorcycle finished in the company brand colours',
   ceoBike: 'Reagansoft CEO Reagan Otema with the company Yamaha, ready for a client site visit',
   ceoIsrael: 'Reagansoft founder and CEO with a technology friend during a visit to Israel',
-  funders: 'Partners & funders - The people backing the studio, photographed with the CEO',
+  funders: 'Reagansoft funders and partners photographed together with the CEO',
   officeVisitors: 'The Reagansoft director with visiting friends from America at the main office in Jinja',
   founderGraduation:
     'Reagansoft CEO Reagan Otema in graduation gown after earning a Bachelor of Science in Software Development at Brigham Young University in Idaho, USA',
@@ -149,7 +151,7 @@ export function mediaAlt(key: MediaKey): string {
   return MEDIA_ALT[key];
 }
 
-const FULL_FRAME_FILES = new Set<string>([MEDIA.ceoBike, MEDIA.team, MEDIA.ceoIsrael, MEDIA.officeVisitors, MEDIA.bike, MEDIA.customSystem, MEDIA.businessWebsite, MEDIA.webMobileApps, MEDIA.mobileCore, MEDIA.ecommerce, MEDIA.branding, MEDIA.videoGames, MEDIA.digitalBooks, MEDIA.aiAutomation, MEDIA.aiChatbots, MEDIA.cybersecurity, MEDIA.customSystem, MEDIA.administration, MEDIA.systemIntegration, MEDIA.heroProcess, MEDIA.computerPortrait, MEDIA.languages, MEDIA.code, MEDIA.codesBanner, MEDIA.portfolioShowcase, MEDIA.homepageHero]);
+const FULL_FRAME_FILES = new Set<string>([MEDIA.ceoBike, MEDIA.team, MEDIA.ceoIsrael, MEDIA.officeVisitors, MEDIA.bike, MEDIA.customSystem, MEDIA.businessWebsite, MEDIA.webMobileApps, MEDIA.mobileCore, MEDIA.ecommerce, MEDIA.branding, MEDIA.videoGames, MEDIA.digitalBooks, MEDIA.aiAutomation, MEDIA.aiChatbots, MEDIA.cybersecurity, MEDIA.customSystem, MEDIA.administration, MEDIA.systemIntegration, MEDIA.heroProcess, MEDIA.computerPortrait, MEDIA.languages, MEDIA.code, MEDIA.codesBanner, MEDIA.portfolioShowcase, MEDIA.homepageHero, MEDIA.heroArchitecture]);
 const CONTAIN_FILES = new Set<string>([
   MEDIA.ceoBike,
   MEDIA.customSystem,
@@ -169,6 +171,7 @@ const CONTAIN_FILES = new Set<string>([
   MEDIA.finance,
   MEDIA.keyRoles,
   MEDIA.crossPlatform,
+  MEDIA.heroArchitecture,
   MEDIA.mobileCore,
   MEDIA.topDevelopers,
   MEDIA.developerServices,
@@ -211,7 +214,7 @@ export const REELS: Record<
     slide('ceoPortrait', 'Founder & CEO', 'Reagansoft founder and CEO Reagan Otema.'),
     slide('team', 'The team', 'Reagansoft team members at the Jinja studio.'),
     slide('teamFieldwork', 'On site in Mbarara', 'A Reagansoft team member at Mbarara Central Market.'),
-    slide('funders', 'Partners & funders', 'The people backing the studio, photographed with the CEO.'),
+    slide('funders', 'With our funders', 'Reagansoft CEO Reagan Otema with the company’s funders.'),
     slide('founderGraduation', 'The foundation', 'Reagan Otema at his Brigham Young University graduation.'),
     slide('officeVisitors', 'At the Jinja office', 'Reagansoft director with visiting friends at the main office.'),
   ],
@@ -266,7 +269,7 @@ export const REELS: Record<
     slide('team', 'Meet the team', 'The people who scope, build and support your project.'),
     slide('officeVisitors', 'Visit the studio', 'Come and see the team and workspace before you commit.'),
     slide('ceoBike', 'We come to you', 'Client visits and site work across Jinja and beyond.'),
-    slide('funders', 'Partners & funders', 'The people backing the studio, photographed with the CEO.'),
+    slide('funders', 'With our funders', 'Reagansoft CEO Reagan Otema with the company’s funders.'),
   ],
   faq: [
     slide('customSystem', 'Straight answers', 'Clear scope, clear pricing and a named owner.'),
@@ -283,26 +286,13 @@ export const STUDIO_REEL: StudioSlide[] = REELS.about;
  * Unique cover art for each service line.
  */
 const SERVICE_ART: Record<string, MediaKey> = {
-  'business-website': 'businessWebsite',
-  'ecommerce': 'ecommerce',
-  'business-systems': 'customSystem',
-  'software-development': 'softwareDevelopment',
-  'web-mobile-apps': 'webMobileApps',
-  'receipt-billing': 'receiptsBilling',
-  'custom-solutions': 'administration',
-  'graphic-branding': 'branding',
-  'website-maintenance': 'developerServices',
-  'video-game-development': 'videoGames',
-  'digital-books-publications': 'digitalBooks',
-  'chatbots-automation': 'aiChatbots',
-  'system-integration-payments': 'systemIntegration',
-  'cybersecurity-audits': 'cybersecurity',
   'custom-software-systems-development': 'softwareDevelopment',
   'website-design-and-development': 'businessWebsite',
   'mobile-application-development': 'webMobileApps',
   'school-management-systems': 'administration',
   'hospital-management-systems': 'customSystem',
   'hotel-management-systems': 'systemIntegration',
+  'business-erp-and-automation': 'receiptsBilling',
   'church-management-platforms': 'branding',
   'artificial-intelligence-software-and-automation': 'aiAutomation',
   'cybersecurity-solutions': 'cybersecurity',
@@ -311,6 +301,20 @@ const SERVICE_ART: Record<string, MediaKey> = {
   'custom-software-development': 'softwareDevelopment',
   'web-and-ecommerce-platforms': 'ecommerce',
   'mobile-app-development': 'webMobileApps',
+  'business-systems': 'customSystem',
+  'chat-automation': 'aiAutomation',
+  'business-website': 'businessWebsite',
+  'web-mobile-apps': 'webMobileApps',
+  'receipt-billing': 'receiptsBilling',
+  'cybersecurity': 'cybersecurity',
+  'system-integration': 'systemIntegration',
+  'branding': 'branding',
+  'software-dev': 'softwareDevelopment',
+  'custom-solutions': 'customSystem',
+  'ecommerce': 'ecommerce',
+  'maintenance': 'workspace',
+  'video-games': 'videoGames',
+  'digital-books': 'digitalBooks',
   'ai-automation-and-autonomous-agents': 'aiAutomation',
   'business-robotics-engineering': 'technology',
   'ai-chatbots-and-virtual-assistants': 'aiChatbots',
@@ -346,19 +350,19 @@ export interface CapabilityTile {
 }
 
 export const CAPABILITY_GALLERY: CapabilityTile[] = [
-  { key: 'businessWebsite', label: 'Web', title: 'Business websites', to: '/services' },
-  { key: 'customSystem', label: 'Systems', title: 'Custom business systems', to: '/services' },
-  { key: 'webMobileApps', label: 'Apps', title: 'Mobile applications', to: '/services' },
-  { key: 'administration', label: 'Operations', title: 'School & hospital systems', to: '/services' },
-  { key: 'aiAutomation', label: 'Automation', title: 'AI & workflow automation', to: '/services' },
-  { key: 'aiChatbots', label: 'Assistants', title: 'AI chat assistants', to: '/services' },
-  { key: 'receiptsBilling', label: 'Billing', title: 'ERP & billing automation', to: '/services' },
-  { key: 'ecommerce', label: 'Commerce', title: 'Ecommerce platforms', to: '/services' },
-  { key: 'softwareDevelopment', label: 'Engineering', title: 'Custom software', to: '/services' },
-  { key: 'systemIntegration', label: 'Integration', title: 'Hotel & payment integration', to: '/services' },
-  { key: 'cybersecurity', label: 'Security', title: 'Cybersecurity solutions', to: '/services' },
-  { key: 'branding', label: 'Identity', title: 'Church & ministry platforms', to: '/services' },
-  { key: 'digitalBooks', label: 'Learning', title: 'Developer training', to: '/services' },
+  { key: 'businessWebsite', label: 'Web', title: 'Business websites', to: '/services/website-design-and-development' },
+  { key: 'customSystem', label: 'Systems', title: 'Custom business systems', to: '/services/custom-software-systems-development' },
+  { key: 'webMobileApps', label: 'Apps', title: 'Mobile applications', to: '/services/mobile-application-development' },
+  { key: 'administration', label: 'Operations', title: 'School & hospital systems', to: '/services/school-management-systems' },
+  { key: 'aiAutomation', label: 'Automation', title: 'AI & workflow automation', to: '/services/artificial-intelligence-software-and-automation' },
+  { key: 'aiChatbots', label: 'Assistants', title: 'AI chat assistants', to: '/services/artificial-intelligence-software-and-automation' },
+  { key: 'receiptsBilling', label: 'Billing', title: 'ERP & billing automation', to: '/services/business-erp-and-automation' },
+  { key: 'ecommerce', label: 'Commerce', title: 'Ecommerce platforms', to: '/services/website-design-and-development' },
+  { key: 'softwareDevelopment', label: 'Engineering', title: 'Custom software', to: '/services/custom-software-systems-development' },
+  { key: 'systemIntegration', label: 'Integration', title: 'Hotel & payment integration', to: '/services/hotel-management-systems' },
+  { key: 'cybersecurity', label: 'Security', title: 'Cybersecurity solutions', to: '/services/cybersecurity-solutions' },
+  { key: 'branding', label: 'Identity', title: 'Church & ministry platforms', to: '/services/church-management-platforms' },
+  { key: 'digitalBooks', label: 'Learning', title: 'Developer training', to: '/services/developer-training-and-software-development-education' },
 ];
 
 export function serviceMedia(slug = '', icon = ''): string {
@@ -377,7 +381,7 @@ function hash(value: string): number {
 
 /** The hero opens with the newest cinematic artwork, then rotates by subject. */
 export const HERO_SLIDES: MediaKey[] = [
-  'technology',
+  'heroArchitecture',
   'codesBanner',
   'webMobileApps',
   'aiChatbots',
@@ -453,11 +457,11 @@ export const PROOF_CARDS: Record<string, ProofCard> = {
   },
   funders: {
     image: 'funders',
-    overline: 'Partners & funders',
-    caption: 'The people backing the studio, photographed with the CEO',
+    overline: 'Backed for the long run',
+    caption: 'Funders with the CEO',
     title: 'Built to be here after launch.',
     body: 'Our partners invest in durable local engineering, not one-off projects. That backing lets us keep standards high and relationships long term.',
-    proof: 'Partners & funders · Local investment',
+    proof: 'Long-term backing · Local investment',
     to: '/about',
     link: 'Our partners',
   },

@@ -216,6 +216,9 @@ define('APP_VERSION', '2.0.0');
  *  2. set these environment variables on the server:
  *       RSI_DB_HOST  RSI_DB_NAME  RSI_DB_USER  RSI_DB_PASS  RSI_DB_MIRROR
  *       RSI_DB_MIRROR_USER  RSI_DB_MIRROR_PASS
+ *
+ * No database host, username or password is hardcoded. Missing primary
+ * credentials fail closed instead of silently attempting localhost.
  * ------------------------------------------------------------------ */
 /**
  * Reads an environment variable, treating "set but empty" as a real
@@ -226,7 +229,7 @@ define('APP_VERSION', '2.0.0');
  * to an empty string, the documented way to switch the mirror off on a
  * single-database host, was falsy, so PHP fell back to the default and
  * the mirror stayed switched on. rsi_env() returns '' for an empty
- * string, and DB_MIRROR's default is then never reached.
+ * string, and the empty value is now honoured to disable the mirror.
  *
  * @return string|null null only when the variable is genuinely absent
  */
@@ -246,15 +249,15 @@ $_dbPass = rsi_env('RSI_DB_PASS');
 $_dbMirrorUser = rsi_env('RSI_DB_MIRROR_USER');
 $_dbMirrorPass = rsi_env('RSI_DB_MIRROR_PASS');
 
-define('DB_HOST', ($_dbHost !== null && $_dbHost !== '') ? $_dbHost : 'localhost');
+define('DB_HOST', ($_dbHost !== null) ? $_dbHost : '');
 define('DB_PORT', (int)(($_dbPort !== null && $_dbPort !== '') ? $_dbPort : '3306'));
-define('DB_NAME', ($_dbName !== null && $_dbName !== '') ? $_dbName : 'reagansoft_system');
+define('DB_NAME', ($_dbName !== null) ? $_dbName : '');
 // DB_MIRROR: empty string intentionally disables the mirror.
-define('DB_MIRROR', $_dbMirror !== null ? $_dbMirror : 'reagansoft_website');
-define('DB_USER', ($_dbUser !== null && $_dbUser !== '') ? $_dbUser : 'reagansoft_system');
-define('DB_PASS', ($_dbPass !== null && $_dbPass !== '') ? $_dbPass : 'f.o9Wv2dP5Tmv]?+');
-define('DB_MIRROR_USER', ($_dbMirrorUser !== null && $_dbMirrorUser !== '') ? $_dbMirrorUser : 'reagansoft_website');
-define('DB_MIRROR_PASS', ($_dbMirrorPass !== null && $_dbMirrorPass !== '') ? $_dbMirrorPass : 'dORp*y_e[2@&JjD}');
+define('DB_MIRROR', $_dbMirror !== null ? $_dbMirror : '');
+define('DB_USER', ($_dbUser !== null) ? $_dbUser : '');
+define('DB_PASS', ($_dbPass !== null) ? $_dbPass : '');
+define('DB_MIRROR_USER', ($_dbMirrorUser !== null) ? $_dbMirrorUser : '');
+define('DB_MIRROR_PASS', ($_dbMirrorPass !== null) ? $_dbMirrorPass : '');
 
 define('MAX_UPLOAD_BYTES', 10 * 1024 * 1024);        // 10 MB
 define('UPLOAD_DIR', __DIR__ . '/../uploads/');

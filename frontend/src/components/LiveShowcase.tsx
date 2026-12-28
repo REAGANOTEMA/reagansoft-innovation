@@ -221,7 +221,7 @@ export function LiveShowcase({ services, stats }: { services: Service[]; stats: 
           <img
             src={asset(item.image)}
             alt={item.alt}
-            className={cn('h-full w-full bg-slate-950/10 object-contain object-center contrast-[1.03] saturate-[1.04]', index === active && 'kenburns')}
+            className={cn('h-full w-full bg-slate-950/10 contrast-[1.03] saturate-[1.04]', index === 0 ? 'object-cover object-[62%_center]' : 'object-contain object-center', index === active && 'kenburns')}
             loading={index === 0 ? 'eager' : 'lazy'}
             fetchPriority={index === 0 ? 'high' : 'auto'}
           />

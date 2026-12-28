@@ -42,6 +42,7 @@ const navLinks = [
   { to: '/portfolio', label: 'Work' },
   { to: '/process', label: 'Process' },
   { to: '/pricing', label: 'Pricing' },
+  { to: '/cart', label: 'Quote basket' },
 ];
 
 function ScrollToTop() {

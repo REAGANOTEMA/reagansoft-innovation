@@ -41,7 +41,7 @@ function QuestionArt() {
           {index < 4 && <circle cx={x} cy={y} r="1.5" fill="#a5e4ff" />}
         </g>
       ))}
-      <text x="160" y="248" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8" letterSpacing="2" fill="#7dd3fc" fillOpacity="0.7">
+      <text x="160" y="248" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="8" letterSpacing="2" fill="#7dd3fc" fillOpacity="0.7">
         ANSWERS, NOT JARGON
       </text>
     </svg>

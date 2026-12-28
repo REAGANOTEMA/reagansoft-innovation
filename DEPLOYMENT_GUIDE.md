@@ -179,23 +179,20 @@ You should see a padlock icon in the browser address bar.
 
 ### ✅ Step 6: Configure Database (3 minutes)
 
-Edit your database configuration file:
+Create a private `.env` file beside the `config/` directory (copy `.env.example`) and set:
 
-**File**: `config/database.php` or `inc/config.php` (whichever exists)
-
-```php
-<?php
-// Database configuration
-define('DB_HOST', 'localhost');      // Or your database host
-define('DB_USER', 'reagansoft');       // Your database username
-define('DB_PASS', 'your_password');   // Your database password
-define('DB_NAME', 'reagansoft_db');    // Your database name
-
-define('DB_PORT', '3306');           // Default MySQL port
-?> 
+```dotenv
+RSI_DB_HOST=the-mysql-host-provided-by-your-host
+RSI_DB_PORT=3306
+RSI_DB_NAME=your_active_database_name
+RSI_DB_USER=your_database_username
+RSI_DB_PASS=your_database_password
+RSI_DB_MIRROR=
 ```
 
-**Important**: Use the same credentials that work with your current database.
+Use the exact MySQL host supplied by your hosting provider; do not assume it is
+`localhost`. Keep the `.env` file private and never put database credentials in
+PHP source code.
 
 ---
 

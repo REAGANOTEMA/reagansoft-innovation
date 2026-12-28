@@ -62,7 +62,7 @@ export function FieldRouteArt({ className, idPrefix = 'field-route' }: { classNa
             x={point.x}
             y={point.y + 21}
             textAnchor="middle"
-            fontFamily="JetBrains Mono, monospace"
+            fontFamily="IBM Plex Mono, monospace"
             fontSize="7"
             letterSpacing="1.2"
             fill="#7dd3fc"
@@ -77,7 +77,7 @@ export function FieldRouteArt({ className, idPrefix = 'field-route' }: { classNa
         <circle cx="12" cy="12" r="11" stroke="#7dd3fc" strokeOpacity="0.35" />
         <path d="M12 3v18M3 12h18" stroke="#7dd3fc" strokeOpacity="0.4" strokeWidth="0.7" />
         <path d="M12 4l2.4 5.6L12 12 9.6 9.6z" fill="#a5e4ff" />
-        <text x="12" y="1" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="5" fill="#7dd3fc">N</text>
+        <text x="12" y="1" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="5" fill="#7dd3fc">N</text>
       </g>
     </svg>
   );

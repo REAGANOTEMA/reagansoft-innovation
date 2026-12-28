@@ -77,3 +77,11 @@ DEMO PORTAL ACCOUNTS - password for every account: Reagan@2026
   info@igangaschoolofnursingandmidwifery.ac.ug      Client
 
 Change every demo password after the first sign-in.
+
+PUBLIC SERVICE CATALOGUE COMPATIBILITY (28 DEC 2026)
+For installations that maintain this mirror, apply:
+
+  sql/website/migrations/2026-12-28-public-service-catalogue.sql
+
+The migration is repeatable and inserts only the two missing catalogue rows.
+It does not modify existing services or prices.

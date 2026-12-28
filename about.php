@@ -125,35 +125,6 @@ public_head([
 <section class="section section-soft">
   <div class="container">
     <div class="section-head">
-      <div><span class="eyebrow">Partners & Funders</span><h2>The people backing the studio.</h2></div>
-      <p>Partners & funders - The people backing the studio, photographed with the CEO.</p>
-    </div>
-    <div class="studio">
-      <figure class="studio-media">
-        <div class="studio-frame">
-          <img src="<?= app_url('assets/img/reagansoft-staffs.jpeg') ?>" width="1080" height="809"
-               alt="Partners & funders - The people backing the studio, photographed with the CEO"
-               loading="lazy" decoding="async">
-          <span class="studio-glow" aria-hidden="true"></span>
-        </div>
-        <figcaption><span class="pi-led"></span>Partners & funders - The people backing the studio, photographed with the CEO</figcaption>
-      </figure>
-      <div class="studio-body">
-        <span class="eyebrow">Backed for the long run</span>
-        <h3>Built to be here after launch.</h3>
-        <p class="lead">Our partners invest in durable local engineering, not one-off projects. That backing lets us keep standards high and relationships long term.</p>
-        <p>We are committed to delivering quality software solutions that stand the test of time. Our funders believe in our vision of providing reliable, maintainable, and secure digital products to businesses across Uganda and beyond.</p>
-        <div class="studio-actions">
-          <a class="btn btn-primary" href="<?= app_url('contact.php') ?>">Meet our partners <?= icon('arrow') ?></a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-soft">
-  <div class="container">
-    <div class="section-head">
       <div><span class="eyebrow">How we work</span><h2>Our promise to every client.</h2></div>
       <p>Six commitments that apply to every project, from a one page website to a full management system.</p>
     </div>

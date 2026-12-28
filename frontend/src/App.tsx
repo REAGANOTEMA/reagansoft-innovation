@@ -7,6 +7,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { Home } from './pages/Home';
 import { About } from './pages/About';
 import { Services } from './pages/Services';
+import { Cart } from './pages/Cart';
 import { ServiceDetail } from './pages/ServiceDetail';
 import { Portfolio } from './pages/Portfolio';
 import { ProjectDetail } from './pages/ProjectDetail';
@@ -62,6 +63,7 @@ export function App() {
           <Route path="about" element={<About />} />
           <Route path="services" element={<Services />} />
           <Route path="services/:slug" element={<ServiceDetail />} />
+          <Route path="cart" element={<Cart />} />
           <Route path="portfolio" element={<Portfolio />} />
           <Route path="portfolio/:id" element={<ProjectDetail />} />
           <Route path="pricing" element={<Pricing />} />

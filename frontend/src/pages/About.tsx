@@ -303,9 +303,9 @@ export function About() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <Reveal>
               <SectionHeading
-                eyebrow="People & partners"
-                title="The team, the relationships and the brand behind the work."
-                lead="Reagansoft is a people business before it is a software business. The studio grows through the team we keep, the partners who back us and the clients who trust us."
+                eyebrow="THE PEOPLE BEHIND THE WORK"
+                title="The team turning ideas into working software."
+                lead="Behind every solution we deliver is a team committed to thoughtful engineering, practical problem-solving and reliable support. From our Jinja studio, we work together to design, develop and maintain digital solutions that help organisations operate and grow."
               />
             </Reveal>
             <Reveal delay={100}>
@@ -354,15 +354,15 @@ export function About() {
               <Reveal delay={140}>
                 <figure className="media-glow group relative overflow-hidden rounded-3xl border border-brand-100 bg-navy-950">
                   <img
-                    src={media('realLogo')}
-                    alt={MEDIA_ALT.realLogo}
-                    className="aspect-[16/9] w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+                    src={media('team')}
+                    alt={MEDIA_ALT.team}
+                    className="aspect-[4/3] w-full object-cover object-center transition duration-700 group-hover:scale-[1.025]"
                     loading="lazy"
                     decoding="async"
                   />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/95 via-navy-950/40 to-transparent p-4 text-white">
-                    <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-brand-300">Partners & funders</p>
-                    <p className="mt-1 text-[12px] font-semibold">The people backing the studio, photographed with the CEO.</p>
+                    <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-brand-300">The people behind the work</p>
+                    <p className="mt-1 text-[12px] font-semibold">A team committed to thoughtful engineering and dependable support.</p>
                   </figcaption>
                 </figure>
               </Reveal>

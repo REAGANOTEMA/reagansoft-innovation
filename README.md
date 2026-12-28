@@ -172,16 +172,10 @@ databases you selected.
 3. In phpMyAdmin, **click the target database in the left-hand list**.
 4. Import `sql/system/reagansoft_system.sql` for the active database, then
    `sql/website/reagansoft_website.sql` for the mirror.
-5. Point the app at the real names and credentials in `config/config.php`:
-   ```php
-   define('DB_NAME', 'acct_reagansoft_system');
-   define('DB_USER', 'acct_system_user');
-   define('DB_PASS', '...');
-   define('DB_MIRROR', 'acct_reagansoft_website');
-   define('DB_MIRROR_USER', 'acct_website_user');
-   define('DB_MIRROR_PASS', '...');
-   ```
-   or use the `RSI_DB_*` environment variables.
+5. Create a private `.env` file beside `config/` (copy `.env.example`) and set
+   `RSI_DB_HOST`, `RSI_DB_NAME`, `RSI_DB_USER` and `RSI_DB_PASS` to the exact
+   values supplied by your hosting provider. Set the mirror variables only if
+   you maintain the second database. Keep credentials out of PHP source code.
 6. Open `install.php` once to confirm, then **delete `install.php` and
    `create_admin.php`**.
 7. Run `php tools/db-check.php` if you have SSH, it prints the connected
@@ -250,12 +244,12 @@ environment variables, no other file changes anywhere in the app:
 | Variable                | Default                          |
 |-------------------------|----------------------------------|
 | `RSI_APP_URL`           | *auto-detected from the request* (scheme + host + install path) |
-| `RSI_DB_HOST`           | `localhost`                      |
-| `RSI_DB_NAME`           | `reagansoft_system`              |
-| `RSI_DB_USER`           | `reagansoft_system`              |
-| `RSI_DB_PASS`           | *(set in `.env` or environment)* |
-| `RSI_DB_MIRROR`         | `reagansoft_website`             |
-| `RSI_DB_MIRROR_USER`    | `reagansoft_website`             |
+| `RSI_DB_HOST`           | *(required; set the host value from your provider)* |
+| `RSI_DB_NAME`           | *(required; set the active database name)* |
+| `RSI_DB_USER`           | *(required; set the database user)* |
+| `RSI_DB_PASS`           | *(required; set in `.env` or environment)* |
+| `RSI_DB_MIRROR`         | *(empty; optional mirror database)* |
+| `RSI_DB_MIRROR_USER`    | *(set only when mirror is enabled)* |
 | `RSI_DB_MIRROR_PASS`    | *(set in `.env` or environment)* |
 | `RSI_DEBUG`             | *(unset, hides error details)*  |
 

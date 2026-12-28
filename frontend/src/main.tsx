@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { AuthProvider } from './lib/auth';
 import { SiteProvider } from './lib/site';
+import { CartProvider } from './lib/cart';
 import { ToastProvider } from './components/Toast';
 import { APP_BASE } from './lib/env';
 import './index.css';
@@ -26,9 +27,11 @@ createRoot(root).render(
   <StrictMode>
     <ToastProvider>
       <SiteProvider>
-        <AuthProvider>
-          <App />
-        </AuthProvider>
+        <CartProvider>
+          <AuthProvider>
+            <App />
+          </AuthProvider>
+        </CartProvider>
       </SiteProvider>
     </ToastProvider>
   </StrictMode>,

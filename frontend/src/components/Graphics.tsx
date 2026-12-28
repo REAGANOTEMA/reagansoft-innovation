@@ -318,7 +318,7 @@ export function CloudInfraArt({ className }: { className?: string }) {
           <rect x="14" y="16" width="24" height="24" rx="7" fill="url(#cloudGrad)" fillOpacity="0.14" />
           <path d="M26 24v8M22 28h8" stroke="#0a7bce" strokeWidth="1.6" />
           <text x="48" y="26" fontFamily="Inter, sans-serif" fontSize="11" fontWeight="700" fill="#083b66">{node.label}</text>
-          <text x="48" y="40" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#8ca3b5">healthy</text>
+          <text x="48" y="40" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#8ca3b5">healthy</text>
           <circle cx={node.w - 16} cy="16" r="3" fill="#22c55e" />
         </g>
       ))}
@@ -358,13 +358,13 @@ export function SecurityArt({ className }: { className?: string }) {
         <rect width="140" height="42" rx="10" fill="#ffffff" fillOpacity="0.08" stroke="#ffffff" strokeOpacity="0.15" />
         <circle cx="18" cy="21" r="6" fill="#34d399" />
         <text x="34" y="18" fontFamily="Inter, sans-serif" fontSize="9" fontWeight="700" fill="#e0f2fe">Threat monitor</text>
-        <text x="34" y="30" fontFamily="JetBrains Mono, monospace" fontSize="7" fill="#7dd3fc">0 critical findings</text>
+        <text x="34" y="30" fontFamily="IBM Plex Mono, monospace" fontSize="7" fill="#7dd3fc">0 critical findings</text>
       </g>
       <g transform="translate(196 232)">
         <rect width="138" height="42" rx="10" fill="#ffffff" fillOpacity="0.08" stroke="#ffffff" strokeOpacity="0.15" />
         <circle cx="18" cy="21" r="6" fill="#38bdf8" />
         <text x="34" y="18" fontFamily="Inter, sans-serif" fontSize="9" fontWeight="700" fill="#e0f2fe">Encrypted</text>
-        <text x="34" y="30" fontFamily="JetBrains Mono, monospace" fontSize="7" fill="#7dd3fc">TLS 1.3 · AES-256</text>
+        <text x="34" y="30" fontFamily="IBM Plex Mono, monospace" fontSize="7" fill="#7dd3fc">TLS 1.3 · AES-256</text>
       </g>
     </svg>
   );
@@ -389,11 +389,11 @@ export function AiArt({ className }: { className?: string }) {
           {index === 3 && <circle cx={x} cy={y} r="20" fill="none" stroke="#0a7bce" strokeOpacity="0.3" />}
         </g>
       ))}
-      <text x="24" y="196" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#5c7589">MODEL · TRAINED · DEPLOYED</text>
+      <text x="24" y="196" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#5c7589">MODEL · TRAINED · DEPLOYED</text>
       <g transform="translate(262 150)">
         <rect width="74" height="48" rx="12" fill="#062a4a" />
         <text x="12" y="20" fontFamily="Inter, sans-serif" fontSize="9" fontWeight="700" fill="#e0f2fe">Insight</text>
-        <text x="12" y="34" fontFamily="JetBrains Mono, monospace" fontSize="7" fill="#7dd3fc">+24% accuracy</text>
+        <text x="12" y="34" fontFamily="IBM Plex Mono, monospace" fontSize="7" fill="#7dd3fc">+24% accuracy</text>
       </g>
     </svg>
   );

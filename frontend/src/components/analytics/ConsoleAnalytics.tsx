@@ -6,7 +6,7 @@ import { ErrorBlock, LoadingBlock } from '../UI';
 import type { AdminAnalytics } from './types';
 import { AnalyticsToolbar, ChartCard, KpiCard, useCsvExport } from './AnalyticsPrimitives';
 import { useAnalyticsRange } from './useAnalyticsRange';
-import { TrendAreaChart, DualAreaChart, DonutChart, SimpleBarChart, RadarPerformanceChart, ComboBarLineChart } from './Charts';
+import { TrendAreaChart, DualAreaChart, DonutChart, SimpleBarChart, ComboBarLineChart } from './Charts';
 
 export function ConsoleAnalytics({ compact = false }: { compact?: boolean }) {
   const { range, setRange, from, setFrom, to, setTo, query } = useAnalyticsRange('30d');
@@ -24,24 +24,7 @@ export function ConsoleAnalytics({ compact = false }: { compact?: boolean }) {
     return Array.from(byKey.values());
   }, [data]);
 
-  const radar = useMemo(() => {
-    if (!data) return [];
-    const get = (k: string) => data.kpis.find((x) => x.key === k)?.value ?? 0;
-    const revenue = get('revenue');
-    const expenses = get('expenses');
-    const completed = get('completed_projects');
-    const active = get('active_projects');
-    const tasks = get('tasks_completed');
-    const netMargin = revenue > 0 ? Math.max(0, ((revenue - expenses) / revenue) * 100) : 0;
-    const delivery = (active + completed) > 0 ? (completed / (active + completed)) * 100 : 0;
-    return [
-      { subject: 'Revenue', value: Math.min(100, revenue > 0 ? 100 : 0), fullMark: 100 },
-      { subject: 'Net margin', value: Math.min(100, netMargin), fullMark: 100 },
-      { subject: 'Delivery', value: Math.min(100, delivery), fullMark: 100 },
-      { subject: 'Task flow', value: Math.min(100, tasks > 0 ? Math.min(100, tasks * 5) : 0), fullMark: 100 },
-      { subject: 'Activity', value: Math.min(100, (get('tasks_completed') + get('completed_projects')) * 10), fullMark: 100 },
-    ];
-  }, [data]);
+
 
   if (loading && !data) return <LoadingBlock label="Loading analytics..." />;
   if (error && !data) return <ErrorBlock message={error} onRetry={reload} />;
@@ -93,15 +76,12 @@ export function ConsoleAnalytics({ compact = false }: { compact?: boolean }) {
 
       {!compact && (
         <>
-          <div className="grid gap-5 lg:grid-cols-3">
+          <div className="grid gap-5 lg:grid-cols-2">
             <ChartCard title="Expense categories" subtitle="Where money was spent in the selected period">
               <SimpleBarChart data={expenseData as any} name="Expenses" color="#f59e0b" moneyFormat horizontal />
             </ChartCard>
             <ChartCard title="Payment methods" subtitle="Confirmed payment value by method">
               <DonutChart data={methodData} moneyFormat />
-            </ChartCard>
-            <ChartCard title="Performance radar" subtitle="Delivery and financial health snapshot">
-              <RadarPerformanceChart data={radar} />
             </ChartCard>
           </div>
 

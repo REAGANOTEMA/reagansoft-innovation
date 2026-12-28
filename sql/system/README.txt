@@ -77,3 +77,22 @@ DEMO PORTAL ACCOUNTS - password for every account: Reagan@2026
   info@igangaschoolofnursingandmidwifery.ac.ug      Client
 
 Change every demo password after the first sign-in.
+
+PUBLIC SERVICE CATALOGUE COMPATIBILITY (28 DEC 2026)
+The public React catalogue includes two services not present in older database
+exports: Lost Phone Tracking Solutions and Developer Training and Software
+Development Education. Apply the safe, repeatable migration below to the active
+`reagansoft_system` database after deploying the matching API code:
+
+  sql/system/migrations/2026-12-28-public-service-catalogue.sql
+
+The same migration is copied under sql/website/migrations for installations
+that intentionally maintain the mirror database. It inserts only missing
+slugs; it does not update or overwrite existing service prices or records.
+
+CLI OPTION
+From the project root, run:
+  php tools/apply-public-service-migration.php
+
+This CLI-only helper applies the migration to the active primary database and
+verifies both service slugs. It does not drop, truncate, or update existing rows.

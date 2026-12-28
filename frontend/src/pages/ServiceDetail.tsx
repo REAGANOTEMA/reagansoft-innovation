@@ -11,6 +11,9 @@ import { CinemaBand } from '../components/CinemaBand';
 import { cn } from '../lib/cn';
 import { money } from '../lib/format';
 import type { Service } from '../lib/types';
+import { useCart } from '../lib/cart';
+import { catalogueServiceBySlug } from '../data/serviceCatalogue';
+import { useToast } from '../components/Toast';
 
 const included = [
   { icon: FileCheck2, title: 'Discovery & scope', text: 'A written brief, sitemap or feature list and an agreed acceptance checklist.' },
@@ -24,15 +27,23 @@ const included = [
 export function ServiceDetail() {
   const { slug = '' } = useParams();
   const { services, settings } = useSite();
+  const { addService } = useCart();
+  const { push } = useToast();
   const fallback = services.find((item) => item.slug === slug);
   const { data, loading, error, reload } = useApi<{ service: Service; related: Service[] }>(`public/services/${encodeURIComponent(slug)}`);
 
   const service = data?.service ?? fallback;
   const related = data?.related ?? services.filter((item) => item.slug !== slug).slice(0, 3);
+  const catalogue = catalogueServiceBySlug(slug);
+  const displayName = catalogue?.name ?? service?.name ?? 'Service';
+  const displayDescription = catalogue
+    ? `${catalogue.intro} ${catalogue.description.join(' ')}`
+    : service?.description;
+  const detailFeatures = catalogue?.capabilities ?? service?.features ?? [];
 
   usePageMeta(
-    service ? `${service.name}, Reagansoft Innovation` : 'Service, Reagansoft Innovation',
-    service?.description,
+    service ? `${displayName}, Reagansoft Innovation` : 'Service, Reagansoft Innovation',
+    displayDescription,
   );
 
   if (!service) {
@@ -57,7 +68,7 @@ export function ServiceDetail() {
             <ChevronRight className="h-3 w-3" />
             <Link to="/services" className="hover:text-brand-700">Services</Link>
             <ChevronRight className="h-3 w-3" />
-            <span className="font-semibold text-navy-900">{service.name}</span>
+            <span className="font-semibold text-navy-900">{displayName}</span>
           </nav>
 
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
@@ -65,8 +76,8 @@ export function ServiceDetail() {
               <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white text-brand-600 shadow-soft ring-1 ring-brand-100">
                 <ServiceGlyph name={service.icon} className="h-7 w-7" />
               </span>
-              <h1 className="h1 mt-5 max-w-3xl text-navy-900">{service.name}</h1>
-              <p className="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-ink-muted">{service.description}</p>
+              <h1 className="h1 mt-5 max-w-3xl text-navy-900">{displayName}</h1>
+              <p className="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-ink-muted">{displayDescription}</p>
               <div className="mt-6 flex flex-wrap items-center gap-2">
                 <Badge tone="blue">{service.price_short}</Badge>
                 {service.delivery_days && <Badge tone="cyan"><Clock3 className="h-3 w-3" /> About {service.delivery_days} days</Badge>}
@@ -74,8 +85,8 @@ export function ServiceDetail() {
               </div>
               <div className="media-glow mt-7 overflow-hidden rounded-3xl border border-brand-100 bg-white shadow-soft">
                 <img
-                  src={serviceMedia(service.slug, service.icon)}
-                  alt={`${service.name} at Reagansoft Innovation`}
+                  src={serviceMedia(slug, service.icon)}
+                  alt={`${displayName} at Reagansoft Innovation`}
                    className='aspect-[4/3] w-full bg-slate-100 object-contain object-center p-2 sm:aspect-[16/10]'
                   loading="eager"
                 />
@@ -105,10 +116,14 @@ export function ServiceDetail() {
                   </div>
                 </div>
 
-                <Link to={`/register?service=${encodeURIComponent(service.slug)}`} className="btn-primary mt-5 w-full">
-                  Start this project <ArrowRight className="h-4 w-4" />
+                <button type="button" onClick={() => { addService({ ...service, name: displayName, slug, description: displayDescription || service.description }); push('success', `${displayName} added to your quote basket.`); }} className="btn-primary mt-5 w-full">
+                  Add to quote basket <ArrowRight className="h-4 w-4" />
+                </button>
+                <Link to="/cart" className="btn-ghost mt-2 w-full">Review quote basket</Link>
+                <Link to={`/register?service=${encodeURIComponent(slug)}`} className="btn-ghost mt-2 w-full">
+                  Start this project
                 </Link>
-                <Link to={`/contact?service=${encodeURIComponent(service.name)}`} className="btn-ghost mt-2 w-full">
+                <Link to={`/contact?service=${encodeURIComponent(displayName)}`} className="btn-ghost mt-2 w-full">
                   Talk to us first
                 </Link>
                 <p className="mt-4 text-center text-[10.5px] leading-relaxed text-ink-faint">
@@ -121,7 +136,7 @@ export function ServiceDetail() {
       </section>
 
       <CinemaBand
-        eyebrow={`Studio reel · ${service.name}`}
+        eyebrow={`Studio reel · ${displayName}`}
         title="A delivery team, not a template."
         lead="See the studio and the operational systems behind the service described on this page."
         slides={REELS.service}
@@ -149,12 +164,12 @@ export function ServiceDetail() {
               </div>
             </Reveal>
 
-            {service.features.length > 0 && (
+            {detailFeatures.length > 0 && (
               <Reveal delay={80}>
                 <div className="mt-10 rounded-3xl border border-brand-100 bg-white p-6">
                   <h2 className="font-display text-lg font-semibold text-navy-900">Capabilities in this service</h2>
                   <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                    {service.features.map((feature) => (
+                    {detailFeatures.map((feature) => (
                       <li key={feature} className="flex items-start gap-2 text-[13px] text-ink-soft">
                         <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-emerald-100 text-emerald-600">
                           <Check className="h-3 w-3" strokeWidth={3} />
@@ -254,10 +269,10 @@ export function ServiceDetail() {
       <section className="py-16">
         <div className="container-x">
           <div className="flex flex-col items-center gap-4 rounded-3xl bg-gradient-to-br from-brand-600 to-navy-900 px-6 py-10 text-center text-white sm:px-10">
-            <h2 className="h2 max-w-2xl text-white">Ready to scope {service.name.toLowerCase()}, </h2>
+            <h2 className="h2 max-w-2xl text-white">Ready to scope {displayName.toLowerCase()}, </h2>
             <p className="max-w-xl text-sm text-white/65">Send a short brief and we will reply with next steps, a timeline and an itemised quote.</p>
             <div className="flex flex-wrap justify-center gap-3">
-              <Link to={`/contact?service=${encodeURIComponent(service.name)}`} className="btn bg-white text-navy-900 hover:bg-brand-50">
+              <Link to={`/contact?service=${encodeURIComponent(displayName)}`} className="btn bg-white text-navy-900 hover:bg-brand-50">
                 Start the conversation <ArrowRight className="h-4 w-4" />
               </Link>
               <Link to="/portfolio" className="btn border border-white/25 bg-white/5 text-white hover:bg-white/10">
