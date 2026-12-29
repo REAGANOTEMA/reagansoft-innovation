@@ -287,8 +287,8 @@ export function LiveShowcase({ services, stats }: { services: Service[]; stats: 
       </div>
 
       <div className="container-x relative z-10 flex flex-1 flex-col justify-center py-10 sm:py-14 lg:py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
-          <div key={active} className="max-w-2xl">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
+          <div key={active} className="min-w-0 max-w-2xl">
             <span className="slide-rise inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-200 backdrop-blur">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
@@ -297,7 +297,7 @@ export function LiveShowcase({ services, stats }: { services: Service[]; stats: 
               {slide.eyebrow}
             </span>
 
-            <h1 className="slide-rise slide-delay-1 h1 mt-5 text-white sm:mt-6">
+            <h1 className="slide-rise slide-delay-1 h1 mt-5 min-w-0 break-words text-white sm:mt-6">
               {slide.title}
               <span className="text-gradient">{slide.accent}</span>
             </h1>

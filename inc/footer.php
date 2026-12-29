@@ -8,6 +8,7 @@
 $company_tagline = settings('company_tagline', 'Innovating today for a smarter tomorrow.');
 $company_address = settings('company_address', 'Jinja, Uganda');
 $company_phone = settings('company_phone', '+256 772 514889');
+$company_whatsapp = settings('company_whatsapp', $company_phone);
 $company_email = settings('company_email', 'reaganotema@reagansoftinnovation.co.ug');
 
 // Get projects delivered count
@@ -44,7 +45,7 @@ $social_links = [
     ['url' => 'https://twitter.com/reagansoft', 'icon' => 'twitter', 'label' => 'Twitter'],
     ['url' => 'https://linkedin.com/company/reagansoft-innovation', 'icon' => 'linkedin', 'label' => 'LinkedIn'],
     ['url' => 'https://instagram.com/reagansoftinnovation', 'icon' => 'instagram', 'label' => 'Instagram'],
-    ['url' => 'https://whatsapp.com', 'icon' => 'whatsapp', 'label' => 'WhatsApp'],
+    ['url' => 'https://wa.me/' . preg_replace('/\D+/', '', $company_whatsapp), 'icon' => 'whatsapp', 'label' => 'WhatsApp'],
 ];
 
 // Get current year
@@ -59,14 +60,21 @@ $current_year = date('Y');
             <!-- Brand Section -->
             <div class="footer-brand-col">
                 <a class="footer-brand" href="<?= app_url('index.php') ?>" aria-label="Reagansoft Innovation Limited Home">
-                    <img src="<?= logo_url() ?>" alt="Reagansoft Innovation Limited Logo" class="logo" loading="lazy" decoding="async">
-                    <span class="brand-text">Reagansoft Innovation Limited</span>
+                    <img src="<?= logo_url('real', true) ?>" alt="Reagansoft Innovation Limited Logo" class="logo" loading="lazy" decoding="async">
                     <span class="tagline"><?= e($company_tagline) ?></span>
+                    <span class="tagline brand-location">Jinja, Uganda</span>
                 </a>
                 <p class="footer-brand-description">
                     We turn ideas and everyday business processes into practical digital products. 
                     Based in <?= e($company_address) ?>, serving clients across Uganda and beyond.
                 </p>
+                <div class="footer-social" aria-label="Social media">
+                    <?php foreach ($social_links as $item): ?>
+                        <a href="<?= e($item['url']) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= e($item['label']) ?>">
+                            <?= e($item['label']) ?>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
                 <div class="footer-stats">
                     <div class="footer-stat">
                         <span class="stat-number"><?= number_format($projects_delivered) ?>+</span>
@@ -143,10 +151,10 @@ $current_year = date('Y');
                 <h4 class="footer-col-title" style="margin-top: 24px;">Legal</h4>
                 <ul class="footer-links" role="menu">
                     <li role="none">
-                        <a href="<?= app_url('privacy-policy.php') ?>" role="menuitem">Privacy Policy</a>
+                        <a href="<?= app_url('privacy.php') ?>" role="menuitem">Privacy Policy</a>
                     </li>
                     <li role="none">
-                        <a href="<?= app_url('terms-conditions.php') ?>" role="menuitem">Terms & Conditions</a>
+                        <a href="<?= app_url('terms.php') ?>" role="menuitem">Terms & Conditions</a>
                     </li>
                 </ul>
             </div>
@@ -173,17 +181,22 @@ $current_year = date('Y');
     }
     
     .footer-brand {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
+        display: grid;
+        grid-template-columns: minmax(0, 76px) minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-items: center;
+        column-gap: 14px;
+        row-gap: 4px;
         margin-bottom: 20px;
     }
     
     .footer-brand .logo {
+        grid-column: 1;
+        grid-row: 1 / span 2;
         height: 56px;
         width: auto;
+        max-width: 76px;
         object-fit: contain;
-        filter: brightness(0) invert(1);
     }
     
     .footer-brand .brand-text {
@@ -196,10 +209,42 @@ $current_year = date('Y');
     }
     
     .footer-brand .tagline {
+        grid-column: 2;
         font-family: var(--font-inter);
-        font-size: 1.125rem;
-        font-style: italic;
+        font-size: 0.9375rem;
+        font-style: normal;
         color: var(--blue-light);
+        line-height: 1.35;
+    }
+
+    .footer-brand .brand-location {
+        font-size: 0.625rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .footer-social {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 20px;
+    }
+
+    .footer-social a {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        padding: 8px 12px;
+        color: var(--text-inverse-muted);
+        font-size: 0.75rem;
+        text-decoration: none;
+    }
+
+    .footer-social a:hover {
+        border-color: var(--blue-light);
+        color: var(--text-inverse);
     }
     
     .footer-brand-description {

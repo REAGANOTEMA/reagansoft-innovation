@@ -64,9 +64,11 @@ $company_tagline = settings('company_tagline', 'Innovating today for a smarter t
     <div class="navbar-inner">
         <!-- Logo and Brand -->
         <a class="navbar-brand" href="<?= app_url('index.php') ?>" aria-label="Reagansoft Innovation Limited Home">
-            <img src="<?= logo_url() ?>" alt="Reagansoft Innovation Limited Logo" class="logo" loading="lazy" decoding="async">
-            <span class="brand-text">Reagansoft</span>
-            <span class="tagline"><?= e($company_tagline) ?></span>
+            <img src="<?= logo_url('real') ?>" alt="Reagansoft Innovation Limited Logo" class="logo" loading="lazy" decoding="async">
+            <span class="mobile-brand-text">
+                <span class="tagline"><?= e($company_tagline) ?></span>
+                <span class="tagline brand-location">Jinja, Uganda</span>
+            </span>
         </a>
         
         <!-- Desktop Navigation -->
@@ -145,10 +147,10 @@ $company_tagline = settings('company_tagline', 'Innovating today for a smarter t
     <div class="navbar-collapse" id="mobile-menu" role="menu">
         <div class="mobile-nav-header">
             <a class="navbar-brand" href="<?= app_url('index.php') ?>" aria-label="Reagansoft Innovation Limited Home">
-                <img src="<?= logo_url() ?>" alt="Reagansoft Innovation Limited" class="logo" loading="lazy">
+                <img src="<?= logo_url('real') ?>" alt="Reagansoft Innovation Limited" class="logo" loading="lazy">
                 <div class="mobile-brand-text">
-                    <span class="brand-text">Reagansoft Innovation</span>
                     <span class="tagline text-sm"><?= e($company_tagline) ?></span>
+                    <span class="tagline brand-location">Jinja, Uganda</span>
                 </div>
             </a>
         </div>
@@ -272,6 +274,25 @@ $company_tagline = settings('company_tagline', 'Innovating today for a smarter t
         .navbar-brand .tagline {
             display: none;
         }
+
+        .navbar > .navbar-inner > .navbar-brand .tagline {
+            display: block;
+        }
+
+        .navbar > .navbar-inner > .navbar-brand .logo {
+            height: 48px;
+            max-width: 64px;
+        }
+
+        .navbar > .navbar-inner > .navbar-brand .mobile-brand-text {
+            min-width: 0;
+            max-width: 42vw;
+        }
+
+        .navbar > .navbar-inner > .navbar-brand .tagline:not(.brand-location) {
+            font-size: clamp(0.6rem, 2.4vw, 0.7rem);
+            line-height: 1.25;
+        }
     }
     
     /* AI Nav Launcher */
@@ -305,6 +326,19 @@ $company_tagline = settings('company_tagline', 'Innovating today for a smarter t
     .mobile-brand-text {
         display: flex;
         flex-direction: column;
+    }
+
+    .mobile-nav-header .tagline {
+        display: block;
+        line-height: 1.35;
+    }
+
+    .navbar-brand .brand-location {
+        margin-top: 2px;
+        font-size: 0.6875rem;
+        font-style: normal;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
     }
     
     .mobile-brand-text .brand-text {

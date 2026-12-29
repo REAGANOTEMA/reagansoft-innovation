@@ -653,13 +653,9 @@ function Footer() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-y-10 py-12 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-[1.5fr_0.75fr_1.1fr_1.2fr] lg:gap-10 lg:py-14">
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Logo dark variant="real" compact />
-            <p className="mt-4 max-w-sm font-display text-[14.5px] font-medium leading-relaxed text-white/90">{settings.company_tagline}</p>
-            <p className="mt-2 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-300">
-              <MapPin className="h-3 w-3" /> Jinja, Uganda
-            </p>
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 py-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-[1.5fr_0.75fr_1.1fr_1.2fr] lg:gap-10 lg:py-14">
+          <div className="col-span-2 sm:col-span-2 lg:col-span-1">
+            <Logo dark variant="real" />
             <p className="mt-4 max-w-sm text-[12.5px] leading-relaxed text-white/50">{settings.company_about}</p>
             <div className="mt-5 flex flex-wrap items-center gap-2 text-[10px] text-white/40">
               <span className="rounded-full border border-white/12 bg-white/[0.03] px-2.5 py-1 font-mono uppercase tracking-[0.12em]">
@@ -726,7 +722,7 @@ function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="col-span-2 sm:col-span-2 lg:col-span-1">
             <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/40">Contact</h3>
             <ul className="mt-4 space-y-2 text-[13px] text-white/65">
               <li>

@@ -600,8 +600,8 @@ function public_footer(): void {
     <div class="footer-brand">
       <a class="brand" href="<?= app_url('index.php') ?>">
         <img src="<?= e(logo_url('real', true)) ?>" alt="Reagansoft Innovation Limited" width="210" height="144">
+        <span class="brand-text"><small class="brand-tagline"><?= e(settings('company_tagline', 'Innovating today for a smarter tomorrow.')) ?></small><small class="brand-location"><?= e($address) ?></small></span>
       </a>
-      <p class="footer-tagline"><?= icon('rocket') ?> <?= e(settings('company_tagline', 'Innovating today for a smarter tomorrow.')) ?></p>
       <p><?= e(settings('company_about', 'Software development company based in Jinja, Uganda.')) ?></p>
       <p class="footer-founder">Founded by <strong><?= e(settings('company_founder', APP_FOUNDER)) ?></strong> · <?= e($address) ?></p>
     </div>

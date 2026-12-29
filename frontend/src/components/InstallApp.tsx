@@ -76,45 +76,45 @@ export function InstallApp() {
   };
 
   return (
-    <div className="no-print fixed inset-x-3 bottom-3 z-[70] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[330px]">
-      <div className="relative overflow-hidden rounded-2xl border border-brand-200 bg-white p-4 shadow-[0_24px_60px_-20px_rgba(8,59,102,.45)]">
+    <div className="no-print fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-[70] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[330px]">
+      <div className="relative overflow-hidden rounded-xl border border-brand-200 bg-white p-2.5 shadow-[0_24px_60px_-20px_rgba(8,59,102,.45)] sm:rounded-2xl sm:p-4">
         <button
           type="button"
           onClick={dismiss}
           aria-label="Dismiss install prompt"
-          className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full text-ink-faint transition hover:bg-brand-50 hover:text-ink"
+          className="absolute right-1 top-1 hidden h-7 w-7 place-items-center rounded-full text-ink-faint transition hover:bg-brand-50 hover:text-ink sm:grid sm:right-2 sm:top-2"
         >
           <X className="h-4 w-4" />
         </button>
-        <div className="flex items-start gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy-900 text-white">
-            <Download className="h-5 w-5" />
+        <div className="flex items-center gap-2.5 sm:items-start sm:gap-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-navy-900 text-white sm:h-10 sm:w-10">
+            <Download className="h-4 w-4 sm:h-5 sm:w-5" />
           </span>
-          <div className="min-w-0">
-            <p className="pr-5 text-[13px] font-semibold text-navy-900">Install the Reagansoft app</p>
-            <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
+          <div className="min-w-0 flex-1">
+            <p className="pr-5 text-[11px] font-semibold leading-tight text-navy-900 sm:text-[13px]">Install the Reagansoft app</p>
+            <p className={iosHelp ? 'mt-1 text-[11px] leading-relaxed text-ink-muted sm:text-[12px]' : 'hidden sm:mt-1 sm:block sm:text-[12px] sm:leading-relaxed sm:text-ink-muted'}>
               {iosHelp
                 ? 'Tap the Share button in Safari, then choose Add to Home Screen.'
                 : 'Open the portal like a normal app and keep your projects a tap away.'}
             </p>
-            <div className="mt-3 flex items-center gap-2">
+          </div>
+          <div className="flex shrink-0 items-center gap-1 sm:mt-3 sm:gap-2">
               {iosHelp ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-[11px] font-semibold text-brand-700">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-2 py-1.5 text-[10px] font-semibold text-brand-700 sm:px-3 sm:text-[11px]">
                   <Share className="h-3.5 w-3.5" /> Share, then Add to Home Screen
                 </span>
               ) : (
-                <button type="button" onClick={install} className="btn-primary btn-sm">
+                <button type="button" onClick={install} className="btn-primary btn-sm px-3 py-2 text-[10px] sm:text-xs">
                   Install
                 </button>
               )}
               <button
                 type="button"
                 onClick={dismiss}
-                className="text-[11px] font-semibold text-ink-muted transition hover:text-ink"
+                className="min-h-9 rounded-lg px-1.5 text-[10px] font-semibold text-ink-muted transition hover:text-ink sm:min-h-0 sm:px-0 sm:text-[11px]"
               >
                 Not now
               </button>
-            </div>
           </div>
         </div>
       </div>

@@ -28,7 +28,7 @@ export function Logo({
   return (
     <Link
       to="/"
-      className="group inline-flex min-w-0 items-center gap-2.5 sm:gap-3"
+      className="group inline-flex min-w-0 items-center gap-2 min-[400px]:gap-2.5 sm:gap-3"
       aria-label="Reagansoft Innovation Limited, Home"
     >
       {isReal ? (
@@ -39,8 +39,8 @@ export function Logo({
           height={630}
           className={
             compact
-              ? 'h-16 w-auto max-w-[170px] shrink-0 object-contain transition duration-300 sm:h-[72px] sm:max-w-[200px] group-hover:scale-[1.02]'
-              : 'h-16 w-auto max-w-[150px] shrink-0 object-contain transition duration-300 sm:h-[72px] sm:max-w-[175px] lg:h-20 lg:max-w-[195px] group-hover:scale-[1.02]'
+              ? 'h-12 w-auto max-w-[132px] shrink-0 object-contain transition duration-300 sm:h-[72px] sm:max-w-[200px] group-hover:scale-[1.02]'
+              : 'h-12 w-auto max-w-[132px] shrink-0 object-contain transition duration-300 sm:h-[72px] sm:max-w-[175px] lg:h-20 lg:max-w-[195px] group-hover:scale-[1.02]'
           }
           decoding="async"
         />
@@ -55,11 +55,11 @@ export function Logo({
         />
       )}
       {isReal && !compact && (
-        <span className={`hidden min-w-0 border-l pl-3.5 leading-tight sm:block ${dark ? 'border-white/15' : 'border-brand-100'}`}>
-          <span className={`block max-w-[220px] text-pretty font-display text-[13px] font-semibold leading-snug tracking-tight lg:text-[14px] ${dark ? 'text-white/90' : 'text-navy-900'}`}>
+        <span className={`min-w-0 leading-tight min-[400px]:border-l min-[400px]:pl-2.5 sm:pl-3.5 ${dark ? 'min-[400px]:border-white/15' : 'min-[400px]:border-brand-100'}`}>
+          <span className={`block max-w-[220px] text-pretty font-display text-[9.5px] font-semibold leading-snug tracking-tight sm:text-[13px] lg:text-[14px] ${dark ? 'text-white/90' : 'text-navy-900'}`}>
             {settings.company_tagline}
           </span>
-          <span className={`mt-1 block font-mono text-[8.5px] uppercase tracking-[0.18em] ${dark ? 'text-brand-200/70' : 'text-brand-600/75'}`}>
+          <span className={`mt-0.5 block font-mono text-[7.5px] uppercase tracking-[0.16em] sm:mt-1 sm:text-[8.5px] sm:tracking-[0.18em] ${dark ? 'text-brand-200/70' : 'text-brand-600/75'}`}>
             Jinja, Uganda
           </span>
         </span>
