@@ -825,3 +825,167 @@ Stack trace:
   IP: ::1  URI: /reagansoft-innovation/api/v1/auth/login
 [2026-12-28 18:38:10] API CSRF rejected: cookie=missing, session=active, expected_len=0, provided_len=0
   IP: ::1  URI: /reagansoft-innovation/api/v1/public/ai
+[2026-12-28 18:40:15] Database connection unavailable. PDO connection failed (exception=RuntimeException, code=0).  Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-29 08:09:51] Session start failed. Verify PHP session.save_path exists and is writable by the web server user.
+  IP:   URI: 
+[2026-12-29 08:11:59] Session start failed. Verify PHP session.save_path exists and is writable by the web server user.
+  IP:   URI: /api/v1/public/site
+[2026-12-29 08:11:59] API unhandled: ErrorException: Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\reagansoft-innovation\_tmp_api.php:1) in C:\xampp\htdocs\reagansoft-innovation\config\config.php:388
+Stack trace:
+#0 [internal function]: {closure}(2, 'Cannot modify h...', 'C:\\xampp\\htdocs...', 388)
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(388): header('HTTP/1.1 404 No...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(33): http_status_line(404)
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(52): api_response(Array, 404)
+#4 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(111): api_error('Endpoint not fo...', 404, Array)
+#5 C:\xampp\htdocs\reagansoft-innovation\_tmp_api.php(7): require('C:\\xampp\\htdocs...')
+#6 {main}
+  IP:   URI: /api/v1/public/site
+[2026-12-29 08:12:06] Session start failed. Verify PHP session.save_path exists and is writable by the web server user.
+  IP:   URI: /api/v1/public/site
+[2026-12-29 08:12:06] API unhandled: ErrorException: Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\reagansoft-innovation\_tmp_api.php:1) in C:\xampp\htdocs\reagansoft-innovation\config\config.php:388
+Stack trace:
+#0 [internal function]: {closure}(2, 'Cannot modify h...', 'C:\\xampp\\htdocs...', 388)
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(388): header('HTTP/1.1 404 No...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(33): http_status_line(404)
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(52): api_response(Array, 404)
+#4 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(111): api_error('Endpoint not fo...', 404, Array)
+#5 C:\xampp\htdocs\reagansoft-innovation\_tmp_api.php(7): require('C:\\xampp\\htdocs...')
+#6 {main}
+  IP:   URI: /api/v1/public/site
+[2026-12-29 08:12:33] Session start failed. Verify PHP session.save_path exists and is writable by the web server user.
+  IP:   URI: /api/v1/public/site
+[2026-12-29 08:16:26] Session start failed. Verify PHP session.save_path exists and is writable by the web server user.
+  IP:   URI: 
+[2026-12-29 08:16:29] API GET /public/site: ErrorException: Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\reagansoft-innovation\_tmp_api3.php:1) in C:\xampp\htdocs\reagansoft-innovation\config\config.php:432
+Stack trace:
+#0 [internal function]: {closure}(2, 'Cannot modify h...', 'C:\\xampp\\htdocs...', 432)
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(432): header('HTTP/1.1 200 OK')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(33): http_status_line(200)
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(47): api_response(Array, 200)
+#4 C:\xampp\htdocs\reagansoft-innovation\api\v1\routes\public.php(73): api_ok(Array)
+#5 C:\xampp\htdocs\reagansoft-innovation\api\v1\routes\public.php(13): public_site()
+#6 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(99): handle_public('GET', Array)
+#7 C:\xampp\htdocs\reagansoft-innovation\_tmp_api3.php(10): require('C:\\xampp\\htdocs...')
+#8 {main}
+  IP:   URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-29 08:30:13] Session start failed. Verify PHP session.save_path exists and is writable by the web server user.
+  IP:   URI: /reagansoft-innovation/api/v1/public/services/hotel-management-systems
+[2026-12-29 08:30:14] API GET /public/services/hotel-management-systems: ErrorException: Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\reagansoft-innovation\_tmp_api_svc3.php:1) in C:\xampp\htdocs\reagansoft-innovation\config\config.php:496
+Stack trace:
+#0 [internal function]: {closure}(2, 'Cannot modify h...', 'C:\\xampp\\htdocs...', 496)
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(496): header('HTTP/1.1 200 OK')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(33): http_status_line(200)
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(47): api_response(Array, 200)
+#4 C:\xampp\htdocs\reagansoft-innovation\api\v1\routes\public.php(154): api_ok(Array)
+#5 C:\xampp\htdocs\reagansoft-innovation\api\v1\routes\public.php(17): public_service_detail('hotel-managemen...')
+#6 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(99): handle_public('GET', Array)
+#7 C:\xampp\htdocs\reagansoft-innovation\_tmp_api_svc3.php(7): require('C:\\xampp\\htdocs...')
+#8 {main}
+  IP:   URI: /reagansoft-innovation/api/v1/public/services/hotel-management-systems
+[2026-12-29 08:30:14] API unhandled: ErrorException: Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\reagansoft-innovation\_tmp_api_svc3.php:1) in C:\xampp\htdocs\reagansoft-innovation\config\config.php:496
+Stack trace:
+#0 [internal function]: {closure}(2, 'Cannot modify h...', 'C:\\xampp\\htdocs...', 496)
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(496): header('HTTP/1.1 500 In...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(33): http_status_line(500)
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(52): api_response(Array, 500)
+#4 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(117): api_error('An unexpected s...', 500)
+#5 C:\xampp\htdocs\reagansoft-innovation\_tmp_api_svc3.php(7): require('C:\\xampp\\htdocs...')
+#6 {main}
+  IP:   URI: /reagansoft-innovation/api/v1/public/services/hotel-management-systems
+[2026-12-29 08:31:03] Session start failed. Verify PHP session.save_path exists and is writable by the web server user.
+  IP:   URI: /reagansoft-innovation/api/v1/public/services/hotel-management-systems
+[2026-12-29 08:31:03] API GET /public/services/hotel-management-systems: ErrorException: Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\reagansoft-innovation\_tmp_api_svc5.php:1) in C:\xampp\htdocs\reagansoft-innovation\config\config.php:496
+Stack trace:
+#0 [internal function]: {closure}(2, 'Cannot modify h...', 'C:\\xampp\\htdocs...', 496)
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(496): header('HTTP/1.1 200 OK')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(33): http_status_line(200)
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(47): api_response(Array, 200)
+#4 C:\xampp\htdocs\reagansoft-innovation\api\v1\routes\public.php(154): api_ok(Array)
+#5 C:\xampp\htdocs\reagansoft-innovation\api\v1\routes\public.php(17): public_service_detail('hotel-managemen...')
+#6 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(99): handle_public('GET', Array)
+#7 C:\xampp\htdocs\reagansoft-innovation\_tmp_api_svc5.php(7): require('C:\\xampp\\htdocs...')
+#8 {main}
+  IP:   URI: /reagansoft-innovation/api/v1/public/services/hotel-management-systems
+[2026-12-29 08:31:03] API unhandled: ErrorException: Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\reagansoft-innovation\_tmp_api_svc5.php:1) in C:\xampp\htdocs\reagansoft-innovation\config\config.php:496
+Stack trace:
+#0 [internal function]: {closure}(2, 'Cannot modify h...', 'C:\\xampp\\htdocs...', 496)
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(496): header('HTTP/1.1 500 In...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(33): http_status_line(500)
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(52): api_response(Array, 500)
+#4 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(117): api_error('An unexpected s...', 500)
+#5 C:\xampp\htdocs\reagansoft-innovation\_tmp_api_svc5.php(7): require('C:\\xampp\\htdocs...')
+#6 {main}
+  IP:   URI: /reagansoft-innovation/api/v1/public/services/hotel-management-systems
+[2026-12-29 08:32:31] Session start failed. Verify PHP session.save_path exists and is writable by the web server user.
+  IP:   URI: /reagansoft-innovation/api/v1/public/services/hotel-management-systems
+[2026-12-29 08:32:31] API GET /public/services/hotel-management-systems: ErrorException: Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\reagansoft-innovation\_t.php:1) in C:\xampp\htdocs\reagansoft-innovation\config\config.php:496
+Stack trace:
+#0 [internal function]: {closure}(2, 'Cannot modify h...', 'C:\\xampp\\htdocs...', 496)
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(496): header('HTTP/1.1 200 OK')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(33): http_status_line(200)
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(47): api_response(Array, 200)
+#4 C:\xampp\htdocs\reagansoft-innovation\api\v1\routes\public.php(154): api_ok(Array)
+#5 C:\xampp\htdocs\reagansoft-innovation\api\v1\routes\public.php(17): public_service_detail('hotel-managemen...')
+#6 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(99): handle_public('GET', Array)
+#7 C:\xampp\htdocs\reagansoft-innovation\_t.php(7): require('C:\\xampp\\htdocs...')
+#8 {main}
+  IP:   URI: /reagansoft-innovation/api/v1/public/services/hotel-management-systems
+[2026-12-29 08:32:31] API unhandled: ErrorException: Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\reagansoft-innovation\_t.php:1) in C:\xampp\htdocs\reagansoft-innovation\config\config.php:496
+Stack trace:
+#0 [internal function]: {closure}(2, 'Cannot modify h...', 'C:\\xampp\\htdocs...', 496)
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(496): header('HTTP/1.1 500 In...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(33): http_status_line(500)
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(52): api_response(Array, 500)
+#4 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(117): api_error('An unexpected s...', 500)
+#5 C:\xampp\htdocs\reagansoft-innovation\_t.php(7): require('C:\\xampp\\htdocs...')
+#6 {main}
+  IP:   URI: /reagansoft-innovation/api/v1/public/services/hotel-management-systems
+[2026-12-29 08:33:29] Session start failed. Verify PHP session.save_path exists and is writable by the web server user.
+  IP:   URI: /reagansoft-innovation/api/v1/public/services/hotel-management-systems
+[2026-12-29 08:33:29] API GET /public/services/hotel-management-systems: ErrorException: Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\reagansoft-innovation\_t2.php:1) in C:\xampp\htdocs\reagansoft-innovation\config\config.php:496
+Stack trace:
+#0 [internal function]: {closure}(2, 'Cannot modify h...', 'C:\\xampp\\htdocs...', 496)
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(496): header('HTTP/1.1 200 OK')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(33): http_status_line(200)
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(47): api_response(Array, 200)
+#4 C:\xampp\htdocs\reagansoft-innovation\api\v1\routes\public.php(154): api_ok(Array)
+#5 C:\xampp\htdocs\reagansoft-innovation\api\v1\routes\public.php(17): public_service_detail('hotel-managemen...')
+#6 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(99): handle_public('GET', Array)
+#7 C:\xampp\htdocs\reagansoft-innovation\_t2.php(7): require('C:\\xampp\\htdocs...')
+#8 {main}
+  IP:   URI: /reagansoft-innovation/api/v1/public/services/hotel-management-systems
+[2026-12-29 08:33:29] API unhandled: ErrorException: Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\reagansoft-innovation\_t2.php:1) in C:\xampp\htdocs\reagansoft-innovation\config\config.php:496
+Stack trace:
+#0 [internal function]: {closure}(2, 'Cannot modify h...', 'C:\\xampp\\htdocs...', 496)
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(496): header('HTTP/1.1 500 In...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(33): http_status_line(500)
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(52): api_response(Array, 500)
+#4 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(117): api_error('An unexpected s...', 500)
+#5 C:\xampp\htdocs\reagansoft-innovation\_t2.php(7): require('C:\\xampp\\htdocs...')
+#6 {main}
+  IP:   URI: /reagansoft-innovation/api/v1/public/services/hotel-management-systems
+[2026-12-29 08:33:40] Session start failed. Verify PHP session.save_path exists and is writable by the web server user.
+  IP:   URI: /reagansoft-innovation/api/v1/public/services/hotel-management-systems
+[2026-12-29 08:33:40] API GET /public/services/hotel-management-systems: ErrorException: Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\reagansoft-innovation\_t2.php:1) in C:\xampp\htdocs\reagansoft-innovation\config\config.php:496
+Stack trace:
+#0 [internal function]: {closure}(2, 'Cannot modify h...', 'C:\\xampp\\htdocs...', 496)
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(496): header('HTTP/1.1 200 OK')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(33): http_status_line(200)
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(47): api_response(Array, 200)
+#4 C:\xampp\htdocs\reagansoft-innovation\api\v1\routes\public.php(154): api_ok(Array)
+#5 C:\xampp\htdocs\reagansoft-innovation\api\v1\routes\public.php(17): public_service_detail('hotel-managemen...')
+#6 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(99): handle_public('GET', Array)
+#7 C:\xampp\htdocs\reagansoft-innovation\_t2.php(7): require('C:\\xampp\\htdocs...')
+#8 {main}
+  IP:   URI: /reagansoft-innovation/api/v1/public/services/hotel-management-systems
+[2026-12-29 08:33:40] API unhandled: ErrorException: Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\reagansoft-innovation\_t2.php:1) in C:\xampp\htdocs\reagansoft-innovation\config\config.php:496
+Stack trace:
+#0 [internal function]: {closure}(2, 'Cannot modify h...', 'C:\\xampp\\htdocs...', 496)
+#1 C:\xampp\htdocs\reagansoft-innovation\config\config.php(496): header('HTTP/1.1 500 In...')
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(33): http_status_line(500)
+#3 C:\xampp\htdocs\reagansoft-innovation\api\v1\lib.php(52): api_response(Array, 500)
+#4 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(117): api_error('An unexpected s...', 500)
+#5 C:\xampp\htdocs\reagansoft-innovation\_t2.php(7): require('C:\\xampp\\htdocs...')
+#6 {main}
+  IP:   URI: /reagansoft-innovation/api/v1/public/services/hotel-management-systems

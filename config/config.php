@@ -9,6 +9,19 @@
 
 declare(strict_types=1);
 
+function rsi_env_store(?string $name = null, $value = null, bool $set = false)
+{
+    static $store = [];
+    if ($set && $name !== null) {
+        $store[$name] = (string)$value;
+        return null;
+    }
+    if ($name === null) {
+        return $store;
+    }
+    return array_key_exists($name, $store) ? $store[$name] : null;
+}
+
 function rsi_load_env(): void
 {
     $file = __DIR__ . '/../.env';
@@ -33,9 +46,23 @@ function rsi_load_env(): void
         if (strlen($value) >= 2 && (($value[0] === '"' && str_ends_with($value, '"')) || ($value[0] === "'" && str_ends_with($value, "'")))) {
             $value = substr($value, 1, -1);
         }
+
+        // Always keep an internal copy (works even when putenv/getenv are disabled on shared hosting).
+        $existingStore = rsi_env_store($name);
+        if ($existingStore === null) {
+            rsi_env_store($name, $value, true);
+        }
+
         $existing = getenv($name);
-        if ($existing === false) {
-            putenv($name . '=' . $value);
+        if ($existing === false || $existing === '') {
+            // Best-effort: make value visible to getenv()/$_ENV where allowed.
+            @putenv($name . '=' . $value);
+            if (!array_key_exists($name, $_ENV)) {
+                $_ENV[$name] = $value;
+            }
+            if (!array_key_exists($name, $_SERVER)) {
+                $_SERVER[$name] = $value;
+            }
         } elseif ($existing !== $value) {
             $GLOBALS['__rsi_env_overrides'][] = $name;
         }
@@ -125,9 +152,31 @@ if (session_status() === PHP_SESSION_NONE) {
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
-    if (!@session_start() || session_status() !== PHP_SESSION_ACTIVE) {
-        log_error('Session start failed. Verify PHP session.save_path exists and is writable by the web server user.');
-    }
+        $savePath = (string)ini_get('session.save_path');
+        if ($savePath !== '' && str_starts_with($savePath, ';')) {
+            $parts = explode(';', $savePath, 2);
+            $savePath = (string)($parts[1] ?? '');
+        }
+        if ($savePath !== '' && !is_dir($savePath)) {
+            @mkdir($savePath, 0775, true);
+        }
+        $started = @session_start();
+        if (!$started || session_status() !== PHP_SESSION_ACTIVE) {
+            $fallback = __DIR__ . '/../storage/sessions';
+            if (!is_dir($fallback)) {
+                @mkdir($fallback, 0775, true);
+            }
+            if (is_dir($fallback) && is_writable($fallback)) {
+                if (session_status() === PHP_SESSION_ACTIVE) {
+                    @session_write_close();
+                }
+                session_save_path($fallback);
+                $started = @session_start();
+            }
+        }
+        if (!$started || session_status() !== PHP_SESSION_ACTIVE) {
+            log_error('Session start failed. Verify PHP session.save_path exists and is writable by the web server user.');
+        }
 }
 
 /* ------------------------------------------------------------------
@@ -247,8 +296,26 @@ define('APP_VERSION', '2.0.0');
 function rsi_env(string $name): ?string
 {
     $v = getenv($name);
-    if ($v === false) { return null; }   // not set at all -> use the default
-    return $v;                          // set, even to '' -> honour it
+    if ($v !== false && $v !== '') {
+        return $v;
+    }
+    if (array_key_exists($name, $_ENV) && $_ENV[$name] !== '' && $_ENV[$name] !== null) {
+        return (string)$_ENV[$name];
+    }
+    if (array_key_exists($name, $_SERVER)) {
+        $sv = $_SERVER[$name];
+        if (is_string($sv) && $sv !== '') return $sv;
+    }
+    // Internal .env store (works when putenv/getenv are disabled by hosting).
+    $stored = rsi_env_store($name);
+    if ($stored !== null && $stored !== '') {
+        return $stored;
+    }
+    // If an empty value was explicitly set in process env, honour it (mirror-disable case).
+    if ($v === '') return '';
+    if (array_key_exists($name, $_ENV) && $_ENV[$name] === '') return '';
+    if ($stored === '') return '';
+    return null; // not set at all -> use the default
 }
 
 $_dbHost = rsi_env('RSI_DB_HOST');
@@ -260,13 +327,19 @@ $_dbPass = rsi_env('RSI_DB_PASS');
 $_dbMirrorUser = rsi_env('RSI_DB_MIRROR_USER');
 $_dbMirrorPass = rsi_env('RSI_DB_MIRROR_PASS');
 
-define('DB_HOST', ($_dbHost !== null) ? $_dbHost : '');
-define('DB_PORT', (int)(($_dbPort !== null && $_dbPort !== '') ? $_dbPort : '3306'));
-define('DB_NAME', ($_dbName !== null) ? $_dbName : '');
+$__dbHostDefault = 'localhost';
+$__dbPortDefault = '3306';
+$__dbNameDefault = 'reagansoft_system';
+$__dbUserDefault = 'reagansoft_system';
+
+define('DB_HOST', ($_dbHost !== null && trim($_dbHost) !== '') ? trim($_dbHost) : $__dbHostDefault);
+define('DB_PORT', (int)(($_dbPort !== null && trim((string)$_dbPort) !== '') ? $_dbPort : $__dbPortDefault));
+define('DB_NAME', ($_dbName !== null && trim($_dbName) !== '') ? trim($_dbName) : $__dbNameDefault);
 // DB_MIRROR: empty string intentionally disables the mirror.
-define('DB_MIRROR', $_dbMirror !== null ? $_dbMirror : '');
-define('DB_USER', ($_dbUser !== null) ? $_dbUser : '');
-define('DB_PASS', ($_dbPass !== null) ? $_dbPass : '');
+define('DB_MIRROR', $_dbMirror !== null ? trim((string)$_dbMirror) : '');
+define('DB_USER', ($_dbUser !== null && trim($_dbUser) !== '') ? trim($_dbUser) : $__dbUserDefault);
+// Password may legitimately be empty in some local setups, but production should set it.
+define('DB_PASS', ($_dbPass !== null) ? (string)$_dbPass : '');
 define('DB_MIRROR_USER', ($_dbMirrorUser !== null) ? $_dbMirrorUser : '');
 define('DB_MIRROR_PASS', ($_dbMirrorPass !== null) ? $_dbMirrorPass : '');
 
@@ -287,31 +360,66 @@ define('LOGIN_LOCK_MINUTES', 15);
  * ------------------------------------------------------------------ */
 function db(): PDO {
     static $pdo = null;
-    if ($pdo === null) {
+    if ($pdo !== null) {
+        return $pdo;
+    }
+
+    $baseOptions = [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   => false,
+        PDO::ATTR_STRINGIFY_FETCHES  => false,
+        PDO::ATTR_TIMEOUT            => 5,
+        PDO::MYSQL_ATTR_INIT_COMMAND => "SET time_zone = '+03:00', NAMES utf8mb4 COLLATE utf8mb4_unicode_ci",
+    ];
+
+    $attempts = [];
+    $host = trim((string)DB_HOST);
+    $port = (int)DB_PORT;
+    $name = trim((string)DB_NAME);
+    $user = trim((string)DB_USER);
+    $pass = (string)DB_PASS;
+
+    $candidates = [];
+    if ($host !== '') {
+        $candidates[] = ['host' => $host, 'port' => $port];
+        // Common shared-hosting mismatch: localhost socket vs 127.0.0.1 TCP, and vice versa.
+        if (strtolower($host) === 'localhost') {
+            $candidates[] = ['host' => '127.0.0.1', 'port' => $port > 0 ? $port : 3306];
+        } elseif ($host === '127.0.0.1') {
+            $candidates[] = ['host' => 'localhost', 'port' => $port > 0 ? $port : 3306];
+        }
+    } else {
+        $candidates[] = ['host' => 'localhost', 'port' => $port > 0 ? $port : 3306];
+    }
+
+    $seen = [];
+    $last = null;
+    foreach ($candidates as $candidate) {
+        $key = strtolower($candidate['host']) . ':' . (string)$candidate['port'];
+        if (isset($seen[$key])) {
+            continue;
+        }
+        $seen[$key] = true;
+        if ($name === '' || $user === '' || $pass === '') {
+            $last = new RuntimeException('Database configuration is incomplete.');
+            break;
+        }
+        $dsn = 'mysql:host=' . $candidate['host'] . ';port=' . (string)$candidate['port'] . ';dbname=' . $name . ';charset=utf8mb4';
         try {
-            if (DB_HOST === '' || DB_NAME === '' || DB_USER === '' || DB_PASS === '') {
-                throw new RuntimeException('Database configuration is incomplete.');
-            }
-            $pdo = new PDO(
-                'mysql:host=' . DB_HOST . ';port=' . (string)DB_PORT . ';dbname=' . DB_NAME . ';charset=utf8mb4',
-                DB_USER,
-                DB_PASS,
-                [
-                    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                    PDO::ATTR_EMULATE_PREPARES   => false,
-                    PDO::ATTR_STRINGIFY_FETCHES  => false,
-                    PDO::ATTR_TIMEOUT            => 5,                       // fail fast, never hang the site
-                    // EAT (UTC+3, no DST) so NOW()/CURDATE()/TIMESTAMP agree with PHP,
-                    // and the same utf8mb4_unicode_ci collation the tables were built with.
-                    PDO::MYSQL_ATTR_INIT_COMMAND => "SET time_zone = '+03:00', NAMES utf8mb4 COLLATE utf8mb4_unicode_ci",
-                ]
-            );
+            $pdo = new PDO($dsn, $user, $pass, $baseOptions);
+            return $pdo;
         } catch (Throwable $e) {
-            db_connection_failed($e);
+            $last = $e;
+            $attempts[] = $candidate['host'] . ':' . (string)$candidate['port'] . ' [' . get_class($e) . ' ' . (string)$e->getCode() . ']';
+            continue;
         }
     }
-    return $pdo;
+
+    if ($attempts !== []) {
+        log_error('Database connection attempts failed: ' . implode(' | ', $attempts));
+    }
+    db_connection_failed($last instanceof Throwable ? $last : new RuntimeException('Database connection failed.'));
 }
 
 /**
