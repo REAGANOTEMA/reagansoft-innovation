@@ -46,7 +46,7 @@ public_head([
         <span class="pf-num">03</span>
         <div class="pf-body">
           <h3>Pay your 75% first payment</h3>
-          <p>Your first payment is <strong>75% of the real quoted price</strong> and is credited in full. Pay by MTN MoMo, Airtel Money, bank transfer or cash, and we confirm it within the day.</p>
+          <p>Your first payment is <strong>75% of the real quoted price</strong> and is credited in full. Pay by MTN MoMo, bank transfer or cash (Airtel is for calls only), and we confirm it within the day.</p>
         </div>
       </div>
       <div class="pf-step">

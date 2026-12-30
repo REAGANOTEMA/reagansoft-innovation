@@ -14,7 +14,7 @@ $nav_items = [
     ['url' => 'index.php', 'label' => 'Home', 'icon' => 'home'],
     ['url' => 'about.php', 'label' => 'About', 'icon' => 'info'],
     ['url' => 'services.php', 'label' => 'Services', 'icon' => 'grid'],
-    ['url' => 'projects.php', 'label' => 'Projects', 'icon' => 'briefcase'],
+    ['url' => 'portfolio.php', 'label' => 'Projects', 'icon' => 'briefcase'],
     ['url' => 'pricing.php', 'label' => 'Pricing', 'icon' => 'tag'],
     ['url' => 'contact.php', 'label' => 'Contact', 'icon' => 'mail'],
 ];
@@ -26,10 +26,10 @@ if (is_logged_in()) {
     if ($user && $user['role'] === 'client') {
         $client_nav = [
             ['url' => 'client/index.php', 'label' => 'Client Portal', 'icon' => 'user'],
-            ['url' => 'client/checkout.php', 'label' => 'Checkout', 'icon' => 'shop'],
+            ['url' => 'checkout.php', 'label' => 'Checkout', 'icon' => 'shop'],
         ];
     }
-    
+
     if ($user && ($user['role'] === 'admin' || $user['role'] === 'staff')) {
         $client_nav = [
             ['url' => 'admin/index.php', 'label' => 'Admin', 'icon' => 'shield'],

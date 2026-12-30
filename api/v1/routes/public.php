@@ -51,45 +51,65 @@ function handle_public(string $method, array $seg): bool
 
 function public_site(): never
 {
-    $pdo = db();
-    $services = $pdo->query(
-        "SELECT * FROM services WHERE status = 'active' ORDER BY sort_order, name"
-    )->fetchAll();
+    try {
+        $pdo = db();
+        $services = $pdo->query(
+            "SELECT * FROM services WHERE status = 'active' ORDER BY sort_order, name"
+        )->fetchAll();
 
-    $portfolio = $pdo->query(
-        "SELECT p.id, p.ref_no, p.title, p.description, p.deliverables, p.cover_art,
-                p.website_url, p.completed_at, p.progress, s.name AS service, s.slug AS service_slug
-         FROM projects p
-         LEFT JOIN services s ON s.id = p.service_id
-         WHERE p.status = 'COMPLETED'
-         ORDER BY p.completed_at DESC, p.id DESC
-         LIMIT 6"
-    )->fetchAll();
+        $portfolio = $pdo->query(
+            "SELECT p.id, p.ref_no, p.title, p.description, p.deliverables, p.cover_art,
+                    p.website_url, p.completed_at, p.progress, s.name AS service, s.slug AS service_slug
+             FROM projects p
+             LEFT JOIN services s ON s.id = p.service_id
+             WHERE p.status = 'COMPLETED'
+             ORDER BY p.completed_at DESC, p.id DESC
+             LIMIT 6"
+        )->fetchAll();
 
-    $stats = [
-        'projects' => (int)$pdo->query("SELECT COUNT(*) FROM projects")->fetchColumn(),
-        'completed' => (int)$pdo->query("SELECT COUNT(*) FROM projects WHERE status = 'COMPLETED'")->fetchColumn(),
-        'clients' => (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role = 'client' AND active = 1")->fetchColumn(),
-        'services' => count($services),
-    ];
+        $stats = [
+            'projects' => (int)$pdo->query("SELECT COUNT(*) FROM projects")->fetchColumn(),
+            'completed' => (int)$pdo->query("SELECT COUNT(*) FROM projects WHERE status = 'COMPLETED'")->fetchColumn(),
+            'clients' => (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role = 'client' AND active = 1")->fetchColumn(),
+            'services' => count($services),
+        ];
 
-    api_ok([
-        'settings' => api_public_settings(),
-        'services' => array_map('api_public_service', $services),
-        'portfolio' => $portfolio,
-        'stats' => $stats,
-        'csrf' => api_csrf_token(),
-        'user' => api_user() ? api_user_public(api_user()) : null,
-        'server_time' => date('c'),
-    ]);
+        api_ok([
+            'settings' => api_public_settings(),
+            'services' => array_map('api_public_service', $services),
+            'portfolio' => $portfolio,
+            'stats' => $stats,
+            'csrf' => api_csrf_token(),
+            'user' => api_user() ? api_user_public(api_user()) : null,
+            'server_time' => date('c'),
+        ]);
+    } catch (DatabaseUnavailable $e) {
+        // Keep the public site usable when the DB is temporarily unavailable.
+        log_error('public_site degraded: database unavailable');
+        api_ok([
+            'settings' => api_public_settings(),
+            'services' => [],
+            'portfolio' => [],
+            'stats' => ['projects' => 0, 'completed' => 0, 'clients' => 0, 'services' => 0],
+            'csrf' => api_csrf_token(),
+            'user' => null,
+            'server_time' => date('c'),
+            'degraded' => true,
+        ]);
+    }
 }
 
 function public_services(): never
 {
-    $rows = db()->query(
-        "SELECT * FROM services WHERE status = 'active' ORDER BY sort_order, name"
-    )->fetchAll();
-    api_ok(array_map('api_public_service', $rows));
+    try {
+        $rows = db()->query(
+            "SELECT * FROM services WHERE status = 'active' ORDER BY sort_order, name"
+        )->fetchAll();
+        api_ok(array_map('api_public_service', $rows));
+    } catch (DatabaseUnavailable $e) {
+        log_error('public_services degraded: database unavailable');
+        api_ok([]);
+    }
 }
 
 function public_service_slug_alias(string $slug): string
@@ -135,36 +155,42 @@ function public_service_slug_alias(string $slug): string
 
 function public_service_detail(string $key): never
 {
-    $pdo = db();
-    if (ctype_digit($key)) {
-        $st = $pdo->prepare("SELECT * FROM services WHERE id = ? AND status = 'active' LIMIT 1");
-        $st->execute([(int)$key]);
-    } else {
-        $canonical = strtolower(trim($key));
-        $st = $pdo->prepare("SELECT * FROM services WHERE slug = ? AND status = 'active' LIMIT 1");
-        $st->execute([$canonical]);
-        $row = $st->fetch();
-        if (!$row) {
-            $slug = public_service_slug_alias($canonical);
-            if ($slug !== $canonical) {
-                $st = $pdo->prepare("SELECT * FROM services WHERE slug = ? AND status = 'active' LIMIT 1");
-                $st->execute([$slug]);
-                $row = $st->fetch();
+    try {
+        $pdo = db();
+        if (ctype_digit($key)) {
+            $st = $pdo->prepare("SELECT * FROM services WHERE id = ? AND status = 'active' LIMIT 1");
+            $st->execute([(int)$key]);
+            $row = $st->fetch();
+        } else {
+            $canonical = strtolower(trim($key));
+            $st = $pdo->prepare("SELECT * FROM services WHERE slug = ? AND status = 'active' LIMIT 1");
+            $st->execute([$canonical]);
+            $row = $st->fetch();
+            if (!$row) {
+                $slug = public_service_slug_alias($canonical);
+                if ($slug !== $canonical) {
+                    $st = $pdo->prepare("SELECT * FROM services WHERE slug = ? AND status = 'active' LIMIT 1");
+                    $st->execute([$slug]);
+                    $row = $st->fetch();
+                }
             }
         }
-    }
-    if (!$row) {
-        throw new ApiException('Service not found.', 404);
-    }
+        if (!$row) {
+            throw new ApiException('Service not found.', 404);
+        }
 
-    $related = $pdo->prepare(
-        "SELECT * FROM services WHERE status = 'active' AND id <> ? ORDER BY sort_order, name LIMIT 3"
-    );
-    $related->execute([(int)$row['id']]);
-    api_ok([
-        'service' => api_public_service($row),
-        'related' => array_map('api_public_service', $related->fetchAll()),
-    ]);
+        $related = $pdo->prepare(
+            "SELECT * FROM services WHERE status = 'active' AND id <> ? ORDER BY sort_order, name LIMIT 3"
+        );
+        $related->execute([(int)$row['id']]);
+        api_ok([
+            'service' => api_public_service($row),
+            'related' => array_map('api_public_service', $related->fetchAll()),
+        ]);
+    } catch (DatabaseUnavailable $e) {
+        log_error('public_service_detail degraded: database unavailable');
+        throw new ApiException('Service information is temporarily unavailable. Please try again shortly.', 503);
+    }
 }
 
 function public_portfolio(): never

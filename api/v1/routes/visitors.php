@@ -159,7 +159,15 @@ function visitor_alert_admins(string $title, string $message): void
 function visitor_track(): never
 {
     api_method('POST');
-    api_require_csrf();
+    try {
+        api_require_csrf();
+    } catch (ApiException $e) {
+        // Anonymous analytics should never break the public site UX.
+        if ($e->status === 419) {
+            api_ok(['tracked' => false]);
+        }
+        throw $e;
+    }
 
     $nowTs = time();
     $window = (int)($_SESSION['visitor_track_window'] ?? 0);

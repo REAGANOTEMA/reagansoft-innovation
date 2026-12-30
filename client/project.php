@@ -1,14 +1,17 @@
 <?php
 require __DIR__ . '/../config/config.php';
-require_client();
+require_login();
 
 $pdo = db();
 $id = (int)($_GET['id'] ?? 0);
+$viewer = current_user();
+$isOwner = ($viewer['role'] ?? '') === 'client';
+$isStaffView = in_array(($viewer['role'] ?? ''), ['admin', 'staff'], true);
 
 // The signed-in client, kept in one place because the payment gate
 // below needs it several times. current_user() caches its row, so this
 // costs nothing.
-$userForGate = current_user();
+$userForGate = $viewer;
 
 $st = $pdo->prepare("SELECT p.*, c.full_name AS client_name, c.company, s.name AS service, a.full_name AS assigned_name
                      FROM projects p
@@ -19,7 +22,8 @@ $st = $pdo->prepare("SELECT p.*, c.full_name AS client_name, c.company, s.name A
 $st->execute([$id]);
 $project = $st->fetch();
 
-if (!$project || (int)$project['client_id'] !== (int)current_user()['id']) {
+$canView = $project && (($isOwner && (int)$project['client_id'] === (int)$viewer['id']) || $isStaffView);
+if (!$canView) {
     // Another client's project is reported exactly like a missing one, so
     // the URL cannot be used to probe for other people's project ids.
     dashboard_not_found(
@@ -40,6 +44,10 @@ if (!in_array($tab, $allowedTabs, true)) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
     $action = $_POST['action'] ?? '';
+    if (!$isOwner) {
+        set_errors(['Only the project owner can perform this action.']);
+        redirect(app_url('client/project.php?id=' . $id . '&tab=' . $tab));
+    }
 
     if ($action === 'send_message') {
         $message = trim($_POST['message'] ?? '');
@@ -50,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             $pdo->prepare(
                 "INSERT INTO project_messages (project_id, sender_id, sender_role, message, is_internal) VALUES (?,?,'client',?,0)"
-            )->execute([$id, (int)current_user()['id'], $message]);
+            )->execute([$id, (int)$viewer['id'], $message]);
             audit('message_sent', 'project', $id, 'Client sent a message');
             notify_staff('New message on ' . $project['ref_no'], $project['title'] . ': ' . truncate($message, 120), 'project', $id);
             flash('success', 'Message sent.');

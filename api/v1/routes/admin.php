@@ -1035,9 +1035,12 @@ function admin_payment_update(array $user, string $id): never
         if ($payment['status'] !== 'pending') throw new ApiException('This payment has already been processed.', 409);
 
         if ($action === 'confirm') {
+            $newPaid = (float)$payment['amount_paid'] + (float)$payment['amount'];
+            if ($newPaid > ((float)$payment['total'] + 0.01)) {
+                throw new ApiException('This payment exceeds the outstanding invoice balance.', 422);
+            }
             $pdo->prepare("UPDATE payments SET status='confirmed', confirmed_at=NOW(), received_by=? WHERE id=?")
                 ->execute([(int)$user['id'], (int)$id]);
-            $newPaid = (float)$payment['amount_paid'] + (float)$payment['amount'];
             $newStatus = $newPaid >= (float)$payment['total'] ? 'paid' : 'partially_paid';
             $pdo->prepare('UPDATE invoices SET amount_paid = ?, status = ? WHERE id = ?')
                 ->execute([$newPaid, $newStatus, (int)$payment['inv_id']]);

@@ -299,11 +299,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $ist = $pdo->prepare('SELECT * FROM invoices WHERE id = ? AND project_id = ?');
         $ist->execute([$invId, $id]);
         $inv = $ist->fetch();
-        if ($inv && $amount > 0) {
+        $outstanding = $inv ? max(0, (float)$inv['total'] - (float)$inv['amount_paid']) : 0.0;
+        if ($inv && $amount > 0 && $amount <= ($outstanding + 0.01)) {
             if ($decision === 'pending') {
                 $pdo->prepare("INSERT INTO payments (invoice_id, amount, method, reference, status, received_by, notes) VALUES (?,?,?,?, 'pending', ?, 'Recorded by staff awaiting confirmation')")
                     ->execute([$invId, $amount, $method, $reference ?: null, (int)$me['id']]);
                 audit('payment_recorded', 'invoice', $invId, 'Pending payment of ' . $amount);
+                notify((int)$project['client_id'], 'Payment submitted', 'A payment of ' . money($amount, settings('currency')) . ' was recorded for ' . $inv['invoice_no'] . ' and is awaiting confirmation.', 'invoice', (int)$inv['project_id']);
                 flash('success', 'Pending payment recorded for ' . $inv['invoice_no'] . '. Confirmation will finalise it.');
             } else {
                 $pdo->beginTransaction();
@@ -318,7 +320,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 flash('success', 'Payment confirmed on ' . $inv['invoice_no'] . '. Invoice is now ' . $newStatus . '.');
             }
         } else {
-            set_errors(['Payment could not be recorded.']);
+            set_errors(['Payment could not be recorded. Check amount and outstanding balance.']);
         }
         redirect(app_url($return . '&tab=invoice'));
     }

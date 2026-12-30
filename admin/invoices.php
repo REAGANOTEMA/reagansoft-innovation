@@ -23,11 +23,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $inv = $pdo->prepare('SELECT i.*, p.client_id, p.id AS project_id FROM invoices i JOIN projects p ON p.id = i.project_id WHERE i.id = ?');
         $inv->execute([$invId]);
         $inv = $inv->fetch();
-        if ($inv && $amount > 0) {
+        $outstanding = $inv ? max(0, (float)$inv['total'] - (float)$inv['amount_paid']) : 0.0;
+        if ($inv && $amount > 0 && $amount <= ($outstanding + 0.01)) {
             if ($decision === 'pending') {
                 $pdo->prepare("INSERT INTO payments (invoice_id, amount, method, reference, status, received_by, notes) VALUES (?,?,?,?, 'pending', ?, 'Recorded by staff awaiting confirmation')")
                     ->execute([$invId, $amount, $method, $reference, (int)$me['id']]);
                 audit('payment_recorded', 'invoice', $invId, 'Pending payment of ' . $amount . ' on ' . $inv['invoice_no']);
+                notify((int)$inv['client_id'], 'Payment submitted', 'A payment of ' . money($amount, settings('currency')) . ' was recorded for ' . $inv['invoice_no'] . ' and is awaiting confirmation.', 'invoice', (int)$inv['project_id']);
                 flash('success', 'Pending payment recorded for ' . $inv['invoice_no'] . '.');
             } else {
                 $pdo->beginTransaction();
@@ -42,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 flash('success', 'Payment confirmed on ' . $inv['invoice_no'] . '. Invoice is now ' . str_replace('_', ' ', $newStatus) . '.');
             }
         } else {
-            set_errors(['Payment could not be recorded.']);
+            set_errors(['Payment could not be recorded. Check amount and outstanding balance.']);
         }
         redirect(app_url('admin/invoices.php'));
     }
@@ -50,7 +52,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'decide_payment') {
         $payId = (int)($_POST['payment_id'] ?? 0);
         $decision = $_POST['decision'] ?? '';
-        $p = $pdo->query('SELECT p.*, i.invoice_no, i.total, i.amount_paid, i.id AS invoice_id FROM payments p JOIN invoices i ON i.id = p.invoice_id WHERE p.id = ' . $payId)->fetch();
+        $stP = $pdo->prepare('SELECT p.*, i.invoice_no, i.total, i.amount_paid, i.id AS invoice_id, i.client_id, i.project_id FROM payments p JOIN invoices i ON i.id = p.invoice_id WHERE p.id = ? LIMIT 1');
+        $stP->execute([$payId]);
+        $p = $stP->fetch();
         if ($p) {
             if ($decision === 'confirm' && $p['status'] === 'pending') {
                 $pdo->beginTransaction();
@@ -59,11 +63,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $newStatus = $newPaid >= (float)$p['total'] ? 'paid' : 'partially_paid';
                 $pdo->prepare('UPDATE invoices SET amount_paid = ?, status = ? WHERE id = ?')->execute([$newPaid, $newStatus, $p['invoice_id']]);
                 $pdo->commit();
-                audit('payment_confirmed', 'invoice', $p['invoice_id'], 'Payment of ' . $p['amount'] . ' confirmed on ' . $p['invoice_no']);
+                audit('payment_confirmed', 'invoice', (int)$p['invoice_id'], 'Payment of ' . $p['amount'] . ' confirmed on ' . $p['invoice_no']);
+                notify((int)$p['client_id'], 'Payment confirmed', 'Payment of ' . money((float)$p['amount'], settings('currency')) . ' confirmed on ' . $p['invoice_no'] . '.', 'invoice', (int)$p['project_id']);
                 flash('success', 'Payment confirmed. ' . $p['invoice_no'] . ' is now ' . str_replace('_', ' ', $newStatus) . '.');
             } elseif ($decision === 'reject' && $p['status'] === 'pending') {
                 $pdo->prepare("UPDATE payments SET status = 'rejected' WHERE id = ?")->execute([$payId]);
-                audit('payment_rejected', 'invoice', $p['invoice_id'], 'Payment of ' . $p['amount'] . ' rejected on ' . $p['invoice_no']);
+                audit('payment_rejected', 'invoice', (int)$p['invoice_id'], 'Payment of ' . $p['amount'] . ' rejected on ' . $p['invoice_no']);
+                notify((int)$p['client_id'], 'Payment not confirmed', 'We could not confirm your payment for ' . $p['invoice_no'] . '. Please contact support with your reference.', 'warning', (int)$p['project_id']);
                 flash('success', 'Payment rejected.');
             } else {
                 set_errors(['Unsupported payment action.']);

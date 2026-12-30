@@ -30,7 +30,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ->execute([$projectId, $assignee, $title, $priority, $due, (int)$me['id'], 'TODO']);
         $taskId = (int)$pdo->lastInsertId();
         audit('task_created', 'project_tasks', $taskId, 'Created task "' . $title . '"');
-        $pr = $pdo->query('SELECT client_id, title FROM projects WHERE id = ' . $projectId)->fetch();
+        $prSt = $pdo->prepare('SELECT client_id, title FROM projects WHERE id = ? LIMIT 1');
+        $prSt->execute([$projectId]);
+        $pr = $prSt->fetch();
         if ($pr) {
             notify((int)$pr['client_id'], 'New task added', 'A new task was added to your project "' . $pr['title'] . '".', 'task', $projectId);
         }
@@ -42,12 +44,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $taskId = (int)($_POST['task_id'] ?? 0);
         $status = $_POST['status'] ?? '';
         if (in_array($status, ['TODO', 'IN_PROGRESS', 'REVIEW', 'COMPLETED'], true)) {
-            $t = $pdo->query('SELECT project_id, title FROM project_tasks WHERE id = ' . $taskId)->fetch();
+            $stTask = $pdo->prepare('SELECT id, project_id, title FROM project_tasks WHERE id = ? LIMIT 1');
+            $stTask->execute([$taskId]);
+            $t = $stTask->fetch();
             if ($t) {
                 $pdo->prepare('UPDATE project_tasks SET status = ? WHERE id = ?')->execute([$status, $taskId]);
                 if ($status === 'COMPLETED') {
                     $pdo->prepare('UPDATE project_tasks SET progress = 100 WHERE id = ?')->execute([$taskId]);
-                    notify($t['project_id'] > 0 ? (int)$pdo->query('SELECT client_id FROM projects WHERE id = ' . $t['project_id'])->fetch()['client_id'] : 0, 'Task completed', 'Task "' . $t['title'] . '" was completed.', 'task', (int)$t['project_id']);
+                    $pSt = $pdo->prepare('SELECT client_id, title FROM projects WHERE id = ? LIMIT 1');
+                    $pSt->execute([(int)$t['project_id']]);
+                    $proj = $pSt->fetch();
+                    if ($proj) {
+                        notify((int)$proj['client_id'], 'Task completed', 'Task "' . $t['title'] . '" was completed for project "' . $proj['title'] . '".', 'task', (int)$t['project_id']);
+                    }
                 }
                 audit('task_status_changed', 'project_tasks', $taskId, 'Set task to ' . $status);
                 flash('success', 'Task updated.');

@@ -196,16 +196,22 @@ function api_csrf_token(): string
 function api_require_csrf(): void
 {
     $jsonToken = null;
-    if (str_contains(strtolower((string)($_SERVER['CONTENT_TYPE'] ?? '')), 'application/json')) {
-        $rawBody = file_get_contents('php://input');
-        if (is_string($rawBody) && $rawBody !== '') {
-            $decodedBody = json_decode($rawBody, true);
-            if (is_array($decodedBody) && isset($decodedBody['csrf']) && is_string($decodedBody['csrf'])) {
-                $jsonToken = $decodedBody['csrf'];
-            }
+    $contentType = strtolower((string)($_SERVER['CONTENT_TYPE'] ?? ''));
+    $provided = (string)($_SERVER['HTTP_X_CSRF_TOKEN'] ?? ($_POST['csrf'] ?? ''));
+    if ($provided === '' && str_contains($contentType, 'application/json')) {
+        try {
+            $decodedBody = api_body();
+        } catch (ApiException $e) {
+            // Invalid JSON is reported by the endpoint body parser.
+            $decodedBody = [];
+        }
+        if (is_array($decodedBody) && isset($decodedBody['csrf']) && is_string($decodedBody['csrf'])) {
+            $jsonToken = $decodedBody['csrf'];
         }
     }
-    $provided = (string)($_SERVER['HTTP_X_CSRF_TOKEN'] ?? ($_POST['csrf'] ?? $jsonToken ?? ''));
+    if ($provided === '') {
+        $provided = (string)($jsonToken ?? '');
+    }
     $expected = (string)($_SESSION['csrf'] ?? '');
     if ($provided === '' || $expected === '' || !hash_equals($expected, $provided)) {
         log_error('API CSRF rejected: cookie=' . (!empty($_COOKIE[session_name()]) ? 'present' : 'missing')

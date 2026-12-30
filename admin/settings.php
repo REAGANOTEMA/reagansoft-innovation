@@ -51,14 +51,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo->beginTransaction();
         $up = $pdo->prepare('INSERT INTO settings (setting_key, setting_value) VALUES (?,?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)');
         foreach ($ALLOWED as $key) {
+            // Preserve keys not present in this form (prevents accidental wiping).
+            if ($key !== 'registration_open' && !array_key_exists($key, $_POST)) {
+                continue;
+            }
             $val = trim((string)($_POST[$key] ?? ''));
-        if ($key === 'invoices_due_days') {
-            $val = (string)max(1, (int)$val);
-        } elseif ($key === 'projects_delivered_count') {
-            $val = (string)max(0, (int)$val);
-        } elseif (in_array($key, ['tax_percent', 'project_deposit'], true)) {
-            $val = (string)max(0, (float)$val);
-        }
+            if ($key === 'invoices_due_days') {
+                $val = (string)max(1, (int)$val);
+            } elseif ($key === 'projects_delivered_count') {
+                $val = (string)max(0, (int)$val);
+            } elseif (in_array($key, ['tax_percent', 'project_deposit'], true)) {
+                $val = (string)max(0, (float)$val);
+            }
             if ($key === 'registration_open') { $val = isset($_POST['registration_open']) ? '1' : '0'; }
             $up->execute([$key, $val]);
         }

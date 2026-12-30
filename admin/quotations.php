@@ -15,11 +15,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $quoteId = (int)($_POST['quotation_id'] ?? 0);
         $status = $_POST['status'] ?? '';
         if (in_array($status, ['draft', 'sent', 'accepted', 'rejected', 'expired', 'cancelled'], true)) {
-            $qu = $pdo->query('SELECT project_id, quotation_no FROM quotations WHERE id = ' . $quoteId)->fetch();
+            $qst = $pdo->prepare('SELECT q.*, p.client_id, p.title AS project_title FROM quotations q JOIN projects p ON p.id = q.project_id WHERE q.id = ? LIMIT 1');
+            $qst->execute([$quoteId]);
+            $qu = $qst->fetch();
             if ($qu) {
                 $pdo->prepare('UPDATE quotations SET status = ? WHERE id = ?')->execute([$status, $quoteId]);
                 if ($status === 'accepted') {
                     $pdo->prepare("UPDATE projects SET status = 'QUOTATION' WHERE id = ? AND status IN ('NEW','REVIEWING')")->execute([(int)$qu['project_id']]);
+                    try {
+                        $pdo->beginTransaction();
+                        sync_first_payment_invoice($pdo, (int)$qu['project_id'], (int)$qu['client_id'], (float)$qu['total'], 'Accepted quotation');
+                        $pdo->commit();
+                    } catch (Throwable $e) {
+                        if ($pdo->inTransaction()) $pdo->rollBack();
+                        log_error('quotation accept sync: ' . $e->getMessage());
+                    }
+                    notify((int)$qu['client_id'], 'Quotation accepted', 'Quotation ' . $qu['quotation_no'] . ' for "' . $qu['project_title'] . '" was accepted and the first-payment invoice was updated.', 'success', (int)$qu['project_id']);
+                } elseif ($status === 'rejected') {
+                    notify((int)$qu['client_id'], 'Quotation update', 'Quotation ' . $qu['quotation_no'] . ' for "' . $qu['project_title'] . '" was marked as rejected.', 'warning', (int)$qu['project_id']);
                 }
                 audit('quotation_updated', 'quotation', $quoteId, $qu['quotation_no'] . ' marked ' . $status);
                 flash('success', 'Quotation updated.');
