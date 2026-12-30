@@ -58,7 +58,7 @@ Get-ChildItem -LiteralPath $root -Filter '*.php' -File | ForEach-Object {
 }
 
 # Remove files that must never leave the private local environment.
-foreach ($forbidden in @('.env', '.env.local', '.env.production')) {
+foreach ($forbidden in @('.env', '.env.local', '.env.production', 'config\env.php', 'config\env.local.php')) {
     $candidate = Join-Path $stage $forbidden
     if (Test-Path -LiteralPath $candidate) { Remove-Item -LiteralPath $candidate -Force }
 }

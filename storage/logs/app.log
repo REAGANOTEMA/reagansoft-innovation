@@ -1210,3 +1210,33 @@ Stack trace:
   IP: 127.0.0.1  URI: /api/v1/client/notifications
 [2026-12-30 09:33:57] API CSRF rejected: cookie=missing, session=active, expected_len=0, provided_len=0
   IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 12:45:07] Database connection attempts failed: nonexistent-db-host.invalid:3306 [PDOException 2002]
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=%2Fpublic%2Fportfolio
+[2026-12-30 12:45:07] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Server environment variables differ from and override .env for: RSI_DB_HOST. Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=%2Fpublic%2Fportfolio
+[2026-12-30 12:45:07] public_portfolio degraded: database unavailable
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=%2Fpublic%2Fportfolio
+[2026-12-30 12:45:07] Database connection attempts failed: nonexistent-db-host.invalid:3306 [PDOException 2002]
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=%2Fpublic%2Fportfolio%2F1
+[2026-12-30 12:45:07] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Server environment variables differ from and override .env for: RSI_DB_HOST. Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=%2Fpublic%2Fportfolio%2F1
+[2026-12-30 12:45:07] public_portfolio_detail degraded: database unavailable
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=%2Fpublic%2Fportfolio%2F1
+[2026-12-30 12:45:07] Database connection attempts failed: nonexistent-db-host.invalid:3306 [PDOException 2002]
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=%2Fpublic%2Fsite
+[2026-12-30 12:45:07] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Server environment variables differ from and override .env for: RSI_DB_HOST. Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=%2Fpublic%2Fsite
+[2026-12-30 12:45:07] public_site degraded: database unavailable
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=%2Fpublic%2Fsite
+[2026-12-30 12:45:07] Database connection attempts failed: nonexistent-db-host.invalid:3306 [PDOException 2002]
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=%2Fpublic%2Fsite
+[2026-12-30 12:45:07] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Server environment variables differ from and override .env for: RSI_DB_HOST. Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=%2Fpublic%2Fsite
+[2026-12-30 12:45:07] settings() fallback: The database is temporarily unavailable.
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=%2Fpublic%2Fsite
+[2026-12-30 12:45:07] Database connection attempts failed: nonexistent-db-host.invalid:3306 [PDOException 2002]
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=%2Fpublic%2Fservices
+[2026-12-30 12:45:07] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Server environment variables differ from and override .env for: RSI_DB_HOST. Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=%2Fpublic%2Fservices
+[2026-12-30 12:45:07] public_services degraded: database unavailable
+  IP: 127.0.0.1  URI: /api/v1/index.php?route=%2Fpublic%2Fservices

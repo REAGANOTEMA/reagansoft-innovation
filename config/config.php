@@ -22,49 +22,82 @@ function rsi_env_store(?string $name = null, $value = null, bool $set = false)
     return array_key_exists($name, $store) ? $store[$name] : null;
 }
 
+function rsi_put_server_env(string $name, string $value): void
+{
+    $existing = getenv($name);
+    if ($existing === false || $existing === '') {
+        // Best-effort: make value visible to getenv()/$_ENV where allowed.
+        @putenv($name . '=' . $value);
+        if (!array_key_exists($name, $_ENV)) {
+            $_ENV[$name] = $value;
+        }
+        if (!array_key_exists($name, $_SERVER)) {
+            $_SERVER[$name] = $value;
+        }
+    } elseif ($existing !== $value) {
+        $GLOBALS['__rsi_env_overrides'][] = $name;
+    }
+}
+
 function rsi_load_env(): void
 {
+    // Primary source: the private .env next to config/. Optional fallback:
+    // config/env.php, a plain PHP file returning an array, for hosts or
+    // upload workflows that drop dotfiles. Neither file is web-readable.
     $file = __DIR__ . '/../.env';
-    if (!is_file($file) || !is_readable($file)) {
-        return;
-    }
-    $lines = @file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-    if ($lines === false) {
-        return;
-    }
-    foreach ($lines as $line) {
-        $line = trim($line);
-        if ($line === '' || str_starts_with($line, '#') || !str_contains($line, '=')) {
-            continue;
-        }
-        [$name, $value] = explode('=', $line, 2);
-        $name = trim($name);
-        $value = trim($value);
-        if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $name)) {
-            continue;
-        }
-        if (strlen($value) >= 2 && (($value[0] === '"' && str_ends_with($value, '"')) || ($value[0] === "'" && str_ends_with($value, "'")))) {
-            $value = substr($value, 1, -1);
-        }
+    if (is_file($file) && is_readable($file)) {
+        $lines = @file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if ($lines !== false) {
+            foreach ($lines as $line) {
+                $line = trim($line);
+                if ($line === '' || str_starts_with($line, '#') || !str_contains($line, '=')) {
+                    continue;
+                }
+                [$name, $value] = explode('=', $line, 2);
+                $name = trim($name);
+                $value = trim($value);
+                if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $name)) {
+                    continue;
+                }
+                if (strlen($value) >= 2 && (($value[0] === '"' && str_ends_with($value, '"')) || ($value[0] === "'" && str_ends_with($value, "'")))) {
+                    $value = substr($value, 1, -1);
+                }
 
-        // Always keep an internal copy (works even when putenv/getenv are disabled on shared hosting).
-        $existingStore = rsi_env_store($name);
-        if ($existingStore === null) {
-            rsi_env_store($name, $value, true);
+                // Always keep an internal copy (works even when putenv/getenv are disabled on shared hosting).
+                if (rsi_env_store($name) === null) {
+                    rsi_env_store($name, $value, true);
+                }
+                rsi_put_server_env($name, $value);
+            }
         }
+    }
 
-        $existing = getenv($name);
-        if ($existing === false || $existing === '') {
-            // Best-effort: make value visible to getenv()/$_ENV where allowed.
-            @putenv($name . '=' . $value);
-            if (!array_key_exists($name, $_ENV)) {
-                $_ENV[$name] = $value;
+    $fallback = __DIR__ . '/env.php';
+    if (is_file($fallback) && is_readable($fallback)) {
+        $values = @include $fallback;
+        if (is_array($values)) {
+            foreach ($values as $name => $value) {
+                if (!is_string($name) || !preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $name)) {
+                    continue;
+                }
+                if (!is_scalar($value)) {
+                    continue;
+                }
+                $value = (string)$value;
+                // .env and real server environment variables take precedence.
+                if (rsi_env_store($name) !== null) {
+                    continue;
+                }
+                $existing = getenv($name);
+                if ($existing !== false && $existing !== '') {
+                    if ($existing !== $value) {
+                        $GLOBALS['__rsi_env_overrides'][] = $name;
+                    }
+                    continue;
+                }
+                rsi_env_store($name, $value, true);
+                rsi_put_server_env($name, $value);
             }
-            if (!array_key_exists($name, $_SERVER)) {
-                $_SERVER[$name] = $value;
-            }
-        } elseif ($existing !== $value) {
-            $GLOBALS['__rsi_env_overrides'][] = $name;
         }
     }
 }

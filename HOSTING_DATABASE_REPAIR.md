@@ -30,6 +30,13 @@ root `.htaccess` blocks web access to `.env`; set file permissions to 600
 where supported. The downloadable ZIP intentionally does not contain your
 plaintext passwords.
 
+If your upload tool or archive extractor skips hidden (dot) files, the
+application also reads `config/env.php`, a plain PHP file returning the same
+keys as an array (`<?php return ['RSI_DB_HOST' => '...', ...];`). `.env` and
+real server environment variables take precedence. `config/env.php` is
+git-ignored, its folder is denied to the web, and packaging strips it from
+the general upload archive. Either one fully configures the connection.
+
 ## Which database is primary
 
 - `reagansoft_system` is the live application database. The API reads and

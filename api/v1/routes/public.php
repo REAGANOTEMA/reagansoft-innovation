@@ -342,29 +342,34 @@ function public_review_submit(): never
 
 function public_portfolio(): never
 {
-    $pdo = db();
-    $category = trim((string)($_GET['category'] ?? ''));
-    $sql = "SELECT p.id, p.ref_no, p.title, p.description, p.deliverables, p.cover_art,
-                   p.website_url, p.completed_at, p.progress, p.status,
-                   s.name AS service, s.slug AS service_slug
-            FROM projects p LEFT JOIN services s ON s.id = p.service_id
-            WHERE p.status = 'COMPLETED'";
-    $params = [];
-    if ($category !== '') {
-        $sql .= ' AND (s.slug = ? OR p.cover_art = ?)';
-        $params = [$category, $category];
+    try {
+        $pdo = db();
+        $category = trim((string)($_GET['category'] ?? ''));
+        $sql = "SELECT p.id, p.ref_no, p.title, p.description, p.deliverables, p.cover_art,
+                       p.website_url, p.completed_at, p.progress, p.status,
+                       s.name AS service, s.slug AS service_slug
+                FROM projects p LEFT JOIN services s ON s.id = p.service_id
+                WHERE p.status = 'COMPLETED'";
+        $params = [];
+        if ($category !== '') {
+            $sql .= ' AND (s.slug = ? OR p.cover_art = ?)';
+            $params = [$category, $category];
+        }
+        $sql .= ' ORDER BY p.completed_at DESC, p.id DESC';
+        $st = $pdo->prepare($sql);
+        $st->execute($params);
+        $rows = $st->fetchAll();
+
+        $cats = $pdo->query(
+            "SELECT DISTINCT s.slug, s.name FROM projects p JOIN services s ON s.id = p.service_id
+             WHERE p.status = 'COMPLETED' ORDER BY s.name"
+        )->fetchAll();
+
+        api_ok(['projects' => $rows, 'categories' => $cats]);
+    } catch (DatabaseUnavailable $e) {
+        log_error('public_portfolio degraded: database unavailable');
+        api_ok(['projects' => [], 'categories' => [], 'degraded' => true]);
     }
-    $sql .= ' ORDER BY p.completed_at DESC, p.id DESC';
-    $st = $pdo->prepare($sql);
-    $st->execute($params);
-    $rows = $st->fetchAll();
-
-    $cats = $pdo->query(
-        "SELECT DISTINCT s.slug, s.name FROM projects p JOIN services s ON s.id = p.service_id
-         WHERE p.status = 'COMPLETED' ORDER BY s.name"
-    )->fetchAll();
-
-    api_ok(['projects' => $rows, 'categories' => $cats]);
 }
 
 function public_portfolio_detail(string $id): never
@@ -372,19 +377,24 @@ function public_portfolio_detail(string $id): never
     if (!ctype_digit($id)) {
         throw new ApiException('Invalid project reference.', 400);
     }
-    $st = db()->prepare(
-        "SELECT p.id, p.ref_no, p.title, p.description, p.requirements, p.deliverables,
-                p.cover_art, p.website_url, p.completed_at, p.started_at, p.progress,
-                p.status, s.name AS service, s.slug AS service_slug
-         FROM projects p LEFT JOIN services s ON s.id = p.service_id
-         WHERE p.id = ? AND p.status = 'COMPLETED' LIMIT 1"
-    );
-    $st->execute([(int)$id]);
-    $row = $st->fetch();
-    if (!$row) {
-        throw new ApiException('Project not found.', 404);
+    try {
+        $st = db()->prepare(
+            "SELECT p.id, p.ref_no, p.title, p.description, p.requirements, p.deliverables,
+                    p.cover_art, p.website_url, p.completed_at, p.started_at, p.progress,
+                    p.status, s.name AS service, s.slug AS service_slug
+             FROM projects p LEFT JOIN services s ON s.id = p.service_id
+             WHERE p.id = ? AND p.status = 'COMPLETED' LIMIT 1"
+        );
+        $st->execute([(int)$id]);
+        $row = $st->fetch();
+        if (!$row) {
+            throw new ApiException('Project not found.', 404);
+        }
+        api_ok($row);
+    } catch (DatabaseUnavailable $e) {
+        log_error('public_portfolio_detail degraded: database unavailable');
+        api_ok(null);
     }
-    api_ok($row);
 }
 
 function public_contact(): never

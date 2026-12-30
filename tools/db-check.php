@@ -43,6 +43,10 @@ function head(string $title): void {
 head('Connection');
 /* ------------------------------------------------------------------ */
 line('PHP', PHP_VERSION . ' (' . PHP_SAPI . ')');
+$envFile = is_file(__DIR__ . '/../.env');
+$envPhp = is_file(__DIR__ . '/../config/env.php');
+line('Config .env', $envFile ? 'present' : 'absent', $envFile || $envPhp ? 'ok' : 'warn');
+line('Config config/env.php', $envPhp ? 'present' : 'absent', $envFile || $envPhp ? 'ok' : 'warn');
 line('App database', DB_NAME);
 
 try {
