@@ -35,15 +35,30 @@ export function ServiceDetail() {
   const fallback = services.find((item) => item.slug === slug) ?? services.find((item) => item.slug === canonical);
   const { data, loading, error, reload } = useApi<{ service: Service; related: Service[] }>(`public/services/${encodeURIComponent(slug)}`);
 
-  const service = fallback ?? data?.service;
-  const related = data?.related ?? services.filter((item) => item.id !== service?.id).slice(0, 3);
   const catalogue = catalogueServiceBySlug(slug) ?? (slug !== canonical ? catalogueServiceBySlug(canonical) : undefined);
+  const service = fallback ?? data?.service ?? (catalogue ? {
+    id: 0,
+    name: catalogue.name,
+    slug: catalogue.slug,
+    description: `${catalogue.intro} ${catalogue.description.join(' ')}`,
+    price_min: 0,
+    price_max: null,
+    currency: settings.currency || 'UGX',
+    pricing_type: catalogue.priceLabel === 'Contact for a quote' ? 'contact_for_quote' : 'starting_from',
+    price_note: catalogue.priceNote,
+    price_display: catalogue.priceLabel,
+    price_short: catalogue.priceLabel,
+    features: catalogue.capabilities,
+    delivery_days: null,
+    icon: catalogue.icon,
+  } as Service : undefined);
+  const related = data?.related ?? services.filter((item) => item.id !== service?.id).slice(0, 3);
   const displayName = catalogue?.name ?? service?.name ?? 'Service';
   const displayDescription = catalogue
     ? `${catalogue.intro} ${catalogue.description.join(' ')}`
     : service?.description;
   const detailFeatures = catalogue?.capabilities?.length ? catalogue.capabilities : (service?.features ?? []);
-  const isReferenceLine = Boolean(service && service.name !== displayName);
+  const isReferenceLine = Boolean(service && catalogue && service.name !== displayName && service.id !== 0);
   const photos = useMemo(() => {
     if (catalogue) return [catalogue.image, ...catalogue.gallery].map((key) => ({ src: media(key), alt: mediaAlt(key) }));
     if (service) return [{ src: serviceMedia(service.slug, service.icon), alt: `${displayName} at Reagansoft Innovation` }];
@@ -78,6 +93,8 @@ export function ServiceDetail() {
     );
   }
 
+  const dbUnavailable = !data?.service && !!catalogue;
+
   return (
     <>
       <section className="relative overflow-hidden border-b border-brand-100 bg-brand-50/40 pb-14 pt-8">
@@ -98,6 +115,7 @@ export function ServiceDetail() {
               </span>
               <h1 className="h1 mt-5 max-w-3xl text-navy-900">{displayName}</h1>
               <p className="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-ink-muted">{displayDescription}</p>
+              {dbUnavailable && <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-[12px] text-amber-800 ring-1 ring-amber-200">Live pricing/details are temporarily unavailable; showing our service catalogue. Contact us for a written quote.</p>}
               <div className="mt-6 flex flex-wrap items-center gap-2">
                 <Badge tone="blue">{catalogue?.priceLabel === 'Contact for a quote' ? catalogue.priceLabel : service.price_short}</Badge>
                 {service.delivery_days && <Badge tone="cyan"><Clock3 className="h-3 w-3" /> About {service.delivery_days} days</Badge>}
@@ -190,13 +208,15 @@ export function ServiceDetail() {
                 <Link to={`/contact?service=${encodeURIComponent(displayName)}`} className="btn-primary mt-5 w-full">
                   {catalogue?.enquiryCta ?? 'Request a written quote'} <ArrowRight className="h-4 w-4" />
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => { addService(service); push('success', `${service.name} added to your quote basket.`); }}
-                  className="btn-ghost mt-2 w-full"
-                >
-                  {isReferenceLine ? `Add ${service.name} to basket` : 'Add to quote basket'}
-                </button>
+                {service.id > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => { addService(service); push('success', `${service.name} added to your quote basket.`); }}
+                    className="btn-ghost mt-2 w-full"
+                  >
+                    {isReferenceLine ? `Add ${service.name} to basket` : 'Add to quote basket'}
+                  </button>
+                )}
                 <Link to="/cart" className="btn-ghost mt-2 w-full">Review quote basket</Link>
                 <Link to={`/register?service=${encodeURIComponent(displayName)}`} className="btn-ghost mt-2 w-full">
                   Start this project

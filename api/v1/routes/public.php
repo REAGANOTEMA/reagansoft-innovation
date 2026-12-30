@@ -189,7 +189,7 @@ function public_service_detail(string $key): never
         ]);
     } catch (DatabaseUnavailable $e) {
         log_error('public_service_detail degraded: database unavailable');
-        throw new ApiException('Service information is temporarily unavailable. Please try again shortly.', 503);
+        api_ok(['service' => null, 'related' => [], 'degraded' => true]);
     }
 }
 
