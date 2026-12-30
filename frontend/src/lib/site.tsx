@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { api } from './api';
+import { FALLBACK_SERVICES } from '../data/fallbackServices';
 import type { Project, Service, Settings, SiteData } from './types';
 
 const fallbackSettings: Settings = {
@@ -64,7 +65,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   const value = useMemo<SiteContextValue>(
     () => ({
       settings: { ...fallbackSettings, ...(data?.settings ?? {}) },
-      services: data?.services ?? [],
+      services: data?.services?.length ? data.services : FALLBACK_SERVICES,
       portfolio: data?.portfolio ?? [],
       stats: data?.stats ?? { projects: 0, completed: 0, clients: 0, services: 0 },
       loading,

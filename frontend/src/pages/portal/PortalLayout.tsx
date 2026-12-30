@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Bell, FolderKanban, LayoutDashboard, LifeBuoy, MessageSquare, PlusCircle, ReceiptText, UserCog, Wallet } from 'lucide-react';
+import { Bell, FolderKanban, LayoutDashboard, LifeBuoy, MessageSquare, MessageSquareQuote, PlusCircle, ReceiptText, UserCog, Wallet } from 'lucide-react';
 import { DashboardShell, type NavItem } from '../../components/DashboardShell';
 
 const items: NavItem[] = [
@@ -8,6 +8,7 @@ const items: NavItem[] = [
   { to: '/portal/request', label: 'New request', icon: PlusCircle },
   { to: '/portal/invoices', label: 'Invoices', icon: ReceiptText },
   { to: '/portal/messages', label: 'Messages', icon: MessageSquare },
+  { to: '/portal/reviews', label: 'My reviews', icon: MessageSquareQuote },
   { to: '/portal/notifications', label: 'Notifications', icon: Bell },
   { to: '/portal/billing', label: 'Billing details', icon: Wallet },
   { to: '/portal/profile', label: 'Account settings', icon: UserCog },

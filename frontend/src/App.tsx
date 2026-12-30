@@ -11,6 +11,7 @@ import { Cart } from './pages/Cart';
 import { ServiceDetail } from './pages/ServiceDetail';
 import { Portfolio } from './pages/Portfolio';
 import { ProjectDetail } from './pages/ProjectDetail';
+import { Reviews } from './pages/Reviews';
 import { Pricing } from './pages/Pricing';
 import { Process } from './pages/Process';
 import { Faq } from './pages/Faq';
@@ -28,6 +29,7 @@ import { PortalMessages } from './pages/portal/Messages';
 import { PortalNotifications } from './pages/portal/Notifications';
 import { PortalBilling } from './pages/portal/Billing';
 import { PortalProfile } from './pages/portal/Profile';
+import { PortalReviews } from './pages/portal/Reviews';
 import { ConsoleLayout } from './pages/console/ConsoleLayout';
 import { ConsoleOverview } from './pages/console/Overview';
 import { ConsoleProjects } from './pages/console/Projects';
@@ -35,6 +37,7 @@ import { ConsoleProjectDetail } from './pages/console/ProjectDetail';
 import { ConsoleClients } from './pages/console/Clients';
 import { ConsoleClientDetail } from './pages/console/ClientDetail';
 import { ConsoleEnquiries } from './pages/console/Enquiries';
+import { ConsoleReviews } from './pages/console/Reviews';
 import { ConsoleServices } from './pages/console/Services';
 import { ConsoleInvoices } from './pages/console/Invoices';
 import { ConsoleQuotations } from './pages/console/Quotations';
@@ -69,6 +72,7 @@ export function App() {
           <Route path="cart" element={<Cart />} />
           <Route path="portfolio" element={<Portfolio />} />
           <Route path="portfolio/:id" element={<ProjectDetail />} />
+          <Route path="reviews" element={<Reviews />} />
           <Route path="pricing" element={<Pricing />} />
           <Route path="process" element={<Process />} />
           <Route path="faq" element={<Faq />} />
@@ -95,6 +99,7 @@ export function App() {
           <Route path="messages" element={<PortalMessages />} />
           <Route path="notifications" element={<PortalNotifications />} />
           <Route path="billing" element={<PortalBilling />} />
+          <Route path="reviews" element={<PortalReviews />} />
           <Route path="profile" element={<PortalProfile />} />
         </Route>
 
@@ -112,6 +117,7 @@ export function App() {
           <Route path="clients" element={<ConsoleClients />} />
           <Route path="clients/:id" element={<ConsoleClientDetail />} />
           <Route path="enquiries" element={<ConsoleEnquiries />} />
+          <Route path="reviews" element={<ConsoleReviews />} />
           <Route path="services" element={<ConsoleServices />} />
           <Route path="invoices" element={<ConsoleInvoices />} />
           <Route path="quotations" element={<ConsoleQuotations />} />

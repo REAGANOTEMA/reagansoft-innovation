@@ -25,6 +25,7 @@ import { Reveal } from '../components/Reveal';
 import { Tilt } from '../components/Tilt';
 import { ProjectCover, ServiceGlyph, IndustryGlyph } from '../components/Graphics';
 import { ProjectShowcase } from '../components/ProjectShowcase';
+import { HomeReviews } from '../components/ReviewsSection';
 import { Badge, SectionHeading } from '../components/UI';
 import { moneyBoth, usdRate } from '../lib/format';
 import { CAPABILITY_GALLERY, clientForUrl, frameFit, media, mediaAlt, MEDIA, MEDIA_ALT } from '../lib/media';
@@ -114,7 +115,7 @@ export function Home() {
               ))}
             </div>
             <span className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-white/30">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Taking new projects in 2026
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> {settings.registration_open === '0' ? 'Project calendar updating' : 'Accepting new project requests'}
             </span>
           </div>
         </div>
@@ -215,6 +216,8 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      <HomeReviews />
 
       {/* Inside the studio */}
       <section className="relative overflow-hidden bg-white py-20 sm:py-24">
@@ -396,7 +399,7 @@ export function Home() {
                 <div className="absolute -bottom-5 left-5 right-5 grid grid-cols-3 gap-2 rounded-2xl border border-brand-100 bg-white/95 p-3 shadow-soft backdrop-blur sm:left-8 sm:right-8">
                   {[
                     ['Projects', stats.projects ? String(stats.projects) : 'Live'],
-                    ['Team roles', '3'],
+                    ['Role-based access', 'Built in'],
                     ['Audit trail', 'On'],
                   ].map(([label, value]) => (
                     <div key={label} className="text-center">
@@ -499,12 +502,12 @@ export function Home() {
                 </div>
                 <div className="mt-8 grid grid-cols-2 gap-3">
                   <div className="rounded-2xl bg-white/10 p-4">
-                    <p className="font-display text-2xl font-semibold">99.9%</p>
-                    <p className="mt-0.5 text-[10px] uppercase tracking-widest text-white/45">Target uptime</p>
+                    <p className="font-display text-lg font-semibold">Training included</p>
+                    <p className="mt-0.5 text-[10px] uppercase tracking-widest text-white/45">For your team</p>
                   </div>
                   <div className="rounded-2xl bg-white/10 p-4">
-                    <p className="font-display text-2xl font-semibold">&lt; 24h</p>
-                    <p className="mt-0.5 text-[10px] uppercase tracking-widest text-white/45">Support response</p>
+                    <p className="font-display text-lg font-semibold">Code handover</p>
+                    <p className="mt-0.5 text-[10px] uppercase tracking-widest text-white/45">Documented &amp; yours</p>
                   </div>
                 </div>
               </div>

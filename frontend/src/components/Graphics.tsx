@@ -101,14 +101,14 @@ export function HeroVisual() {
                   <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-brand-300">Executive overview</p>
                   <p className="mt-1 font-display text-sm font-semibold text-white">Delivery performance</p>
                 </div>
-                <div className="rounded-md bg-white/5 px-2 py-1 font-mono text-[8px] text-white/40">Q4 · 2026</div>
+                <div className="rounded-md bg-white/5 px-2 py-1 font-mono text-[8px] text-white/40">Live view</div>
               </div>
 
               <div className="mt-3 grid grid-cols-3 gap-2">
                 {[
-                  { label: 'Active', value: '24', tone: 'text-brand-300' },
-                  { label: 'QA passed', value: '36', tone: 'text-emerald-300' },
-                  { label: 'Uptime', value: '99.98%', tone: 'text-cyan-300' },
+                  { label: 'Access', value: 'Roles', tone: 'text-brand-300' },
+                  { label: 'Audits', value: 'On', tone: 'text-emerald-300' },
+                  { label: 'Backups', value: 'Ready', tone: 'text-cyan-300' },
                 ].map((item) => (
                   <div key={item.label} className="rounded-lg border border-white/10 bg-white/[0.035] p-2">
                     <p className="font-mono text-[7px] uppercase tracking-widest text-white/35">{item.label}</p>
@@ -119,8 +119,8 @@ export function HeroVisual() {
 
               <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.03] p-3">
                 <div className="flex items-center justify-between">
-                  <p className="font-mono text-[8px] uppercase tracking-widest text-white/40">Sprint velocity</p>
-                  <span className="font-mono text-[8px] text-emerald-300">+18.4%</span>
+                  <p className="font-mono text-[8px] uppercase tracking-widest text-white/40">Weekly progress</p>
+                  <span className="font-mono text-[8px] text-emerald-300">Tracked</span>
                 </div>
                 <div className="mt-2 flex h-20 items-end gap-1.5">
                   {[38, 52, 44, 66, 58, 78, 70, 88, 76, 94, 84, 100].map((height, index) => (
@@ -393,7 +393,7 @@ export function AiArt({ className }: { className?: string }) {
       <g transform="translate(262 150)">
         <rect width="74" height="48" rx="12" fill="#062a4a" />
         <text x="12" y="20" fontFamily="Inter, sans-serif" fontSize="9" fontWeight="700" fill="#e0f2fe">Insight</text>
-        <text x="12" y="34" fontFamily="IBM Plex Mono, monospace" fontSize="7" fill="#7dd3fc">+24% accuracy</text>
+        <text x="12" y="34" fontFamily="IBM Plex Mono, monospace" fontSize="7" fill="#7dd3fc">model output</text>
       </g>
     </svg>
   );

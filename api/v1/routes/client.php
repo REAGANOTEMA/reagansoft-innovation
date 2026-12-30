@@ -63,6 +63,9 @@ function handle_client(string $method, array $seg): bool
     if ($what === 'analytics' && $method === 'GET') {
         client_analytics($user);
     }
+    if ($what === 'reviews' && $method === 'GET') {
+        client_reviews($user);
+    }
     return false;
 }
 
@@ -503,8 +506,7 @@ function client_messages(array $user): never
     api_ok(['messages' => $st->fetchAll()]);
 }
 function client_analytics(array $user): never
-{
-    $uid = (int)$user['id'];
+{    $uid = (int)$user['id'];
     $pdo = db();
     $preset = trim((string)($_GET['range'] ?? '30d'));
     $range = analytics_range($preset, $_GET['from'] ?? null, $_GET['to'] ?? null);
@@ -579,4 +581,17 @@ function client_analytics(array $user): never
         'recent_invoices' => $recentInvoices,
         'generated_at' => date('c'),
     ]);
+}
+
+function client_reviews(array $user): never
+{
+    $st = db()->prepare(
+        "SELECT r.id, r.service_id, r.client_name, r.client_role, r.client_company, r.location, r.rating,
+                r.title, r.body, r.status, r.admin_reply, r.replied_at, r.created_at,
+                s.name AS service, s.slug AS service_slug
+         FROM reviews r LEFT JOIN services s ON s.id = r.service_id
+         WHERE r.user_id = ? ORDER BY r.created_at DESC"
+    );
+    $st->execute([(int)$user['id']]);
+    api_ok($st->fetchAll());
 }

@@ -24,6 +24,12 @@ function handle_public(string $method, array $seg): bool
         }
         public_portfolio();
     }
+    if ($what === 'reviews' && $method === 'GET' && !isset($seg[2])) {
+        public_reviews();
+    }
+    if ($what === 'reviews' && $method === 'POST' && !isset($seg[2])) {
+        public_review_submit();
+    }
     if ($what === 'contact' && $method === 'POST') {
         public_contact();
     }
@@ -191,6 +197,147 @@ function public_service_detail(string $key): never
         log_error('public_service_detail degraded: database unavailable');
         api_ok(['service' => null, 'related' => [], 'degraded' => true]);
     }
+}
+
+function public_reviews(): never
+{
+    $limit = max(1, min(48, (int)($_GET['limit'] ?? 12)));
+    $page = max(1, (int)($_GET['page'] ?? 1));
+    $serviceFilter = strtolower(trim((string)($_GET['service'] ?? '')));
+    $emptySummary = ['count' => 0, 'average' => 0, 'distribution' => ['5' => 0, '4' => 0, '3' => 0, '2' => 0, '1' => 0]];
+
+    try {
+        $pdo = db();
+        $summaryRow = $pdo->query(
+            "SELECT COUNT(*) AS c, COALESCE(AVG(rating), 0) AS avg_rating FROM reviews WHERE status = 'approved'"
+        )->fetch();
+        $distRows = $pdo->query(
+            "SELECT rating, COUNT(*) AS c FROM reviews WHERE status = 'approved' GROUP BY rating"
+        )->fetchAll();
+        $distribution = ['5' => 0, '4' => 0, '3' => 0, '2' => 0, '1' => 0];
+        foreach ($distRows as $d) {
+            $key = (string)(int)$d['rating'];
+            if (isset($distribution[$key])) $distribution[$key] = (int)$d['c'];
+        }
+        $summary = [
+            'count' => (int)$summaryRow['c'],
+            'average' => round((float)$summaryRow['avg_rating'], 2),
+            'distribution' => $distribution,
+        ];
+
+        $where = " WHERE r.status = 'approved'";
+        $params = [];
+        if ($serviceFilter !== '') {
+            $canonical = public_service_slug_alias($serviceFilter);
+            $st = $pdo->prepare('SELECT id FROM services WHERE slug IN (?, ?) LIMIT 1');
+            $st->execute([$serviceFilter, $canonical]);
+            $sid = $st->fetchColumn();
+            if ($sid === false) {
+                api_ok(['reviews' => [], 'summary' => $summary], ['total' => 0, 'page' => 1, 'per_page' => $limit, 'total_pages' => 1]);
+            }
+            $where .= ' AND r.service_id = ?';
+            $params[] = (int)$sid;
+        }
+
+        $countSt = $pdo->prepare('SELECT COUNT(*) FROM reviews r' . $where);
+        $countSt->execute($params);
+        $pg = api_pagination((int)$countSt->fetchColumn(), $page, $limit);
+        $st = $pdo->prepare(
+            "SELECT r.id, r.client_name, r.client_role, r.client_company, r.location, r.rating, r.title, r.body,
+                    r.admin_reply, r.replied_at, r.featured, r.created_at, s.name AS service, s.slug AS service_slug
+             FROM reviews r LEFT JOIN services s ON s.id = r.service_id" . $where . "
+             ORDER BY r.featured DESC, r.created_at DESC
+             LIMIT " . (int)$pg['per_page'] . ' OFFSET ' . (int)$pg['offset']
+        );
+        $st->execute($params);
+        api_ok(['reviews' => $st->fetchAll(), 'summary' => $summary], $pg);
+    } catch (DatabaseUnavailable $e) {
+        log_error('public_reviews degraded: database unavailable');
+        api_ok(['reviews' => [], 'summary' => $emptySummary, 'degraded' => true]);
+    }
+}
+
+function public_review_submit(): never
+{
+    api_method('POST');
+    api_require_csrf();
+    $data = api_body();
+
+    // Honeypot: silently accept obvious bot submissions.
+    if (!empty($data['company_website'])) {
+        api_ok(['submitted' => true, 'pending' => true, 'message' => 'Thank you! Your review has been received.']);
+    }
+
+    $user = api_user();
+    $name = api_string($data, 'client_name', 'Your name', 120, $user === null);
+    if ($name === '' && $user !== null) {
+        $name = trim((string)($user['full_name'] ?? ''));
+    }
+    if (mb_strlen($name) < 2) {
+        throw new ApiException('Please enter your name.', 422, ['client_name' => 'Please enter your name.']);
+    }
+    $role = api_string($data, 'client_role', 'Role or title', 150);
+    $company = api_string($data, 'client_company', 'Company or organisation', 150);
+    $location = api_string($data, 'location', 'Location', 120);
+    $title = api_string($data, 'title', 'Headline', 160);
+    $body = api_string($data, 'body', 'Your review', 3000, true);
+    if (mb_strlen($body) < 20) {
+        throw new ApiException('Please write at least 20 characters about your experience.', 422, ['body' => 'Please write at least 20 characters.']);
+    }
+    $rating = api_int($data, 'rating', 5) ?? 5;
+    if ($rating < 1 || $rating > 5) {
+        throw new ApiException('Choose a rating from 1 to 5 stars.', 422, ['rating' => 'Choose from 1 to 5 stars.']);
+    }
+
+    $pdo = db();
+    $serviceId = null;
+    $serviceSlug = strtolower(api_string($data, 'service_slug', 'Service', 160));
+    if ($serviceSlug !== '') {
+        $canonical = public_service_slug_alias($serviceSlug);
+        $st = $pdo->prepare("SELECT id FROM services WHERE status = 'active' AND slug IN (?, ?) LIMIT 1");
+        $st->execute([$serviceSlug, $canonical]);
+        $found = $st->fetchColumn();
+        if ($found === false) {
+            throw new ApiException('That service could not be found.', 422, ['service_slug' => 'Choose a service from the list.']);
+        }
+        $serviceId = (int)$found;
+    }
+
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    if ($ip !== '') {
+        $st = $pdo->prepare("SELECT COUNT(*) FROM reviews WHERE ip_address = ? AND created_at > (NOW() - INTERVAL 1 HOUR)");
+        $st->execute([$ip]);
+        if ((int)$st->fetchColumn() >= 5) {
+            throw new ApiException('You have already submitted several reviews in the last hour. Please try again later.', 429);
+        }
+    }
+
+    $st = $pdo->prepare(
+        "INSERT INTO reviews (user_id, service_id, client_name, client_role, client_company, location, rating, title, body, status, ip_address)
+         VALUES (?,?,?,?,?,?,?,?,?,'pending',?)"
+    );
+    $st->execute([
+        $user !== null ? (int)$user['id'] : null,
+        $serviceId,
+        $name,
+        $role,
+        $company,
+        $location,
+        $rating,
+        $title,
+        $body,
+        $ip !== '' ? $ip : null,
+    ]);
+    $reviewId = (int)$pdo->lastInsertId();
+    audit('review_submitted', 'reviews', $reviewId, 'Customer review submitted for moderation');
+    notify_staff('New customer review awaiting moderation', $name . ' submitted a ' . $rating . '-star review.', 'info');
+
+    api_ok([
+        'submitted' => true,
+        'pending' => true,
+        'id' => $reviewId,
+        'message' => 'Thank you! Your review has been sent for moderation and will appear once approved.',
+    ], null, 201);
 }
 
 function public_portfolio(): never

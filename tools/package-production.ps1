@@ -25,13 +25,15 @@ if (-not (Test-Path -LiteralPath (Join-Path $root 'app\index.html'))) {
 
 New-Item -ItemType Directory -Path $stage -Force | Out-Null
 
-$directories = @('app', 'assets', 'api', 'inc', 'admin', 'client')
+$directories = @('app', 'assets', 'api', 'config', 'inc', 'admin', 'client', 'sql', 'tools')
 $files = @(
     '.htaccess',
     'spa.php',
     'sw.js',
+    'manifest.json',
     'robots.txt',
     'sitemap.xml',
+    'HOSTING_DATABASE_REPAIR.md',
     'README.md',
     'README.txt'
 )
@@ -54,11 +56,10 @@ Get-ChildItem -LiteralPath $root -Filter '*.php' -File | ForEach-Object {
     Copy-Item -LiteralPath $_.FullName -Destination $stage -Force
 }
 
-$sqlDir = Join-Path $stage 'sql'
-New-Item -ItemType Directory -Path $sqlDir -Force | Out-Null
-$normalize = Join-Path $root 'sql\normalize-text.sql'
-if (Test-Path -LiteralPath $normalize) {
-    Copy-Item -LiteralPath $normalize -Destination $sqlDir -Force
+# Remove files that must never leave the private local environment.
+foreach ($forbidden in @('.env', '.env.local', '.env.production')) {
+    $candidate = Join-Path $stage $forbidden
+    if (Test-Path -LiteralPath $candidate) { Remove-Item -LiteralPath $candidate -Force }
 }
 
 $deployDir = Join-Path $stage 'deploy'
@@ -74,13 +75,12 @@ $readme = @'
 Reagansoft Innovation Limited - production upload package
 
 Upload the CONTENTS of this folder to the website document root. Do not upload
-the folder itself as a subdirectory. The document root currently serves the
-legacy site and must also serve spa.php and the new app/ build.
+the folder itself as a subdirectory.
 
-Do NOT overwrite these production-only paths from this package:
-- config/ (database credentials)
-- storage/ (sessions, logs, private files)
-- uploads/ (client files and images)
+This package does NOT contain .env, storage/ or uploads/. Keep the private
+.env already on the host (project root, next to config/). If it is missing,
+create it from .env.hosting.example and enter the exact database values shown
+in cPanel. Never commit or paste those values anywhere public.
 
 Required server settings
 - PHP 8.1 or newer with pdo_mysql, mbstring, openssl and fileinfo.
@@ -88,19 +88,26 @@ Required server settings
   equivalent Nginx/IIS configuration in deploy/.
 - HTTPS enabled.
 
-After upload
+After upload (run from the project root with the hosting PHP runtime)
 1. Keep a backup of the current live site and both databases.
-2. Upload this package's contents.
-3. Clear LiteSpeed/Cloudflare/browser caches.
-4. Open / and confirm the React shell loads (not index.php).
-5. Open /about, /services, /login, /portal and /console directly.
-6. Confirm /sw.js is 200, /assets/img/site.webmanifest is
-   application/manifest+json, and the install prompt appears over HTTPS.
-7. Installers are blocked by .htaccess. Run install.php or create_admin.php
-   from the server console only if you genuinely need them.
+2. Run the read-only connection check:  php tools/db-check.php
+3. Apply the additive migrations (safe to re-run):
+   php tools/apply-public-service-migration.php
+   php tools/apply-visitor-migration.php
+   php tools/apply-reviews-migration.php
+4. Clear LiteSpeed/Cloudflare/browser caches.
+5. Verify:
+   - GET /api/v1/public/site returns 200 (not 503)
+   - GET /api/v1/public/services/hotel-management-systems returns 200
+   - GET /api/v1/public/reviews returns 200
+   - POST /api/v1/auth/login returns 200/401, never 503
+   - /, /reviews, /services, /login, /console/reviews open directly
+6. Open /console/reviews as an administrator to moderate customer reviews.
+   New submissions are "pending" until approved there.
 
-If deep links still show the legacy site, .htaccess is not being read. Enable
-AllowOverride All for the document root and confirm mod_rewrite is active.
+If any endpoint still returns 503, the primary database connection is failing
+on the host. Check .env, database user privileges and storage/logs/app.log.
+See HOSTING_DATABASE_REPAIR.md for the full checklist.
 '@
 Set-Content -LiteralPath (Join-Path $stage 'UPLOAD-README.txt') -Value $readme -Encoding ASCII
 

@@ -416,8 +416,8 @@ export function LiveShowcase({ services, stats }: { services: Service[]; stats: 
               </div>
 
               <div className="float-soft absolute -bottom-4 -left-5 rounded-xl border border-white/15 bg-navy-900/90 px-4 py-3 shadow-soft backdrop-blur">
-                <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/35">Uptime</p>
-                <p className="mt-1 font-display text-lg font-semibold text-emerald-300">99.98%</p>
+                <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/35">Studio time · EAT</p>
+                <p className="mt-1 font-display text-lg font-semibold tabular-nums text-emerald-300">{time}</p>
               </div>
             </div>
           </div>

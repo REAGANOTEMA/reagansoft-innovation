@@ -13,7 +13,7 @@ import { CinemaBand } from '../components/CinemaBand';
 import { money } from '../lib/format';
 import type { Service } from '../lib/types';
 import { useCart } from '../lib/cart';
-import { catalogueServiceBySlug } from '../data/serviceCatalogue';
+import { catalogueForSlug, catalogueToService, fallbackServiceBySlug } from '../data/fallbackServices';
 import { canonicalServiceSlug } from '../lib/serviceSlugs';
 import { useToast } from '../components/Toast';
 
@@ -35,24 +35,11 @@ export function ServiceDetail() {
   const fallback = services.find((item) => item.slug === slug) ?? services.find((item) => item.slug === canonical);
   const { data, loading, error, reload } = useApi<{ service: Service; related: Service[] }>(`public/services/${encodeURIComponent(slug)}`);
 
-  const catalogue = catalogueServiceBySlug(slug) ?? (slug !== canonical ? catalogueServiceBySlug(canonical) : undefined);
-  const service = fallback ?? data?.service ?? (catalogue ? {
-    id: 0,
-    name: catalogue.name,
-    slug: catalogue.slug,
-    description: `${catalogue.intro} ${catalogue.description.join(' ')}`,
-    price_min: 0,
-    price_max: null,
-    currency: settings.currency || 'UGX',
-    pricing_type: catalogue.priceLabel === 'Contact for a quote' ? 'contact_for_quote' : 'starting_from',
-    price_note: catalogue.priceNote,
-    price_display: catalogue.priceLabel,
-    price_short: catalogue.priceLabel,
-    features: catalogue.capabilities,
-    delivery_days: null,
-    icon: catalogue.icon,
-  } as Service : undefined);
-  const related = data?.related ?? services.filter((item) => item.id !== service?.id).slice(0, 3);
+  const catalogue = catalogueForSlug(slug);
+  const service = fallback ?? data?.service ?? (catalogue ? catalogueToService(catalogue) : fallbackServiceBySlug(slug));
+  const related = (data?.related && data.related.length > 0
+    ? data.related
+    : services.filter((item) => item.id !== service?.id).slice(0, 3)).slice(0, 3);
   const displayName = catalogue?.name ?? service?.name ?? 'Service';
   const displayDescription = catalogue
     ? `${catalogue.intro} ${catalogue.description.join(' ')}`
@@ -93,7 +80,7 @@ export function ServiceDetail() {
     );
   }
 
-  const dbUnavailable = !data?.service && !!catalogue;
+  const dbUnavailable = !loading && !data?.service;
 
   return (
     <>

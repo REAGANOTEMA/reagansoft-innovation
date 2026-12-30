@@ -277,3 +277,37 @@ export interface PaginationMeta {
   total_pages: number;
   offset: number;
 }
+
+export interface Review {
+  id: number;
+  user_id?: number | null;
+  service_id?: number | null;
+  client_name: string;
+  client_role: string;
+  client_company: string;
+  location?: string;
+  rating: number;
+  title: string;
+  body: string;
+  status: 'pending' | 'approved' | 'rejected';
+  featured?: number | boolean;
+  admin_reply?: string | null;
+  replied_at?: string | null;
+  moderated_at?: string | null;
+  created_at: string;
+  service?: string | null;
+  service_slug?: string | null;
+  user_email?: string | null;
+}
+
+export interface ReviewSummary {
+  count: number;
+  average: number;
+  distribution: Record<string, number>;
+}
+
+export interface ReviewListData {
+  reviews: Review[];
+  summary: ReviewSummary;
+  degraded?: boolean;
+}

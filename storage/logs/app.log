@@ -1105,3 +1105,108 @@ Stack trace:
   IP:   URI: /
 [2026-12-30 13:24:00] API CSRF rejected: cookie=missing, session=active, expected_len=0, provided_len=0
   IP: ::1  URI: /reagansoft-innovation/api/v1/auth/login
+[2026-12-30 11:17:28] PDOException: SQLSTATE[HY000]: General error: 2006 MySQL server has gone away in C:\xampp\htdocs\reagansoft-innovation\tools\db-check.php:120
+Stack trace:
+#0 C:\xampp\htdocs\reagansoft-innovation\tools\db-check.php(120): PDO->query('SELECT COUNT(*)...')
+#1 {main}
+  IP:   URI: 
+[2026-12-30 11:52:05] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP:   URI: 
+[2026-12-30 11:52:05] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP:   URI: 
+[2026-12-30 12:08:06] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP:   URI: 
+[2026-12-30 12:08:06] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP:   URI: 
+[2026-12-30 12:08:34] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP:   URI: 
+[2026-12-30 12:08:34] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP:   URI: 
+[2026-12-30 08:07:46] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP: 127.0.0.1  URI: /api/v1/public/site
+[2026-12-30 08:07:46] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: 127.0.0.1  URI: /api/v1/public/site
+[2026-12-30 08:07:46] public_site degraded: database unavailable
+  IP: 127.0.0.1  URI: /api/v1/public/site
+[2026-12-30 08:07:52] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP: 127.0.0.1  URI: /api/v1/public/site
+[2026-12-30 08:07:52] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: 127.0.0.1  URI: /api/v1/public/site
+[2026-12-30 08:07:52] settings() fallback: The database is temporarily unavailable.
+  IP: 127.0.0.1  URI: /api/v1/public/site
+[2026-12-30 08:07:59] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP: 127.0.0.1  URI: /api/v1/public/services/web-and-ecommerce-platforms
+[2026-12-30 08:07:59] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: 127.0.0.1  URI: /api/v1/public/services/web-and-ecommerce-platforms
+[2026-12-30 08:07:59] public_service_detail degraded: database unavailable
+  IP: 127.0.0.1  URI: /api/v1/public/services/web-and-ecommerce-platforms
+[2026-12-30 08:08:05] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP: 127.0.0.1  URI: /api/v1/public/services/hotel-management-systems
+[2026-12-30 08:08:05] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: 127.0.0.1  URI: /api/v1/public/services/hotel-management-systems
+[2026-12-30 08:08:05] public_service_detail degraded: database unavailable
+  IP: 127.0.0.1  URI: /api/v1/public/services/hotel-management-systems
+[2026-12-30 08:08:11] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP: 127.0.0.1  URI: /api/v1/public/reviews?limit=3
+[2026-12-30 08:08:11] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: 127.0.0.1  URI: /api/v1/public/reviews?limit=3
+[2026-12-30 08:08:11] public_reviews degraded: database unavailable
+  IP: 127.0.0.1  URI: /api/v1/public/reviews?limit=3
+[2026-12-30 08:10:11] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP:   URI: 
+[2026-12-30 08:10:11] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP:   URI: 
+[2026-12-30 09:19:55] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:20:03] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:20:07] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:20:10] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:20:13] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:20:17] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:20:20] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:20:24] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:21:10] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:21:14] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:21:17] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:21:20] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:21:24] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:21:43] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:25:28] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:25:49] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:26:20] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:26:58] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:28:48] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:29:09] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:29:58] API CSRF rejected: cookie=present, session=active, expected_len=64, provided_len=0
+  IP: 127.0.0.1  URI: /api/v1/auth/logout
+[2026-12-30 09:30:12] visitor track skipped: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'reagansoft_system.visitor_sessions' doesn't exist
+  IP: 127.0.0.1  URI: /api/v1/public/track
+[2026-12-30 09:31:34] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP: 127.0.0.1  URI: /api/v1/client/notifications
+[2026-12-30 09:31:34] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: 127.0.0.1  URI: /api/v1/client/notifications
+[2026-12-30 09:32:34] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP: 127.0.0.1  URI: /api/v1/client/notifications
+[2026-12-30 09:32:34] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP: 127.0.0.1  URI: /api/v1/client/notifications
+[2026-12-30 09:33:57] API CSRF rejected: cookie=missing, session=active, expected_len=0, provided_len=0
+  IP: 127.0.0.1  URI: /api/v1/public/track

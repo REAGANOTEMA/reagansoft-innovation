@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   ArrowRight,
@@ -41,6 +42,7 @@ const navLinks = [
   { to: '/about', label: 'About' },
   { to: '/services', label: 'Services' },
   { to: '/portfolio', label: 'Work' },
+  { to: '/reviews', label: 'Reviews' },
   { to: '/process', label: 'Process' },
   { to: '/pricing', label: 'Pricing' },
   { to: '/faq', label: 'FAQ' },
@@ -457,8 +459,9 @@ function Header({ scrolled }: { scrolled: boolean }) {
         </div>
       </div>
 
-      {open && (
-        <div className="fixed inset-0 z-[80] xl:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
+      {open &&
+        createPortal(
+          <div className="fixed inset-0 z-[80] xl:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
           <div className="absolute inset-0 bg-navy-950/65 backdrop-blur-sm" onClick={() => setOpen(false)} />
           <div className="absolute right-0 top-0 flex h-full w-[min(94vw,420px)] flex-col overflow-hidden bg-white shadow-lift">
             <div className="relative shrink-0 overflow-hidden bg-navy-950 px-5 pb-5 pt-[calc(1.1rem+env(safe-area-inset-top))] text-white">
@@ -580,8 +583,9 @@ function Header({ scrolled }: { scrolled: boolean }) {
               </Link>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </header>
   );
 }
@@ -689,6 +693,7 @@ function Footer() {
                 ['About us', '/about'],
                 ['Services', '/services'],
                 ['Our work', '/portfolio'],
+                ['Reviews', '/reviews'],
                 ['Process', '/process'],
                 ['Pricing', '/pricing'],
                 ['FAQ', '/faq'],

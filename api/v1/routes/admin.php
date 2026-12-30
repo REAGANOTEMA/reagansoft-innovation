@@ -86,6 +86,11 @@ function handle_admin(string $method, array $seg): bool
     if ($what === 'visitors' && $method === 'GET') {
         admin_visitors();
     }
+    if ($what === 'reviews') {
+        if ($method === 'GET' && $id === null) admin_reviews_list();
+        if (in_array($method, ['PATCH', 'PUT', 'POST'], true) && $id !== null) admin_review_update($user, $id);
+        if ($method === 'DELETE' && $id !== null) admin_review_delete($user, $id);
+    }
     if ($what === 'settings') {
         if ($method === 'GET') admin_settings_get();
         if (in_array($method, ['PATCH', 'PUT', 'POST'], true)) admin_settings_update();
@@ -1760,4 +1765,110 @@ function admin_analytics(array $user): never
         'recent_activity' => $recent,
         'generated_at' => date('c'),
     ]);
+}
+
+/* ------------------------------------------------------------------ */
+/* Customer reviews moderation                                        */
+/* ------------------------------------------------------------------ */
+
+function admin_reviews_list(): never
+{
+    $pdo = db();
+    $page = max(1, (int)($_GET['page'] ?? 1));
+    $status = trim((string)($_GET['status'] ?? ''));
+    $search = trim((string)($_GET['search'] ?? ''));
+    $where = ' WHERE 1=1';
+    $params = [];
+    if (in_array($status, ['pending', 'approved', 'rejected'], true)) {
+        $where .= ' AND r.status = ?';
+        $params[] = $status;
+    }
+    if ($search !== '') {
+        $where .= ' AND (r.client_name LIKE ? OR r.title LIKE ? OR r.body LIKE ?)';
+        $like = '%' . $search . '%';
+        array_push($params, $like, $like, $like);
+    }
+    $countSt = $pdo->prepare('SELECT COUNT(*) FROM reviews r' . $where);
+    $countSt->execute($params);
+    $pg = api_pagination((int)$countSt->fetchColumn(), $page, 15);
+
+    $st = $pdo->prepare(
+        "SELECT r.id, r.user_id, r.service_id, r.client_name, r.client_role, r.client_company, r.location,
+                r.rating, r.title, r.body, r.status, r.featured, r.admin_reply, r.replied_at, r.moderated_at,
+                r.created_at, s.name AS service, s.slug AS service_slug, u.email AS user_email
+         FROM reviews r
+         LEFT JOIN services s ON s.id = r.service_id
+         LEFT JOIN users u ON u.id = r.user_id" . $where . "
+         ORDER BY FIELD(r.status, 'pending', 'approved', 'rejected'), r.created_at DESC
+         LIMIT " . (int)$pg['per_page'] . ' OFFSET ' . (int)$pg['offset']
+    );
+    $st->execute($params);
+
+    $counts = ['pending' => 0, 'approved' => 0, 'rejected' => 0];
+    foreach ($pdo->query('SELECT status, COUNT(*) AS c FROM reviews GROUP BY status')->fetchAll() as $row) {
+        if (isset($counts[$row['status']])) $counts[$row['status']] = (int)$row['c'];
+    }
+    api_ok(['reviews' => $st->fetchAll(), 'counts' => $counts], $pg);
+}
+
+function admin_review_update(array $user, string $id): never
+{
+    api_require_csrf();
+    if (!ctype_digit($id)) throw new ApiException('Invalid review.', 400);
+    $data = api_body();
+    $pdo = db();
+    $st = $pdo->prepare('SELECT * FROM reviews WHERE id = ? LIMIT 1');
+    $st->execute([(int)$id]);
+    $row = $st->fetch();
+    if (!$row) throw new ApiException('Review not found.', 404);
+
+    $sets = [];
+    $params = [];
+    if (array_key_exists('status', $data)) {
+        $status = api_in_enum(api_string($data, 'status', 'Status', 20, true), ['pending', 'approved', 'rejected'], 'Status');
+        $sets[] = 'status = ?';
+        $params[] = $status;
+        $sets[] = 'moderated_by = ?';
+        $params[] = (int)$user['id'];
+        $sets[] = 'moderated_at = NOW()';
+        if ($status === 'approved' && $row['status'] !== 'approved' && !empty($row['user_id'])) {
+            api_notify((int)$row['user_id'], 'Your review is live', 'Thank you! Your review has been approved and is now published on our website.', 'success');
+        }
+    }
+    if (array_key_exists('featured', $data)) {
+        $sets[] = 'featured = ?';
+        $params[] = api_bool($data, 'featured', false) ? 1 : 0;
+    }
+    if (array_key_exists('admin_reply', $data)) {
+        $reply = api_string($data, 'admin_reply', 'Reply', 2000);
+        $sets[] = 'admin_reply = ?';
+        $params[] = $reply !== '' ? $reply : null;
+        $sets[] = 'replied_at = ' . ($reply !== '' ? 'NOW()' : 'NULL');
+        $sets[] = 'replied_by = ?';
+        $params[] = $reply !== '' ? (int)$user['id'] : null;
+    }
+    if (!$sets) throw new ApiException('Nothing to update.', 422);
+    $params[] = (int)$id;
+    $pdo->prepare('UPDATE reviews SET ' . implode(', ', $sets) . ' WHERE id = ?')->execute($params);
+    audit('review_updated', 'reviews', (int)$id, 'Review #' . $id . ' updated');
+
+    $st = $pdo->prepare(
+        "SELECT r.id, r.user_id, r.service_id, r.client_name, r.client_role, r.client_company, r.location,
+                r.rating, r.title, r.body, r.status, r.featured, r.admin_reply, r.replied_at, r.moderated_at,
+                r.created_at, s.name AS service, s.slug AS service_slug, u.email AS user_email
+         FROM reviews r LEFT JOIN services s ON s.id = r.service_id LEFT JOIN users u ON u.id = r.user_id
+         WHERE r.id = ? LIMIT 1"
+    );
+    $st->execute([(int)$id]);
+    api_ok($st->fetch());
+}
+
+function admin_review_delete(array $user, string $id): never
+{
+    api_require_admin();
+    api_require_csrf();
+    if (!ctype_digit($id)) throw new ApiException('Invalid review.', 400);
+    db()->prepare('DELETE FROM reviews WHERE id = ?')->execute([(int)$id]);
+    audit('review_deleted', 'reviews', (int)$id, 'Deleted review #' . $id);
+    api_ok(['deleted' => true]);
 }
