@@ -233,6 +233,7 @@ function client_create_project(array $user): never
     $priority = api_in_enum(api_string($data, 'priority', 'Priority', 20) ?: 'normal', ['low', 'normal', 'high', 'urgent'], 'priority');
     $budget = api_decimal($data, 'budget', 0.0);
     $serviceId = api_int($data, 'service_id');
+    $serviceId = $serviceId !== null && $serviceId > 0 ? $serviceId : null;
 
     if ($serviceId !== null) {
         $st = db()->prepare("SELECT id FROM services WHERE id = ? AND status = 'active' LIMIT 1");

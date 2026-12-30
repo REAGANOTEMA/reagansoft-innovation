@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 28, 2026 at 08:30 AM
+-- Generation Time: Dec 30, 2026 at 11:56 AM
 -- Server version: 10.11.20-MariaDB
 -- PHP Version: 8.4.29
 
@@ -479,7 +479,9 @@ INSERT INTO `services` (`id`, `name`, `slug`, `description`, `price_min`, `price
 (11, 'Digital Books & Publications', 'digital-books', 'Professional layout and cover design, editing and ebook formats so your books look great in print and on Kindle, tablets and phones.', 1000000.00, NULL, 'UGX', 'starting_from', 'Ebooks and print ready books', 'Book layout and cover design\r\nEbook formats for common readers\r\nPrint ready file delivery\r\nEditing and proofreading\r\nTables, charts and diagrams\r\nProfessional illustration support', 14, 'book', 'active', 11, '2026-10-31 07:13:45'),
 (12, 'Chatbots & Smart Automation', 'chat-automation', 'Business chatbots and smart automation that answer customer questions, capture leads and handle routine tasks automatically, day and night.', 5000000.00, 15000000.00, 'UGX', 'range', 'Chatbots & business automation', 'Business chatbot built into your site\r\nAutomated replies and FAQs\r\nLead capture and handover\r\nWorkflow automation\r\nSMS and WhatsApp integration\r\nTraining and handover', 21, 'chat', 'active', 12, '2026-10-31 07:13:45'),
 (13, 'System Integration & Payments', 'system-integration', 'Connecting your systems, websites and apps: mobile money and bank payment links, SMS services, APIs and data exchange between the tools you already use.', 3000000.00, 15000000.00, 'UGX', 'range', 'Payments, SMS, APIs & system links', 'Mobile money & bank payment links\r\nSMS notification services\r\nAPI connections between systems\r\nData import and export\r\nSystem to system linking\r\nTesting and security review', 14, 'link', 'active', 13, '2026-10-31 07:13:45'),
-(14, 'Cybersecurity & Audits', 'cybersecurity', 'Security audits, vulnerability fixes, backups and data protection so your website and systems stay safe from attacks and data loss.', 1000000.00, NULL, 'UGX', 'starting_from', 'Security audits & protection', 'Full security audit of your systems\r\nVulnerability and patch fixes\r\nBackup and recovery setup\r\nUser access and permission review\r\nThreat and activity monitoring\r\nSecurity handover guide', 7, 'lock', 'active', 14, '2026-10-31 07:13:45');
+(14, 'Cybersecurity & Audits', 'cybersecurity', 'Security audits, vulnerability fixes, backups and data protection so your website and systems stay safe from attacks and data loss.', 1000000.00, NULL, 'UGX', 'starting_from', 'Security audits & protection', 'Full security audit of your systems\r\nVulnerability and patch fixes\r\nBackup and recovery setup\r\nUser access and permission review\r\nThreat and activity monitoring\r\nSecurity handover guide', 7, 'lock', 'active', 14, '2026-10-31 07:13:45'),
+(59, 'Lost Phone Tracking Solutions', 'lost-phone-tracking-solutions', 'Responsible mobile device tracking and remote security tools for individuals, families and organisations that need to locate or protect a lost phone. Tracking is configured only for devices owned by the requester or explicitly authorised for management.', 0.00, NULL, 'UGX', 'contact_for_quote', 'Scoped around authorised device setup, platform tooling and recovery requirements', 'Approved device tracking setup for Android and iOS\nRemote lock, device marking and recovery guidance\nAccount security review after a device loss\nOrganisation device register and authorised management policies\nPrivacy-first consent and ownership safeguards\nStaff guidance and recovery documentation', NULL, 'smartphone', 'active', 15, '2026-12-28 10:37:45'),
+(60, 'Developer Training and Software Development Education', 'developer-training-and-software-development-education', 'Hands-on training and mentoring that give teams the confidence to use, maintain and extend the software they work with. Workshops cover modern web development, databases, secure coding, AI tools and practical engineering habits.', 1000000.00, NULL, 'UGX', 'starting_from', 'Workshops and mentoring, tailored to group size and goals', 'Hands-on end user and administrator workshops\nModern web, database and software engineering practice\nSecure coding, code review and testing habits\nPractical AI tools for business and development teams\nCustom learning plans, documentation and recorded walkthroughs\nFollow-up mentoring and certificates of participation', NULL, 'book-open', 'active', 16, '2026-12-28 10:37:45');
 
 -- --------------------------------------------------------
 
@@ -573,6 +575,55 @@ INSERT INTO `users` (`id`, `full_name`, `email`, `phone`, `password_hash`, `role
 (6, 'Agnes Nakato', 'agnesnakato@gmail.com', '+256759135790', '$2y$10$yzlD5fteOLtKy0yV4pB/HONLqntQJqYIEOI161ik7Ji0ct8QLbdGu', 'client', NULL, 'Plot 14, Nalufenya, Jinja', NULL, 'individual', NULL, '256700112233', 'Uganda', 'Jinja', '2026-02-11 08:55:00', 1, 0, NULL, NULL, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
 (7, 'Hotel Paradise on the Nile', 'info@hotelparadiseonthenile.co.ug', '+256754412880', '$2y$10$yzlD5fteOLtKy0yV4pB/HONLqntQJqYIEOI161ik7Ji0ct8QLbdGu', 'client', 'Hotel Paradise on the Nile', 'Main Street, Jinja, Uganda', NULL, 'business', '1015246800', NULL, 'Uganda', 'Jinja', '2026-01-25 11:20:00', 1, 0, NULL, NULL, '2026-10-31 07:13:45', '2026-10-31 07:13:45'),
 (8, 'Iganga School of Nursing and Midwifery', 'info@igangaschoolofnursingandmidwifery.ac.ug', '+256701489236', '$2y$10$yzlD5fteOLtKy0yV4pB/HONLqntQJqYIEOI161ik7Ji0ct8QLbdGu', 'client', 'Iganga School of Nursing and Midwifery', 'Iganga, Uganda', NULL, 'business', '1009988776', NULL, 'Uganda', 'Iganga', '2026-01-14 16:08:00', 1, 0, NULL, NULL, '2026-10-31 07:13:45', '2026-10-31 07:13:45');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `visitor_pageviews`
+--
+
+CREATE TABLE `visitor_pageviews` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `visitor_id` bigint(20) UNSIGNED NOT NULL,
+  `page_path` varchar(255) NOT NULL,
+  `page_title` varchar(190) DEFAULT NULL,
+  `referrer` varchar(500) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `visitor_sessions`
+--
+
+CREATE TABLE `visitor_sessions` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `visitor_uid` varchar(64) NOT NULL,
+  `session_hash` varchar(64) DEFAULT NULL,
+  `user_id` int(10) UNSIGNED DEFAULT NULL,
+  `ip_address` varchar(45) DEFAULT NULL,
+  `user_agent` varchar(500) DEFAULT NULL,
+  `device_type` varchar(20) NOT NULL DEFAULT 'unknown',
+  `browser` varchar(60) DEFAULT NULL,
+  `os` varchar(60) DEFAULT NULL,
+  `country` varchar(90) DEFAULT NULL,
+  `region` varchar(90) DEFAULT NULL,
+  `city` varchar(90) DEFAULT NULL,
+  `language` varchar(40) DEFAULT NULL,
+  `timezone` varchar(80) DEFAULT NULL,
+  `screen` varchar(30) DEFAULT NULL,
+  `referrer` varchar(500) DEFAULT NULL,
+  `referrer_host` varchar(190) DEFAULT NULL,
+  `landing_page` varchar(255) DEFAULT NULL,
+  `current_page` varchar(255) DEFAULT NULL,
+  `pages_viewed` int(10) UNSIGNED NOT NULL DEFAULT 0,
+  `is_bot` tinyint(1) NOT NULL DEFAULT 0,
+  `alerted_at` datetime DEFAULT NULL,
+  `first_seen` datetime NOT NULL,
+  `last_seen` datetime NOT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Indexes for dumped tables
@@ -742,6 +793,26 @@ ALTER TABLE `users`
   ADD KEY `idx_users_created` (`created_at`);
 
 --
+-- Indexes for table `visitor_pageviews`
+--
+ALTER TABLE `visitor_pageviews`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_vp_visitor` (`visitor_id`),
+  ADD KEY `idx_vp_created` (`created_at`),
+  ADD KEY `idx_vp_path` (`page_path`);
+
+--
+-- Indexes for table `visitor_sessions`
+--
+ALTER TABLE `visitor_sessions`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_vs_uid` (`visitor_uid`),
+  ADD KEY `idx_vs_session` (`session_hash`),
+  ADD KEY `idx_vs_user` (`user_id`),
+  ADD KEY `idx_vs_last_seen` (`last_seen`),
+  ADD KEY `idx_vs_first_seen` (`first_seen`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -839,7 +910,7 @@ ALTER TABLE `quotation_items`
 -- AUTO_INCREMENT for table `services`
 --
 ALTER TABLE `services`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=59;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
 
 --
 -- AUTO_INCREMENT for table `settings`
@@ -852,6 +923,18 @@ ALTER TABLE `settings`
 --
 ALTER TABLE `users`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=59;
+
+--
+-- AUTO_INCREMENT for table `visitor_pageviews`
+--
+ALTER TABLE `visitor_pageviews`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `visitor_sessions`
+--
+ALTER TABLE `visitor_sessions`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- Constraints for dumped tables
@@ -940,6 +1023,12 @@ ALTER TABLE `quotations`
 --
 ALTER TABLE `quotation_items`
   ADD CONSTRAINT `quotation_items_ibfk_1` FOREIGN KEY (`quotation_id`) REFERENCES `quotations` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `visitor_pageviews`
+--
+ALTER TABLE `visitor_pageviews`
+  ADD CONSTRAINT `fk_vp_visitor` FOREIGN KEY (`visitor_id`) REFERENCES `visitor_sessions` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

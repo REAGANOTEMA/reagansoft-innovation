@@ -36,6 +36,9 @@ function handle_public(string $method, array $seg): bool
     if ($what === 'ai' && $method === 'POST') {
         public_ai_concierge();
     }
+    if ($what === 'track' && $method === 'POST') {
+        visitor_track();
+    }
     if ($what === 'session' && $method === 'GET') {
         $sessionUser = api_user();
         api_ok([
@@ -138,11 +141,18 @@ function public_service_detail(string $key): never
         $st->execute([(int)$key]);
     } else {
         $canonical = strtolower(trim($key));
-        $slug = public_service_slug_alias($canonical);
         $st = $pdo->prepare("SELECT * FROM services WHERE slug = ? AND status = 'active' LIMIT 1");
-        $st->execute([$slug]);
+        $st->execute([$canonical]);
+        $row = $st->fetch();
+        if (!$row) {
+            $slug = public_service_slug_alias($canonical);
+            if ($slug !== $canonical) {
+                $st = $pdo->prepare("SELECT * FROM services WHERE slug = ? AND status = 'active' LIMIT 1");
+                $st->execute([$slug]);
+                $row = $st->fetch();
+            }
+        }
     }
-    $row = $st->fetch();
     if (!$row) {
         throw new ApiException('Service not found.', 404);
     }

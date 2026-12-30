@@ -80,8 +80,8 @@ if ($method === 'OPTIONS') {
 }
 
 require_once __DIR__ . '/routes/public.php';
-require_once __DIR__ . '/routes/auth.php';
-require_once __DIR__ . '/routes/client.php';
+require_once __DIR__ . '/routes/visitors.php';
+require_once __DIR__ . '/routes/auth.php';require_once __DIR__ . '/routes/client.php';
 require_once __DIR__ . '/routes/admin.php';
 require_once __DIR__ . '/routes/ai.php';
 

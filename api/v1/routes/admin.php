@@ -83,6 +83,9 @@ function handle_admin(string $method, array $seg): bool
     if ($what === 'analytics' && $method === 'GET') {
         admin_analytics($user);
     }
+    if ($what === 'visitors' && $method === 'GET') {
+        admin_visitors();
+    }
     if ($what === 'settings') {
         if ($method === 'GET') admin_settings_get();
         if (in_array($method, ['PATCH', 'PUT', 'POST'], true)) admin_settings_update();
@@ -294,7 +297,9 @@ function admin_project_create(array $user): never
     $description = api_string($data, 'description', 'Description', 8000, true);
     $requirements = api_string($data, 'requirements', 'Requirements', 8000);
     $serviceId = api_int($data, 'service_id');
+    $serviceId = $serviceId !== null && $serviceId > 0 ? $serviceId : null;
     $assignedTo = api_int($data, 'assigned_to');
+    $assignedTo = $assignedTo !== null && $assignedTo > 0 ? $assignedTo : null;
     $budget = api_decimal($data, 'budget', 0.0);
     $priority = api_in_enum(api_string($data, 'priority', 'Priority', 20) ?: 'normal', ['low', 'normal', 'high', 'urgent'], 'priority');
     $status = api_in_enum(api_string($data, 'status', 'Status', 30) ?: 'NEW', project_statuses(), 'status');
@@ -345,12 +350,14 @@ function admin_project_update(array $user, string $id): never
         }
     }
     if (array_key_exists('service_id', $data)) {
+        $serviceId = api_int($data, 'service_id');
         $fields[] = 'service_id = ?';
-        $params[] = api_int($data, 'service_id');
+        $params[] = $serviceId !== null && $serviceId > 0 ? $serviceId : null;
     }
     if (array_key_exists('assigned_to', $data)) {
+        $assignedTo = api_int($data, 'assigned_to');
         $fields[] = 'assigned_to = ?';
-        $params[] = api_int($data, 'assigned_to');
+        $params[] = $assignedTo !== null && $assignedTo > 0 ? $assignedTo : null;
     }
     if (array_key_exists('budget', $data)) {
         $fields[] = 'budget = ?';
@@ -1087,11 +1094,12 @@ function admin_task_create(array $user): never
     $title = api_string($data, 'title', 'Task title', 190, true);
     $status = api_in_enum(api_string($data, 'status', 'Status', 20) ?: 'TODO', ['TODO', 'IN_PROGRESS', 'REVIEW', 'COMPLETED'], 'status');
     $priority = api_in_enum(api_string($data, 'priority', 'Priority', 20) ?: 'medium', ['low', 'medium', 'high'], 'priority');
+    $assignedTo = api_int($data, 'assigned_to');
     db()->prepare(
         'INSERT INTO project_tasks (project_id, assigned_to, title, description, status, progress, priority, start_date, due_date, created_by)
          VALUES (?,?,?,?,?,?,?,?,?,?)'
     )->execute([
-        $projectId, api_int($data, 'assigned_to'), $title, api_string($data, 'description', 'Description', 3000) ?: null,
+        $projectId, $assignedTo !== null && $assignedTo > 0 ? $assignedTo : null, $title, api_string($data, 'description', 'Description', 3000) ?: null,
         $status, max(0, min(100, (int)api_int($data, 'progress', 0))), $priority,
         api_date($data, 'start_date'), api_date($data, 'due_date'), (int)$user['id'],
     ]);
@@ -1113,7 +1121,11 @@ function admin_task_update(array $user, string $id): never
     if (array_key_exists('status', $data)) { $fields[] = 'status = ?'; $params[] = api_in_enum(api_string($data, 'status', 'Status', 20), ['TODO', 'IN_PROGRESS', 'REVIEW', 'COMPLETED'], 'status'); }
     if (array_key_exists('priority', $data)) { $fields[] = 'priority = ?'; $params[] = api_in_enum(api_string($data, 'priority', 'Priority', 20), ['low', 'medium', 'high'], 'priority'); }
     if (array_key_exists('progress', $data)) { $fields[] = 'progress = ?'; $params[] = max(0, min(100, (int)api_int($data, 'progress', 0))); }
-    if (array_key_exists('assigned_to', $data)) { $fields[] = 'assigned_to = ?'; $params[] = api_int($data, 'assigned_to'); }
+    if (array_key_exists('assigned_to', $data)) {
+        $assignedTo = api_int($data, 'assigned_to');
+        $fields[] = 'assigned_to = ?';
+        $params[] = $assignedTo !== null && $assignedTo > 0 ? $assignedTo : null;
+    }
     if (array_key_exists('due_date', $data)) { $fields[] = 'due_date = ?'; $params[] = api_date($data, 'due_date'); }
     if (!$fields) throw new ApiException('No changes were supplied.', 422);
     $params[] = (int)$id;
@@ -1240,12 +1252,13 @@ function admin_expense_create(array $user): never
     $amount = api_decimal($data, 'amount', 0);
     if ($amount <= 0) throw new ApiException('Enter an amount greater than zero.', 422, ['amount' => 'Required.']);
     $date = api_date($data, 'expense_date') ?: date('Y-m-d');
+    $projectId = api_int($data, 'project_id');
     db()->prepare(
         'INSERT INTO expenses (category, description, amount, currency, expense_date, project_id, recorded_by, reference, notes)
          VALUES (?,?,?,?,?,?,?,?,?)'
     )->execute([
         $category, $description, $amount, settings('currency', 'UGX'), $date,
-        api_int($data, 'project_id'), (int)$user['id'],
+        $projectId !== null && $projectId > 0 ? $projectId : null, (int)$user['id'],
         api_string($data, 'reference', 'Reference', 120) ?: null,
         api_string($data, 'notes', 'Notes', 2000) ?: null,
     ]);
@@ -1266,7 +1279,11 @@ function admin_expense_update(string $id): never
     }
     if (array_key_exists('amount', $data)) { $fields[] = 'amount = ?'; $params[] = api_decimal($data, 'amount', 0); }
     if (array_key_exists('expense_date', $data)) { $fields[] = 'expense_date = ?'; $params[] = api_date($data, 'expense_date'); }
-    if (array_key_exists('project_id', $data)) { $fields[] = 'project_id = ?'; $params[] = api_int($data, 'project_id'); }
+    if (array_key_exists('project_id', $data)) {
+        $projectId = api_int($data, 'project_id');
+        $fields[] = 'project_id = ?';
+        $params[] = $projectId !== null && $projectId > 0 ? $projectId : null;
+    }
     if (!$fields) throw new ApiException('No changes were supplied.', 422);
     $params[] = (int)$id;
     db()->prepare('UPDATE expenses SET ' . implode(', ', $fields) . ' WHERE id = ?')->execute($params);

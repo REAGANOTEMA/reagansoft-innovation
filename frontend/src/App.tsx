@@ -45,8 +45,10 @@ import { ConsoleReports } from './pages/console/Reports';
 import { ConsoleSettings } from './pages/console/Settings';
 import { ConsoleAudit } from './pages/console/Audit';
 import { ConsoleUsers } from './pages/console/Users';
+import { ConsoleVisitors } from './pages/console/Visitors';
 import { ConsoleNotifications } from './pages/console/Notifications';
 import { ConsoleProfile } from './pages/console/Profile';
+import { VisitorTracker } from './components/VisitorTracker';
 
 function AdminOnly({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -57,6 +59,7 @@ function AdminOnly({ children }: { children: ReactNode }) {
 export function App() {
   return (
     <BrowserRouter basename={APP_BASE || '/'}>
+      <VisitorTracker />
       <Routes>
         <Route element={<SiteLayout />}>
           <Route index element={<Home />} />
@@ -116,6 +119,7 @@ export function App() {
           <Route path="tasks" element={<ConsoleTasks />} />
           <Route path="expenses" element={<ConsoleExpenses />} />
           <Route path="reports" element={<ConsoleReports />} />
+          <Route path="visitors" element={<ConsoleVisitors />} />
           <Route path="settings" element={<AdminOnly><ConsoleSettings /></AdminOnly>} />
           <Route path="audit" element={<AdminOnly><ConsoleAudit /></AdminOnly>} />
           <Route path="users" element={<AdminOnly><ConsoleUsers /></AdminOnly>} />

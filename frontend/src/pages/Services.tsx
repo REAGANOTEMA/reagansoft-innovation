@@ -9,9 +9,11 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock3,
+  Images,
   Layers3,
   Mail,
   MapPin,
+  Maximize2,
   MessageCircle,
   Pause,
   Phone,
@@ -28,6 +30,7 @@ import { useToast } from '../components/Toast';
 import { api, ApiError } from '../lib/api';
 import { media, mediaAlt, MEDIA, MEDIA_ALT, frameFit, REELS, type MediaKey } from '../lib/media';
 import { CinemaBand } from '../components/CinemaBand';
+import { ImageLightbox } from '../components/ImageLightbox';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading, Field } from '../components/UI';
 import { AiArt, CloudInfraArt, SecurityArt, ServiceGlyph } from '../components/Graphics';
@@ -117,15 +120,23 @@ function HeroReel() {
             <img
               src={media(slide.key)}
               alt=""
-              className={cn('h-full w-full object-contain object-center bg-navy-950', index === active && !paused && 'kenburns')}
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-2xl"
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+            <img
+              src={media(slide.key)}
+              alt=""
+              className={cn('relative z-[1] h-full w-full bg-transparent object-contain object-center px-2 py-4 sm:px-6', index === active && !paused && 'kenburns')}
               loading={index === 0 ? 'eager' : 'lazy'}
               decoding="async"
             />
           </div>
         ))}
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/75 to-navy-950/35" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/25 to-navy-950/70" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-navy-950/92 via-navy-950/55 to-navy-950/20" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-navy-950 via-navy-950/15 to-navy-950/55" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-20" aria-hidden="true" />
       <div className="aurora opacity-40" aria-hidden="true" />
 
@@ -160,28 +171,35 @@ function HeroReel() {
         </div>
 
         <div className="hidden lg:block slide-rise slide-delay-3">
-          <div className="relative mx-auto max-w-[380px] [perspective:1200px]">
-            <div className="screen-sheen relative overflow-hidden rounded-[30px] border border-white/15 bg-white/[0.07] p-3 shadow-[0_40px_120px_-30px_rgba(0,0,0,.9)] backdrop-blur-xl [transform:rotateY(-7deg)_rotateX(3deg)] transition-transform duration-700 hover:[transform:rotateY(0deg)_rotateX(0deg)]">
-              <div className="relative h-48 overflow-hidden rounded-[22px]">
+          <div className="relative mx-auto max-w-[400px] [perspective:1400px]">
+            <div className="pointer-events-none absolute -inset-10 -z-10">
+              <span className="orbit-spin-slow absolute inset-0 rounded-full border border-dashed border-brand-400/20" />
+              <span className="orbit-reverse absolute inset-6 rounded-full border border-brand-300/15" />
+              <span className="orbit-pulse absolute inset-16 rounded-full bg-brand-500/10 blur-2xl" />
+            </div>
+            <div className="screen-sheen group relative overflow-hidden rounded-[30px] border border-white/15 bg-white/[0.07] p-3 shadow-[0_40px_120px_-30px_rgba(0,0,0,.9)] backdrop-blur-xl [transform:rotateY(-8deg)_rotateX(4deg)] transition-transform duration-700 hover:[transform:rotateY(0deg)_rotateX(0deg)_translateY(-4px)]">
+              <div className="relative overflow-hidden rounded-[22px] border border-white/10 bg-[#03101d]">
                 <img
                   src={media(HERO_SLIDES[active].key)}
                   alt={mediaAlt(HERO_SLIDES[active].key)}
-                  className="h-full w-full object-cover transition duration-700"
+                  className="aspect-[16/10] h-auto w-full object-contain object-center p-1.5 transition duration-700 group-hover:scale-[1.02]"
                   loading="lazy"
                   decoding="async"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3">
-                  <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-brand-300">{HERO_SLIDES[active].label}</p>
-                    <p className="mt-1 text-[12px] font-medium text-white/90">{HERO_SLIDES[active].caption}</p>
-                  </div>
-                  <span className="live-eq text-brand-300" aria-hidden="true">
-                    {[0.5, 0.8, 1, 0.7, 0.55].map((scale, index) => (
-                      <span key={index} style={{ animationDuration: `${0.6 + index * 0.1}s`, animationPlayState: paused ? 'paused' : 'running' }} />
-                    ))}
-                  </span>
+                <span className="absolute right-3 top-3 rounded-full border border-white/20 bg-navy-950/70 px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.18em] text-white/80 backdrop-blur">
+                  <Maximize2 className="mr-1 inline h-2.5 w-2.5" /> Full frame
+                </span>
+              </div>
+              <div className="flex items-end justify-between gap-3 px-3 pb-2 pt-3">
+                <div>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-brand-300">{HERO_SLIDES[active].label}</p>
+                  <p className="mt-1 text-[12px] font-medium text-white/90">{HERO_SLIDES[active].caption}</p>
                 </div>
+                <span className="live-eq text-brand-300" aria-hidden="true">
+                  {[0.5, 0.8, 1, 0.7, 0.55].map((scale, index) => (
+                    <span key={index} style={{ animationDuration: `${0.6 + index * 0.1}s`, animationPlayState: paused ? 'paused' : 'running' }} />
+                  ))}
+                </span>
               </div>
               <div className="flex items-center justify-between gap-4 px-3 py-4">
                 <div className="flex items-center gap-3">
@@ -277,8 +295,15 @@ function ServiceFeature({
   onEnquire: (serviceName: string) => void;
 }) {
   const reversed = index % 2 === 1;
-  const primary = media(service.image);
   const price = service.priceLabel === 'Contact for a quote' ? service.priceLabel : (dbService?.price_short || service.priceLabel);
+  const photos = useMemo(() => [service.image, ...service.gallery], [service]);
+  const [activePhoto, setActivePhoto] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const safePhoto = Math.min(activePhoto, photos.length - 1);
+  const activeKey = photos[safePhoto] ?? service.image;
+  const activeSrc = media(activeKey);
+  const activeAlt = mediaAlt(activeKey);
+  const closeLightbox = useCallback(() => setLightboxOpen(false), []);
 
   return (
     <article id={service.slug} className="relative scroll-mt-36 overflow-hidden border-b border-brand-100/80 py-16 sm:py-22">
@@ -290,40 +315,61 @@ function ServiceFeature({
       <div className="container-x relative grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-14">
         <Reveal className={cn(reversed && 'lg:order-2')}>
           <div className="group relative [perspective:1400px]">
-            <div className="screen-sheen media-glow relative overflow-hidden rounded-[28px] border border-white/10 bg-navy-950 shadow-[0_36px_90px_-38px_rgba(3,26,46,.75)] [transform:rotateY(-3deg)] transition-transform duration-700 hover:[transform:rotateY(0deg)_translateY(-4px)]">
-              <img
-                src={primary}
-                alt={mediaAlt(service.image)}
-                className='aspect-[4/3] w-full bg-slate-100 object-contain object-center p-2 transition duration-700 group-hover:scale-[1.02] sm:aspect-[16/10]'
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent" />
-              <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
-                <span className="rounded-full border border-white/20 bg-navy-950/70 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-white/80 backdrop-blur">
+            <div className="relative rounded-[28px] border border-brand-100 bg-white p-2.5 shadow-[0_32px_80px_-38px_rgba(3,26,46,.55)] transition duration-700 [transform:rotateY(-3deg)] hover:[transform:rotateY(0deg)_translateY(-4px)]">
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                className="media-stage relative block w-full cursor-zoom-in overflow-hidden rounded-[20px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                aria-label={`View ${service.name} photo full frame`}
+              >
+                <img
+                  key={activeKey}
+                  src={activeSrc}
+                  alt={activeAlt}
+                  className="media-stage-img block aspect-[4/3] w-full bg-white object-contain object-center p-2 sm:aspect-[16/10] sm:p-3"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="absolute left-4 top-4 rounded-full border border-navy-900/10 bg-white/90 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-navy-800 shadow-sm backdrop-blur">
                   {service.eyebrow}
                 </span>
-                <span className="font-display text-2xl font-semibold text-white/85" style={{ color: service.accent }}>
+                <span className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-navy-950/85 font-display text-[13px] font-semibold text-white shadow-lg backdrop-blur" style={{ color: service.accent }}>
                   {service.number}
                 </span>
-              </div>
+                <span className="media-zoom-chip">
+                  <Maximize2 className="h-3 w-3" /> Full frame
+                </span>
+              </button>
             </div>
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              {service.gallery.map((key) => {
-                const src = media(key);
-                return (
-                  <div key={key} className="media-glow overflow-hidden rounded-xl border border-brand-100 bg-navy-950">
-                    <img
-                      src={src}
-                      alt={mediaAlt(key)}
-                      className='h-24 w-full bg-slate-50 object-contain object-center p-1.5 transition duration-500 hover:scale-105 sm:h-28'
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                );
-              })}
+            <div className="mt-3 grid grid-cols-4 gap-2">
+              {photos.map((key, photoIndex) => (
+                <button
+                  key={`${key}-${photoIndex}`}
+                  type="button"
+                  onClick={() => setActivePhoto(photoIndex)}
+                  aria-label={`Show photo ${photoIndex + 1} of ${photos.length}`}
+                  aria-pressed={photoIndex === safePhoto}
+                  className={cn(
+                    'media-thumb group/thumb relative block overflow-hidden rounded-xl border bg-white p-1 transition',
+                    photoIndex === safePhoto ? 'is-active border-brand-400 shadow-[0_10px_24px_-14px_rgba(6,42,74,.55)]' : 'border-brand-100 hover:border-brand-300',
+                  )}
+                >
+                  <img
+                    src={media(key)}
+                    alt={mediaAlt(key)}
+                    className="block h-20 w-full bg-white object-contain object-center sm:h-24"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded-full bg-navy-950/75 px-1.5 py-0.5 font-mono text-[8px] font-semibold text-white backdrop-blur">
+                    {String(photoIndex + 1).padStart(2, '0')}
+                  </span>
+                </button>
+              ))}
             </div>
+            <p className="mt-2.5 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-ink-faint">
+              <Images className="h-3 w-3" /> {photos.length} full-frame photos · tap any frame to enlarge
+            </p>
           </div>
         </Reveal>
 
@@ -401,7 +447,56 @@ function ServiceFeature({
           </div>
         </Reveal>
       </div>
+      <ImageLightbox
+        open={lightboxOpen}
+        onClose={closeLightbox}
+        src={activeSrc}
+        alt={activeAlt}
+        title={`${service.name} · ${service.eyebrow}`}
+        caption={`${activeAlt} · Photo ${safePhoto + 1} of ${photos.length}`}
+      />
     </article>
+  );
+}
+
+function ZoomablePhoto({
+  src,
+  alt,
+  title,
+  caption,
+  imgClassName,
+  eager = false,
+}: {
+  src: string;
+  alt: string;
+  title?: string;
+  caption?: string;
+  imgClassName?: string;
+  eager?: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="media-stage relative block w-full cursor-zoom-in overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+        aria-label={`View ${alt} full frame`}
+      >
+        <img
+          src={src}
+          alt={alt}
+          className={cn('media-stage-img block w-full object-contain object-center', imgClassName)}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+        <span className="media-zoom-chip">
+          <Maximize2 className="h-3 w-3" /> Full frame
+        </span>
+      </button>
+      <ImageLightbox open={open} onClose={close} src={src} alt={alt} title={title || alt} caption={caption || alt} />
+    </>
   );
 }
 
@@ -413,8 +508,14 @@ function WhyChooseUs() {
       <div className="container-x relative grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
         <Reveal>
           <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.05] p-3 shadow-[0_40px_100px_-40px_rgba(0,0,0,.85)]">
-            <div className="media-glow overflow-hidden rounded-[20px]">
-              <img src={media('founderAlt')} alt={MEDIA_ALT.founderAlt} className="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async" />
+            <div className="media-glow overflow-hidden rounded-[20px] bg-[#03101d]">
+              <ZoomablePhoto
+                src={media('founderAlt')}
+                alt={MEDIA_ALT.founderAlt}
+                title="Reagan Otema · Founder & CEO"
+                caption={MEDIA_ALT.founderAlt}
+                imgClassName="aspect-[4/3] p-1.5"
+              />
             </div>
             <div className="flex items-center gap-3 px-3 py-4">
               <img src={LOGO_NEW_WHITE} alt="" className="h-9 w-9 object-contain" />
@@ -487,8 +588,14 @@ function Approach() {
             </Reveal>
           ))}
         </div>
-        <div className="mt-8 overflow-hidden rounded-[26px] border border-brand-100">
-          <img src={media('heroProcess')} alt={MEDIA_ALT.heroProcess} className={cn('h-56 w-full bg-white object-center sm:h-72', frameFit(media('heroProcess')))} loading="lazy" decoding="async" />
+        <div className="mt-8 overflow-hidden rounded-[26px] border border-brand-100 bg-[#03101d] p-1.5">
+          <ZoomablePhoto
+            src={media('heroProcess')}
+            alt={MEDIA_ALT.heroProcess}
+            title="Our software development approach"
+            caption={MEDIA_ALT.heroProcess}
+            imgClassName="aspect-[16/9] rounded-[20px] bg-white p-1 sm:p-2"
+          />
         </div>
       </div>
     </section>

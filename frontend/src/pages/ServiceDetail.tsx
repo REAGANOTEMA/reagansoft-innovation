@@ -1,12 +1,14 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BadgeCheck, Check, ChevronRight, Clock3, FileCheck2, LifeBuoy, ShieldCheck, Sparkles, Wallet } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BadgeCheck, Check, ChevronRight, Clock3, FileCheck2, Images, LifeBuoy, Maximize2, ShieldCheck, Sparkles, Wallet } from 'lucide-react';
 import { useApi } from '../lib/hooks';
 import { useSite } from '../lib/site';
 import { usePageMeta } from '../lib/seo';
 import { Reveal } from '../components/Reveal';
 import { Badge, ErrorBlock, LoadingBlock, SectionHeading } from '../components/UI';
 import { ServiceGlyph } from '../components/Graphics';
-import { media, serviceMedia, REELS } from '../lib/media';
+import { ImageLightbox } from '../components/ImageLightbox';
+import { media, mediaAlt, serviceMedia, REELS } from '../lib/media';
 import { CinemaBand } from '../components/CinemaBand';
 import { money } from '../lib/format';
 import type { Service } from '../lib/types';
@@ -42,6 +44,21 @@ export function ServiceDetail() {
     : service?.description;
   const detailFeatures = catalogue?.capabilities?.length ? catalogue.capabilities : (service?.features ?? []);
   const isReferenceLine = Boolean(service && service.name !== displayName);
+  const photos = useMemo(() => {
+    if (catalogue) return [catalogue.image, ...catalogue.gallery].map((key) => ({ src: media(key), alt: mediaAlt(key) }));
+    if (service) return [{ src: serviceMedia(service.slug, service.icon), alt: `${displayName} at Reagansoft Innovation` }];
+    return [];
+  }, [catalogue, service, displayName]);
+  const [activePhoto, setActivePhoto] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const safePhoto = Math.min(activePhoto, Math.max(photos.length - 1, 0));
+  const currentPhoto = photos[safePhoto];
+  const closeLightbox = useCallback(() => setLightboxOpen(false), []);
+
+  useEffect(() => {
+    setActivePhoto(0);
+    setLightboxOpen(false);
+  }, [slug]);
 
   usePageMeta(
     service ? `${displayName}, Reagansoft Innovation` : 'Service, Reagansoft Innovation',
@@ -86,13 +103,53 @@ export function ServiceDetail() {
                 {service.delivery_days && <Badge tone="cyan"><Clock3 className="h-3 w-3" /> About {service.delivery_days} days</Badge>}
                 <Badge tone="green"><ShieldCheck className="h-3 w-3" /> Fixed scope before work</Badge>
               </div>
-              <div className="media-glow mt-7 overflow-hidden rounded-3xl border border-brand-100 bg-white shadow-soft">
-                <img
-                  src={catalogue ? media(catalogue.image) : serviceMedia(service.slug, service.icon)}
-                  alt={`${displayName} at Reagansoft Innovation`}
-                  className="aspect-[4/3] w-full bg-slate-100 object-contain object-center p-2 sm:aspect-[16/10]"
-                  loading="eager"
-                />
+              <div className="mt-7">
+                <div className="relative rounded-3xl border border-brand-100 bg-white p-2.5 shadow-soft">
+                  <button
+                    type="button"
+                    onClick={() => setLightboxOpen(true)}
+                    className="media-stage relative block w-full cursor-zoom-in overflow-hidden rounded-[20px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                    aria-label={`View ${displayName} photo full frame`}
+                  >
+                    {currentPhoto && (
+                      <img
+                        key={currentPhoto.src}
+                        src={currentPhoto.src}
+                        alt={currentPhoto.alt}
+                        className="media-stage-img block aspect-[4/3] w-full bg-white object-contain object-center p-2 sm:aspect-[16/10] sm:p-3"
+                        loading="eager"
+                        decoding="async"
+                      />
+                    )}
+                    <span className="media-zoom-chip">
+                      <Maximize2 className="h-3 w-3" /> Full frame
+                    </span>
+                  </button>
+                </div>
+                {photos.length > 1 && (
+                  <div className="mt-3 grid grid-cols-4 gap-2">
+                    {photos.map((photo, photoIndex) => (
+                      <button
+                        key={`${photo.src}-${photoIndex}`}
+                        type="button"
+                        onClick={() => setActivePhoto(photoIndex)}
+                        aria-label={`Show photo ${photoIndex + 1} of ${photos.length}`}
+                        aria-pressed={photoIndex === safePhoto}
+                        className={`media-thumb relative block overflow-hidden rounded-xl border bg-white p-1 transition ${
+                          photoIndex === safePhoto ? 'is-active border-brand-400 shadow-[0_10px_24px_-14px_rgba(6,42,74,.55)]' : 'border-brand-100 hover:border-brand-300'
+                        }`}
+                      >
+                        <img src={photo.src} alt={photo.alt} className="block h-20 w-full bg-white object-contain object-center sm:h-24" loading="lazy" decoding="async" />
+                        <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded-full bg-navy-950/75 px-1.5 py-0.5 font-mono text-[8px] font-semibold text-white backdrop-blur">
+                          {String(photoIndex + 1).padStart(2, '0')}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <p className="mt-2.5 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-ink-faint">
+                  <Images className="h-3 w-3" /> {photos.length} full-frame photo{photos.length === 1 ? '' : 's'} · tap any frame to enlarge
+                </p>
               </div>
             </div>
 
@@ -300,6 +357,16 @@ export function ServiceDetail() {
           </div>
         </div>
       </section>
+      {currentPhoto && (
+        <ImageLightbox
+          open={lightboxOpen}
+          onClose={closeLightbox}
+          src={currentPhoto.src}
+          alt={currentPhoto.alt}
+          title={`${displayName} · full frame`}
+          caption={`${currentPhoto.alt} · Photo ${safePhoto + 1} of ${photos.length}`}
+        />
+      )}
     </>
   );
 }

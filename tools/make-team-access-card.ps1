@@ -6,13 +6,14 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 
 $root = Split-Path -Parent $PSScriptRoot
-$iconPath = Join-Path $root 'assets\img\reagansoftinnovation-logo-new-white.png'
+$iconPath = Join-Path $root 'assets\img\real-reagansoft-logo-white.png'
+if (-not (Test-Path -LiteralPath $iconPath)) { $iconPath = Join-Path $root 'assets\img\rsi-logo-white.png' }
 if (-not (Test-Path -LiteralPath $iconPath)) {
-    throw "Logo not found: $iconPath"
+    throw 'Logo not found in assets\img'
 }
 
 $W = 1080
-$H = 1920
+$H = 2000
 $bmp = New-Object System.Drawing.Bitmap($W, $H, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
 $g = [System.Drawing.Graphics]::FromImage($bmp)
 $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
@@ -125,19 +126,19 @@ Text 'I N N O V A T I O N   L I M I T E D' 'Segoe UI' 15 ([System.Drawing.FontSt
 
 FillRound 814 70 202 44 22 (C '#ffffff' 24)
 StrokeRound 814 70 202 44 22 (C '#ffffff' 55) 1
-Text 'INTERNAL  •  PRIVATE' 'Segoe UI' 12 ([System.Drawing.FontStyle]::Bold) $white 814 82 202 20 ([System.Drawing.StringAlignment]::Center)
+Text 'INTERNAL  -  PRIVATE' 'Segoe UI' 12 ([System.Drawing.FontStyle]::Bold) $white 814 82 202 20 ([System.Drawing.StringAlignment]::Center)
 
 Text 'TEAM ACCESS CARD' 'Segoe UI' 54 ([System.Drawing.FontStyle]::Bold) $white 64 205 900 70
-Text 'Portals  •  admin console  •  client accounts' 'Segoe UI' 24 ([System.Drawing.FontStyle]::Regular) (C '#cfe0ef') 66 282 900 40
+Text 'Portals  -  admin console  -  client accounts' 'Segoe UI' 24 ([System.Drawing.FontStyle]::Regular) (C '#cfe0ef') 66 282 900 40
 
 FillRound 64 340 530 38 19 (C '#ffffff' 18)
 Text 'Prepared for Reagan Otema' 'Segoe UI' 19 ([System.Drawing.FontStyle]::Bold) $white 82 349 500 26
-Text 'Reagansoft Innovation Limited  •  Jinja, Uganda' 'Segoe UI' 16 ([System.Drawing.FontStyle]::Regular) (C '#9fc4df') 66 390 700 28
+Text 'Reagansoft Innovation Limited  -  Jinja, Uganda' 'Segoe UI' 16 ([System.Drawing.FontStyle]::Regular) (C '#9fc4df') 66 390 700 28
 
 # Card shadow and body
-FillRound 64 430 952 1364 34 (C '#001a2e' 110)
-FillRound 56 420 968 1364 34 $white
-StrokeRound 56 420 968 1364 34 (C '#d7e7f2') 1
+FillRound 64 430 952 1464 34 (C '#001a2e' 110)
+FillRound 56 420 968 1464 34 $white
+StrokeRound 56 420 968 1464 34 (C '#d7e7f2') 1
 
 $left = 96
 $contentW = 888
@@ -159,31 +160,32 @@ function PortalBox($x, $y, $label, $value) {
 }
 
 PortalBox $left $portalY1 'WEBSITE' 'reagansoftinnovation.com'
-PortalBox ($left + $boxW + $gap) $portalY1 'SIGN IN  •  WORKS NOW' 'reagansoftinnovation.com/login.php'
-PortalBox $left $portalY2 'ADMIN PORTAL' 'reagansoftinnovation.com/admin/'
-PortalBox ($left + $boxW + $gap) $portalY2 'CLIENT PORTAL' 'reagansoftinnovation.com/client/'
+PortalBox ($left + $boxW + $gap) $portalY1 'SIGN IN  -  WORKS NOW' 'reagansoftinnovation.com/login'
+PortalBox $left $portalY2 'ADMIN CONSOLE  -  STAFF + ADMIN' 'reagansoftinnovation.com/console'
+PortalBox ($left + $boxW + $gap) $portalY2 'CLIENT PORTAL' 'reagansoftinnovation.com/portal'
 
-Text 'New app links /login, /console and /portal use the same accounts after the pending SPA upload.' 'Segoe UI' 15 ([System.Drawing.FontStyle]::Italic) $muted $left 720 $contentW 26
+Text 'Legacy /login.php, /admin/ and /client/ remain available with the same accounts.' 'Segoe UI' 14 ([System.Drawing.FontStyle]::Italic) $muted $left 720 $contentW 26
 
 Line $left 766 ($left + $contentW) 766 $line 1
 
 Text 'TEAM ACCOUNTS' 'Segoe UI' 15 ([System.Drawing.FontStyle]::Bold) $blue $left 792 400 24
-FillRound 858 789 112 28 14 (C '#dcfce7')
-Text '8  ACTIVE' 'Segoe UI' 12 ([System.Drawing.FontStyle]::Bold) (C '#15803d') 858 796 112 18 ([System.Drawing.StringAlignment]::Center)
+FillRound 858 789 126 28 14 (C '#dcfce7')
+Text '9  ACTIVE' 'Segoe UI' 12 ([System.Drawing.FontStyle]::Bold) (C '#15803d') 858 796 126 18 ([System.Drawing.StringAlignment]::Center)
 
 $accounts = @(
-    @{ Role='ADMIN';  Name='Reagan Otema'; Email='admin@reagansoft.com' },
-    @{ Role='STAFF';  Name='Sarah Namukasa'; Email='staff@reagansoft.com' },
-    @{ Role='CLIENT'; Name='Amara Kaggwa'; Email='amara@kirekafarms.com' },
-    @{ Role='CLIENT'; Name='Grace Ayebare'; Email='grace@pearlholdings.com' },
-    @{ Role='CLIENT'; Name='David Mulumba'; Email='david@mulumbasons.com' },
-    @{ Role='CLIENT'; Name='Agnes Nakato'; Email='agnesnakato@gmail.com' },
-    @{ Role='CLIENT'; Name='Hotel Paradise on the Nile'; Email='info@hotelparadiseonthenile.co.ug' },
-    @{ Role='CLIENT'; Name='Iganga School of Nursing and Midwifery'; Email='info@igangaschoolofnursingandmidwifery.ac.ug' }
+    @{ Role='ADMIN';  Name='Reagan Otema'; Email='admin@reagansoft.com';    Pass='SET' },
+    @{ Role='STAFF';  Name='Sarah Namukasa'; Email='staff@reagansoft.com';   Pass='SET' },
+    @{ Role='CLIENT'; Name='Otema Reagan (owner)'; Email='reaganotema2022@gmail.com'; Pass='SET' },
+    @{ Role='CLIENT'; Name='Amara Kaggwa'; Email='amara@kirekafarms.com';     Pass='SET' },
+    @{ Role='CLIENT'; Name='Grace Ayebare'; Email='grace@pearlholdings.com';  Pass='DEMO' },
+    @{ Role='CLIENT'; Name='David Mulumba'; Email='david@mulumbasons.com';    Pass='DEMO' },
+    @{ Role='CLIENT'; Name='Agnes Nakato'; Email='agnesnakato@gmail.com';     Pass='DEMO' },
+    @{ Role='CLIENT'; Name='Hotel Paradise on the Nile'; Email='info@hotelparadiseonthenile.co.ug'; Pass='SET' },
+    @{ Role='CLIENT'; Name='Iganga School of Nursing and Midwifery'; Email='info@igangaschoolofnursingandmidwifery.ac.ug'; Pass='SET' }
 )
 
 $rowY = 834
-$rowH = 82
+$rowH = 76
 for ($i = 0; $i -lt $accounts.Count; $i++) {
     $a = $accounts[$i]
     $y = $rowY + ($i * $rowH)
@@ -197,34 +199,41 @@ for ($i = 0; $i -lt $accounts.Count; $i++) {
         default { C '#475569' }
     }
     $badgeW = if ($a.Role -eq 'CLIENT') { 76 } else { 70 }
-    FillRound ($left + 16) ($y + 24) $badgeW 28 14 $badgeColor
-    Text $a.Role 'Segoe UI' 11 ([System.Drawing.FontStyle]::Bold) $white ($left + 16) ($y + 31) $badgeW 18 ([System.Drawing.StringAlignment]::Center)
+    FillRound ($left + 16) ($y + 20) $badgeW 26 13 $badgeColor
+    Text $a.Role 'Segoe UI' 10.5 ([System.Drawing.FontStyle]::Bold) $white ($left + 16) ($y + 26) $badgeW 18 ([System.Drawing.StringAlignment]::Center)
 
-    Text $a.Name 'Segoe UI' 19 ([System.Drawing.FontStyle]::Bold) $ink ($left + 110) ($y + 14) 560 28
-    Text $a.Email 'Consolas' 15 ([System.Drawing.FontStyle]::Regular) $muted ($left + 110) ($y + 44) 660 24
+    Text $a.Name 'Segoe UI' 17 ([System.Drawing.FontStyle]::Bold) $ink ($left + 110) ($y + 9) 540 26
+    Text $a.Email 'Consolas' 14 ([System.Drawing.FontStyle]::Regular) $muted ($left + 110) ($y + 37) 620 22
 
-    $g.FillEllipse((New-Object System.Drawing.SolidBrush((C '#22c55e'))), ($left + $contentW - 40), ($y + 34), 10, 10)
-    Text 'ACTIVE' 'Segoe UI' 10 ([System.Drawing.FontStyle]::Bold) (C '#15803d') ($left + $contentW - 96) ($y + 31) 52 18
+    if ($a.Pass -eq 'DEMO') {
+        FillRound ($left + $contentW - 96) ($y + 20) 74 24 12 (C '#dcfce7')
+        Text 'DEMO' 'Segoe UI' 10 ([System.Drawing.FontStyle]::Bold) (C '#15803d') ($left + $contentW - 96) ($y + 25) 74 16 ([System.Drawing.StringAlignment]::Center)
+    } else {
+        FillRound ($left + $contentW - 108) ($y + 20) 86 24 12 (C '#e0f2fe')
+        Text 'PASS SET' 'Segoe UI' 9.5 ([System.Drawing.FontStyle]::Bold) (C '#075985') ($left + $contentW - 108) ($y + 25) 86 16 ([System.Drawing.StringAlignment]::Center)
+    }
 }
 
-# Shared password panel
-$passY = 1528
-FillRound $left $passY $contentW 138 18 $navy
-StrokeRound $left $passY $contentW 138 18 (C '#0a5da0') 1
-Text 'SHARED DEMO PASSWORD' 'Segoe UI' 13 ([System.Drawing.FontStyle]::Bold) $blueLight ($left + 28) ($passY + 20) 500 22
-Text 'Reagan@2026' 'Consolas' 44 ([System.Drawing.FontStyle]::Bold) $white ($left + 28) ($passY + 48) 560 60
-Text 'Change this password' 'Segoe UI' 14 ([System.Drawing.FontStyle]::Bold) (C '#cfe0ef') ($left + 640) ($passY + 46) 220 22
-Text 'after first sign-in.' 'Segoe UI' 14 ([System.Drawing.FontStyle]::Regular) (C '#9fc4df') ($left + 640) ($passY + 68) 220 22
+# Demo password panel
+$passY = 1542
+FillRound $left $passY $contentW 174 18 $navy
+StrokeRound $left $passY $contentW 174 18 (C '#0a5da0') 1
+Text 'DEMO PASSWORD  -  VERIFIED ON LOCAL DB COPY' 'Segoe UI' 13 ([System.Drawing.FontStyle]::Bold) $blueLight ($left + 28) ($passY + 16) 700 22
+Text 'Reagan@2026' 'Consolas' 42 ([System.Drawing.FontStyle]::Bold) $white ($left + 28) ($passY + 42) 560 56
+Text 'Works for Grace Ayebare, David Mulumba and Agnes Nakato only.' 'Segoe UI' 13.5 ([System.Drawing.FontStyle]::Bold) (C '#cfe0ef') ($left + 28) ($passY + 104) 820 22
+Text 'PASS SET accounts use individually chosen passwords (bcrypt). They cannot be read or recovered from the database.' 'Segoe UI' 12.5 ([System.Drawing.FontStyle]::Regular) (C '#9fc4df') ($left + 28) ($passY + 126) 835 22
+Text 'If an admin password is forgotten, run: php tools/set-password.php admin@reagansoft.com (CLI only).' 'Segoe UI' 12.5 ([System.Drawing.FontStyle]::Regular) (C '#9fc4df') ($left + 28) ($passY + 148) 835 20
 
 # Warning
-$warnY = 1690
-FillRound $left $warnY $contentW 64 14 (C '#fff7ed')
-StrokeRound $left $warnY $contentW 64 14 (C '#fed7aa') 1
-Text 'Internal use only. Do not post publicly. Change every demo password before sharing outside your team.' 'Segoe UI' 14 ([System.Drawing.FontStyle]::Bold) (C '#9a3412') ($left + 18) ($warnY + 12) ($contentW - 36) 40
+$warnY = 1734
+FillRound $left $warnY $contentW 74 14 (C '#fff7ed')
+StrokeRound $left $warnY $contentW 74 14 (C '#fed7aa') 1
+Text 'PRIVATE. Do not post publicly. Passwords are hashed; this card never stores live plaintext passwords.' 'Segoe UI' 14 ([System.Drawing.FontStyle]::Bold) (C '#9a3412') ($left + 18) ($warnY + 14) ($contentW - 36) 24
+Text 'Store this card in a password manager and rotate credentials if it is shared.' 'Segoe UI' 12.5 ([System.Drawing.FontStyle]::Regular) (C '#9a3412') ($left + 18) ($warnY + 40) ($contentW - 36) 22
 
 # Footer
-Text 'Prepared by Reagan Otema  •  +256 730 314 979' 'Segoe UI' 18 ([System.Drawing.FontStyle]::Bold) $white 64 1822 900 28
-Text 'Reagansoft Innovation Limited  •  reagansoftinnovation.com' 'Segoe UI' 15 ([System.Drawing.FontStyle]::Regular) (C '#9fc4df') 64 1858 900 24
+Text 'Prepared by Reagan Otema  -  +256 730 314 979' 'Segoe UI' 18 ([System.Drawing.FontStyle]::Bold) $white 64 1902 900 28
+Text 'Reagansoft Innovation Limited  -  reagansoftinnovation.com' 'Segoe UI' 15 ([System.Drawing.FontStyle]::Regular) (C '#9fc4df') 64 1938 900 24
 
 $dir = Split-Path -Parent $Output
 if ($dir -and -not (Test-Path -LiteralPath $dir)) {

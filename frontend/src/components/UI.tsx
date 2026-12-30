@@ -57,17 +57,47 @@ export function LogoAssembly({ width = 116, className }: { width?: number; class
 
 export function LoadingBlock({ label = 'Loading…', className }: { label?: string; className?: string }) {
   return (
-    <div className={cn('relative flex min-h-[240px] flex-col items-center justify-center gap-5 overflow-hidden rounded-3xl border border-brand-100 bg-gradient-to-b from-white via-brand-50/50 to-white px-6 text-ink-muted shadow-soft', className)}>
-      <span className="pointer-events-none absolute inset-0 bg-grid opacity-30" aria-hidden="true" />
-      <span className="lens-flare pointer-events-none absolute -top-16 left-1/2 h-48 w-48 -translate-x-1/2 rounded-full" aria-hidden="true" />
-      <LogoAssembly width={128} />
-      <div className="relative text-center">
-        <p className="text-sm font-semibold text-navy-900">{label}</p>
-        <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.22em] text-brand-500">Assembling your workspace</p>
+    <div
+      role="status"
+      aria-live="polite"
+      className={cn('rsi-loader relative flex min-h-[340px] flex-col items-center justify-center gap-6 overflow-hidden rounded-[28px] border border-white/10 bg-[#030a15] px-6 text-white shadow-[0_34px_100px_-40px_rgba(3,26,46,.85)]', className)}
+    >
+      <span className="pointer-events-none absolute inset-0 bg-grid-dark opacity-25" aria-hidden="true" />
+      <span className="rsi-loader-aurora rsi-loader-aurora-a" aria-hidden="true" />
+      <span className="rsi-loader-aurora rsi-loader-aurora-b" aria-hidden="true" />
+      <span className="rsi-loader-scan" aria-hidden="true" />
+
+      <div className="rsi-loader-stage" aria-hidden="true">
+        <span className="rsi-loader-ring rsi-loader-ring-a" />
+        <span className="rsi-loader-ring rsi-loader-ring-b" />
+        <span className="rsi-loader-ring rsi-loader-ring-c" />
+        <span className="rsi-loader-orbit">
+          <span className="rsi-loader-node" />
+        </span>
+        <span className="rsi-loader-orbit rsi-loader-orbit-b">
+          <span className="rsi-loader-node rsi-loader-node-b" />
+        </span>
+        <span className="rsi-loader-floor" />
+        <span className="rsi-loader-core">
+          <LogoAssembly width={132} />
+        </span>
       </div>
-      <span className="relative h-1 w-36 overflow-hidden rounded-full bg-brand-100" aria-hidden="true">
-        <span className="block h-full w-1/2 rounded-full bg-gradient-to-r from-brand-400 to-cyan-300 [animation:loadingSweep_1.4s_ease-in-out_infinite]" />
-      </span>
+
+      <div className="relative text-center">
+        <p className="font-display text-[15px] font-semibold tracking-tight text-white">{label}</p>
+        <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.24em] text-brand-300">Assembling your workspace</p>
+      </div>
+
+      <div className="relative flex items-center gap-2.5" aria-hidden="true">
+        <span className="rsi-loader-track">
+          <span className="rsi-loader-progress" />
+        </span>
+        <span className="rsi-loader-dots">
+          <i />
+          <i />
+          <i />
+        </span>
+      </div>
     </div>
   );
 }

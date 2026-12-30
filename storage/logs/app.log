@@ -1103,3 +1103,5 @@ Stack trace:
   IP:   URI: /
 [2026-12-30 08:26:52] Database connection unavailable. PDO connection failed (exception=PDOException, code=1044).  Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
   IP:   URI: /
+[2026-12-30 13:24:00] API CSRF rejected: cookie=missing, session=active, expected_len=0, provided_len=0
+  IP: ::1  URI: /reagansoft-innovation/api/v1/auth/login

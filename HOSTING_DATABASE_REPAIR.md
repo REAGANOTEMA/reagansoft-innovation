@@ -24,7 +24,7 @@ instead; the PHP configuration reads them from the private `.env` file.
 
 Copy `.env.hosting.example` to `.env` in the project root (same folder level
 as `config/`). Fill the two password entries privately with the existing
-passwords you supplied to ChatGPT, or enter the same variables in the hosting
+production database passwords, or enter the same variables in the hosting
 platform's private environment settings. Do not commit `.env` to Git. The
 root `.htaccess` blocks web access to `.env`; set file permissions to 600
 where supported. The downloadable ZIP intentionally does not contain your
@@ -62,6 +62,45 @@ and connecting PHP to MySQL are separate steps.
 7. Inspect the private `storage/logs/app.log` if a connection still fails.
    The application logs only a safe failure category; it never returns
    connection details to visitors.
+
+## Current build deployment checklist (2026-12-30)
+
+The live site is still returning `503` for `/api/v1/public/site`,
+`/api/v1/public/services/hotel-management-systems` and
+`/api/v1/auth/login` while `/api/v1/auth/session` returns `200`. That pattern
+means the primary database connection is still failing on the live host; the
+local copy is verified working, but the hosting fix below must be completed
+before the live site can be called repaired.
+
+1. Upload the updated application files, especially `api/`, `app/`, `sql/`,
+   `tools/apply-visitor-migration.php` and `tools/set-password.php`. Do not
+   upload `private/` or any local-only test files.
+2. Put the private `.env` in the project root (or set the same `RSI_DB_*`
+   variables in cPanel's environment settings). Use the exact host, database
+   name, username and password from cPanel; a prepared private template exists
+   outside the web root for the owner, and its contents must never be pasted
+   into chat, tickets or public files.
+3. Run the read-only connection check with the hosting PHP runtime:
+   `php tools/db-check.php`
+4. Apply the additive migrations (safe to re-run, no tables are dropped):
+   `php tools/apply-public-service-migration.php`
+   `php tools/apply-visitor-migration.php`
+5. Verify live endpoints and sign-in:
+   - `GET /api/v1/public/site` -> 200
+   - `GET /api/v1/public/services/hotel-management-systems` -> 200
+   - `POST /api/v1/auth/login` with a valid CSRF token -> 401/200, never 503
+   - `GET /api/v1/auth/session` -> 200
+6. After the visitor migration is applied, load the public site and confirm
+   `POST /api/v1/public/track` returns `tracked: true`, then open
+   `/console/visitors` as an administrator to see visitor sessions and alerts.
+7. If an administrator password is forgotten, do not overwrite production
+   credentials in SQL. Use the CLI-only helper on the server:
+   `php tools/set-password.php admin@reagansoft.com`
+   It prompts for a new password, updates only that account, and never prints
+   the password or hash.
+
+Never upload `.env` or `private/` into a public web-accessible directory and
+never commit them to Git.
 
 ## Important
 
