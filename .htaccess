@@ -17,7 +17,7 @@ AddType text/css .css
 
 # Never serve source, database dumps, logs or editor debris. robots.txt is
 # deliberately not listed here: it must stay readable for crawlers.
-<FilesMatch "\.(sql|md|log|env|ini|bak|old|swp|yaml|yml)$">
+<FilesMatch "\.(sql|md|log|env|ini|bak|old|swp|yaml|yml|zip|tar|gz|tgz|rar|7z|phar)$">
   Require all denied
 </FilesMatch>
 

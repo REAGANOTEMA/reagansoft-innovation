@@ -34,6 +34,7 @@ $files = @(
     'robots.txt',
     'sitemap.xml',
     'HOSTING_DATABASE_REPAIR.md',
+    '.env.hosting.example',
     'README.md',
     'README.txt'
 )
@@ -112,7 +113,21 @@ See HOSTING_DATABASE_REPAIR.md for the full checklist.
 Set-Content -LiteralPath (Join-Path $stage 'UPLOAD-README.txt') -Value $readme -Encoding ASCII
 
 if (Test-Path -LiteralPath $Output) { Remove-Item -LiteralPath $Output -Force }
-Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $Output -CompressionLevel Optimal
+# Build the archive with forward-slash entry names so Linux/cPanel extractors
+# create real directories instead of files whose names contain backslashes.
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$zip = [System.IO.Compression.ZipFile]::Open($Output, [System.IO.Compression.ZipArchiveMode]::Create)
+try {
+    $stageFull = (Get-Item -LiteralPath $stage).FullName.TrimEnd('\')
+    Get-ChildItem -LiteralPath $stage -Recurse -File | ForEach-Object {
+        $relative = $_.FullName.Substring($stageFull.Length + 1).Replace('\', '/')
+        [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $relative, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
+    }
+}
+finally {
+    $zip.Dispose()
+}
 Remove-Item -LiteralPath $stage -Recurse -Force
 
 $size = [math]::Round((Get-Item -LiteralPath $Output).Length / 1MB, 2)

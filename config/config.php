@@ -384,7 +384,7 @@ function db(): PDO {
         PDO::ATTR_EMULATE_PREPARES   => false,
         PDO::ATTR_STRINGIFY_FETCHES  => false,
         PDO::ATTR_TIMEOUT            => 5,
-        PDO::MYSQL_ATTR_INIT_COMMAND => "SET time_zone = '+03:00', NAMES utf8mb4 COLLATE utf8mb4_unicode_ci",
+        PDO::MYSQL_ATTR_INIT_COMMAND => "SET time_zone = '+03:00'",
     ];
 
     $attempts = [];
@@ -421,6 +421,11 @@ function db(): PDO {
         $dsn = 'mysql:host=' . $candidate['host'] . ';port=' . (string)$candidate['port'] . ';dbname=' . $name . ';charset=utf8mb4';
         try {
             $pdo = new PDO($dsn, $user, $pass, $baseOptions);
+            try {
+                $pdo->exec('SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci');
+            } catch (Throwable $ignored) {
+                // The DSN charset already negotiates utf8mb4 on hosts that reject explicit collation.
+            }
             return $pdo;
         } catch (Throwable $e) {
             $last = $e;
