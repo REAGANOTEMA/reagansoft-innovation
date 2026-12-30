@@ -259,26 +259,25 @@ define('APP_VERSION', '2.0.0');
 /* ------------------------------------------------------------------
  * Database configuration
  * ------------------------------------------------------------------
- * The application uses ONE active database:
+ * The application uses ONE active database (RSI_DB_NAME) and can
+ * optionally mirror to a second database (RSI_DB_MIRROR). Each
+ * database may have its own account credentials.
  *
- *      reagansoft_system
+ * Configuration is loaded from the server environment or the private
+ * .env file (see .env.example). Production hosts should supply real
+ * values through their control panel / environment; never hardcode
+ * secrets in code or frontend assets.
  *
- * A second, identical database mirrors the same schema and data:
+ * Supported keys (RSI_* preferred; DB_* also accepted for hosting panels):
+ *   RSI_DB_HOST / DB_HOST
+ *   RSI_DB_PORT / DB_PORT
+ *   RSI_DB_NAME / DB_DATABASE / DB_NAME
+ *   RSI_DB_USER / DB_USERNAME / DB_USER
+ *   RSI_DB_PASS / DB_PASSWORD / DB_PASS
+ *   RSI_DB_MIRROR / RSI_DB_MIRROR_USER / RSI_DB_MIRROR_PASS
  *
- *      reagansoft_website
- *
- * install.php keeps the mirror in step. Each database has its own
- * account credentials; set RSI_DB_MIRROR to '' to skip the mirror.
- *
- * To override for another environment either:
- *
- *  1. edit the lines below, or
- *  2. set these environment variables on the server:
- *       RSI_DB_HOST  RSI_DB_NAME  RSI_DB_USER  RSI_DB_PASS  RSI_DB_MIRROR
- *       RSI_DB_MIRROR_USER  RSI_DB_MIRROR_PASS
- *
- * No database host, username or password is hardcoded. Missing primary
- * credentials fail closed instead of silently attempting localhost.
+ * Missing primary credentials fail closed with a clear configuration
+ * error (no silent fallback to localhost/root/empty password).
  * ------------------------------------------------------------------ */
 /**
  * Reads an environment variable, treating "set but empty" as a real
@@ -318,30 +317,45 @@ function rsi_env(string $name): ?string
     return null; // not set at all -> use the default
 }
 
-$_dbHost = rsi_env('RSI_DB_HOST');
-$_dbPort = rsi_env('RSI_DB_PORT');
-$_dbName = rsi_env('RSI_DB_NAME');
+function rsi_env_first(array $names): ?string
+{
+    foreach ($names as $name) {
+        $value = rsi_env($name);
+        if ($value !== null) {
+            return $value;
+        }
+    }
+    return null;
+}
+
+$_dbHost = rsi_env_first(['RSI_DB_HOST', 'DB_HOST']);
+$_dbPort = rsi_env_first(['RSI_DB_PORT', 'DB_PORT']);
+$_dbName = rsi_env_first(['RSI_DB_NAME', 'DB_DATABASE', 'DB_NAME']);
 $_dbMirror = rsi_env('RSI_DB_MIRROR');
-$_dbUser = rsi_env('RSI_DB_USER');
-$_dbPass = rsi_env('RSI_DB_PASS');
+$_dbUser = rsi_env_first(['RSI_DB_USER', 'DB_USERNAME', 'DB_USER']);
+$_dbPass = rsi_env_first(['RSI_DB_PASS', 'DB_PASSWORD', 'DB_PASS']);
 $_dbMirrorUser = rsi_env('RSI_DB_MIRROR_USER');
 $_dbMirrorPass = rsi_env('RSI_DB_MIRROR_PASS');
 
-$__dbHostDefault = 'localhost';
-$__dbPortDefault = '3306';
-$__dbNameDefault = 'reagansoft_system';
-$__dbUserDefault = 'reagansoft_system';
+$missingDb = [];
+if ($_dbHost === null || trim((string)$_dbHost) === '') $missingDb[] = 'RSI_DB_HOST';
+if ($_dbName === null || trim((string)$_dbName) === '') $missingDb[] = 'RSI_DB_NAME';
+if ($_dbUser === null || trim((string)$_dbUser) === '') $missingDb[] = 'RSI_DB_USER';
+// Password may be empty in local dev, but must be explicitly configured.
+if ($_dbPass === null) $missingDb[] = 'RSI_DB_PASS';
 
-define('DB_HOST', ($_dbHost !== null && trim($_dbHost) !== '') ? trim($_dbHost) : $__dbHostDefault);
-define('DB_PORT', (int)(($_dbPort !== null && trim((string)$_dbPort) !== '') ? $_dbPort : $__dbPortDefault));
-define('DB_NAME', ($_dbName !== null && trim($_dbName) !== '') ? trim($_dbName) : $__dbNameDefault);
+define('RSI_DB_CONFIG_MISSING', $missingDb);
+define('DB_HOST', ($_dbHost !== null && trim((string)$_dbHost) !== '') ? trim((string)$_dbHost) : '');
+$_dbPortValue = ($_dbPort !== null && trim((string)$_dbPort) !== '') ? (int)$_dbPort : 3306;
+if ($_dbPortValue <= 0) $_dbPortValue = 3306;
+define('DB_PORT', $_dbPortValue);
 // DB_MIRROR: empty string intentionally disables the mirror.
+define('DB_NAME', ($_dbName !== null && trim((string)$_dbName) !== '') ? trim((string)$_dbName) : '');
 define('DB_MIRROR', $_dbMirror !== null ? trim((string)$_dbMirror) : '');
-define('DB_USER', ($_dbUser !== null && trim($_dbUser) !== '') ? trim($_dbUser) : $__dbUserDefault);
-// Password may legitimately be empty in some local setups, but production should set it.
+define('DB_USER', ($_dbUser !== null && trim((string)$_dbUser) !== '') ? trim((string)$_dbUser) : '');
 define('DB_PASS', ($_dbPass !== null) ? (string)$_dbPass : '');
-define('DB_MIRROR_USER', ($_dbMirrorUser !== null) ? $_dbMirrorUser : '');
-define('DB_MIRROR_PASS', ($_dbMirrorPass !== null) ? $_dbMirrorPass : '');
+define('DB_MIRROR_USER', ($_dbMirrorUser !== null) ? (string)$_dbMirrorUser : '');
+define('DB_MIRROR_PASS', ($_dbMirrorPass !== null) ? (string)$_dbMirrorPass : '');
 
 define('MAX_UPLOAD_BYTES', 10 * 1024 * 1024);        // 10 MB
 define('UPLOAD_DIR', __DIR__ . '/../uploads/');
@@ -380,6 +394,11 @@ function db(): PDO {
     $user = trim((string)DB_USER);
     $pass = (string)DB_PASS;
 
+    if (defined('RSI_DB_CONFIG_MISSING') && is_array(RSI_DB_CONFIG_MISSING) && RSI_DB_CONFIG_MISSING !== []) {
+        log_error('Database configuration missing: ' . implode(', ', RSI_DB_CONFIG_MISSING));
+        db_connection_failed(new RuntimeException('Database configuration is incomplete.'));
+    }
+
     $candidates = [];
     if ($host !== '') {
         $candidates[] = ['host' => $host, 'port' => $port];
@@ -389,8 +408,6 @@ function db(): PDO {
         } elseif ($host === '127.0.0.1') {
             $candidates[] = ['host' => 'localhost', 'port' => $port > 0 ? $port : 3306];
         }
-    } else {
-        $candidates[] = ['host' => 'localhost', 'port' => $port > 0 ? $port : 3306];
     }
 
     $seen = [];
@@ -401,10 +418,6 @@ function db(): PDO {
             continue;
         }
         $seen[$key] = true;
-        if ($name === '' || $user === '' || $pass === '') {
-            $last = new RuntimeException('Database configuration is incomplete.');
-            break;
-        }
         $dsn = 'mysql:host=' . $candidate['host'] . ';port=' . (string)$candidate['port'] . ';dbname=' . $name . ';charset=utf8mb4';
         try {
             $pdo = new PDO($dsn, $user, $pass, $baseOptions);

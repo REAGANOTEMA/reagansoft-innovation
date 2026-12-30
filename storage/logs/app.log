@@ -1052,3 +1052,54 @@ Stack trace:
   IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
 [2026-12-29 12:48:42] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
   IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-29 20:41:18] API GET /public/site: PDOException: SQLSTATE[HY000]: General error: 2006 MySQL server has gone away in C:\xampp\htdocs\reagansoft-innovation\api\v1\routes\public.php:52
+Stack trace:
+#0 C:\xampp\htdocs\reagansoft-innovation\api\v1\routes\public.php(52): PDO->query('SELECT * FROM s...')
+#1 C:\xampp\htdocs\reagansoft-innovation\api\v1\routes\public.php(13): public_site()
+#2 C:\xampp\htdocs\reagansoft-innovation\api\v1\index.php(99): handle_public('GET', Array)
+#3 {main}
+  IP: ::1  URI: /reagansoft-innovation/api/v1/public/site
+[2026-12-30 08:13:57] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP:   URI: 
+[2026-12-30 08:13:57] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP:   URI: 
+[2026-12-30 08:14:42] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP:   URI: 
+[2026-12-30 08:14:42] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP:   URI: 
+[2026-12-30 08:14:42] PDOException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it in C:\xampp\htdocs\reagansoft-innovation\config\config.php:420
+Stack trace:
+#0 C:\xampp\htdocs\reagansoft-innovation\config\config.php(420): PDO->__construct('mysql:host=127....', 'reagansoft_syst...', Object(SensitiveParameterValue), Array)
+#1 C:\xampp\htdocs\reagansoft-innovation\_tmp_col.php(3): db()
+#2 {main}
+
+Next DatabaseUnavailable: The database is temporarily unavailable. in C:\xampp\htdocs\reagansoft-innovation\config\config.php:477
+Stack trace:
+#0 C:\xampp\htdocs\reagansoft-innovation\config\config.php(432): db_connection_failed(Object(PDOException))
+#1 C:\xampp\htdocs\reagansoft-innovation\_tmp_col.php(3): db()
+#2 {main}
+  IP:   URI: 
+[2026-12-30 08:15:03] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP:   URI: 
+[2026-12-30 08:15:03] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP:   URI: 
+[2026-12-30 08:15:46] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP:   URI: 
+[2026-12-30 08:15:46] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP:   URI: 
+[2026-12-30 08:18:27] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP:   URI: /
+[2026-12-30 08:18:27] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP:   URI: /
+[2026-12-30 08:18:55] Database connection attempts failed: localhost:3306 [PDOException 2002] | 127.0.0.1:3306 [PDOException 2002]
+  IP:   URI: /
+[2026-12-30 08:18:55] Database connection unavailable. PDO connection failed (exception=PDOException, code=2002). Cannot reach MySQL server: check RSI_DB_HOST and RSI_DB_PORT (some hosts require 127.0.0.1 or a specific remote host instead of localhost socket). Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP:   URI: /
+[2026-12-30 08:20:01] Database connection attempts failed: localhost:3306 [PDOException 1044] | 127.0.0.1:3306 [PDOException 1044]
+  IP:   URI: /
+[2026-12-30 08:20:01] Database connection unavailable. PDO connection failed (exception=PDOException, code=1044).  Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP:   URI: /
+[2026-12-30 08:26:52] Database connection attempts failed: localhost:3306 [PDOException 1044] | 127.0.0.1:3306 [PDOException 1044]
+  IP:   URI: /
+[2026-12-30 08:26:52] Database connection unavailable. PDO connection failed (exception=PDOException, code=1044).  Verify RSI_DB_HOST, RSI_DB_PORT, RSI_DB_NAME, RSI_DB_USER and RSI_DB_PASS in the private hosting environment.
+  IP:   URI: /

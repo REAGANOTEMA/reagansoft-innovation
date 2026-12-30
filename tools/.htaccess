@@ -1,8 +1,14 @@
-# Deny all web access to this folder.
 <IfModule mod_authz_core.c>
   Require all denied
 </IfModule>
 <IfModule !mod_authz_core.c>
-  Order allow,deny
   Deny from all
 </IfModule>
+
+# Keep this folder non-public. If temporary web diagnosis is ever required,
+# protect it with a strong RSI_DIAG_TOKEN and remove token immediately after.
+<FilesMatch "^(web_diagnose\.php)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
