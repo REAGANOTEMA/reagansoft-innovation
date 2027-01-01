@@ -28,10 +28,10 @@ function rsi_put_server_env(string $name, string $value): void
     if ($existing === false || $existing === '') {
         // Best-effort: make value visible to getenv()/$_ENV where allowed.
         @putenv($name . '=' . $value);
-        if (!array_key_exists($name, $_ENV)) {
+        if (!array_key_exists($name, $_ENV) || $_ENV[$name] === '' || $_ENV[$name] === null) {
             $_ENV[$name] = $value;
         }
-        if (!array_key_exists($name, $_SERVER)) {
+        if (!array_key_exists($name, $_SERVER) || $_SERVER[$name] === '' || $_SERVER[$name] === null) {
             $_SERVER[$name] = $value;
         }
     } elseif ($existing !== $value) {
@@ -85,7 +85,13 @@ function rsi_load_env(): void
                 }
                 $value = (string)$value;
                 // .env and real server environment variables take precedence.
-                if (rsi_env_store($name) !== null) {
+                // An empty .env entry must not mask a real fallback value, except
+                // for the mirror keys where empty explicitly means "disabled".
+                $stored = rsi_env_store($name);
+                if ($stored !== null && $stored !== '') {
+                    continue;
+                }
+                if ($stored === '' && str_starts_with($name, 'RSI_DB_MIRROR')) {
                     continue;
                 }
                 $existing = getenv($name);

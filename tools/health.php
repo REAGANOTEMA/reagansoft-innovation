@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Secure CLI/web admin health check.
  * Web access requires RSI_HEALTH_TOKEN env/.env value as ?token=...
